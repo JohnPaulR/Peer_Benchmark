@@ -1,0 +1,695 @@
+cert,name,state,assets,size_class,group,top_family,top_share,dominant_line,dominant_share,fee_line,fee_share,main_families,main_coverage,classes
+34065,"UMB BANK AND TRUST, NATIONAL ASSOCIATION",MO,3058,<100M,fee_based,,0.0000,,,r_fid,0.9988,,0.0000,trust
+34395,"BARRINGTON BANK & TRUST COMPANY, NATIONAL ASSOCIATION",IL,5075879,1B-10B,fee_based,Business,0.3493,,,r_mtg,0.4889,Business|Residential|Commercial real estate,0.6577,commercial
+32441,"UNITED MIDWEST SAVINGS BANK, NATIONAL ASSOCIATION",OH,534051,100M-1B,fee_based,Business,0.3835,,,r_mtg,0.6059,Business|Liquidity|Commercial real estate,0.7032,commercial
+58158,"SMARTBIZ BANK, NATIONAL ASSOCIATION",IL,200226,100M-1B,fee_based,Business,0.4530,,,r_mtg,0.4267,Business|Commercial real estate,0.6709,commercial
+28513,"WATERSTONE BANK, SSB",WI,2246649,1B-10B,fee_based,Commercial real estate,0.4672,,,r_mtg,0.5289,Commercial real estate|Residential,0.7402,commercial
+55130,"SERVBANK, NATIONAL ASSOCIATION",IL,1840437,1B-10B,fee_based,Commercial real estate,0.3035,,,r_mtg,0.4756,Commercial real estate|Liquidity|Residential,0.7344,commercial
+9632,FORTRESS BANK,IL,866965,100M-1B,fee_based,Commercial real estate,0.2681,,,r_mtg,0.5196,Commercial real estate|Business|Residential,0.6651,commercial
+8120,"MAGNOLIA BANK, INCORPORATED",KY,515400,100M-1B,fee_based,Commercial real estate,0.2330,,,r_mtg,0.6927,Commercial real estate|Residential|Financial and other lending,0.6327,commercial
+35506,CYPRESS BANK & TRUST,FL,267769,100M-1B,fee_based,Commercial real estate,0.2953,,,r_fid,0.5894,Commercial real estate|Business|Liquidity,0.6749,commercial|trust
+14083,BISON STATE BANK,KS,127465,100M-1B,fee_based,Commercial real estate,0.3839,,,r_mtg,0.5625,Commercial real estate|Residential,0.7263,commercial
+25620,"CREDIT ONE BANK, NATIONAL ASSOCIATION",NV,2666772,1B-10B,fee_based,Consumer,0.7411,a_con_card,0.7411,r_mtg,0.5039,Consumer,0.7411,credit_card
+26189,THE HAVERFORD TRUST COMPANY,PA,195460,100M-1B,fee_based,Consumer,0.5091,a_con_other,0.5091,r_fid,0.9524,Consumer|Securities,0.6549,consumer|trust
+18463,GREATAMERICA BANK NATIONAL ASSOCIATION,IA,835028,100M-1B,fee_based,Financial and other lending,0.2102,,,r_mtg,0.6760,Financial and other lending|Liquidity|Securities,0.5457,
+14,STATE STREET BANK AND TRUST COMPANY,MA,397448000,>=100B,fee_based,Liquidity,0.3743,,,r_fid,0.4526,Liquidity|Securities,0.6495,trust
+639,THE BANK OF NEW YORK MELLON,NY,392893000,>=100B,fee_based,Liquidity,0.4129,,,r_fid,0.4508,Liquidity|Securities,0.7822,trust
+7946,"BNY MELLON, NATIONAL ASSOCIATION",PA,30072000,10B-100B,fee_based,Liquidity,0.3152,,,r_fid,0.6994,Liquidity|Financial and other lending|Residential,0.8533,trust
+90544,THE DEPOSITORY TRUST COMPANY,NY,5732258,1B-10B,fee_based,Liquidity,0.9709,a_liq,0.9709,r_fid,0.9496,Liquidity,0.9709,trust
+27054,SUMITOMO MITSUI TRUST BANK (U.S.A.) LIMITED,NJ,4238223,1B-10B,fee_based,Liquidity,0.9701,a_liq,0.9701,r_fid,0.5401,Liquidity,0.9701,trust
+34588,"U.S. BANK TRUST COMPANY, NATIONAL ASSOCIATION",OR,3390152,1B-10B,fee_based,Liquidity,0.7555,a_liq,0.7555,r_fid,0.5570,Liquidity,0.7555,trust
+59177,"SQUARE FINANCIAL SERVICES, INC.",UT,2818444,1B-10B,fee_based,Liquidity,0.3974,,,r_mtg,0.4732,Liquidity|Consumer,0.7367,
+23472,"THE BANK OF NEW YORK MELLON TRUST COMPANY, NATIONAL ASSOCIATION",CA,1383600,1B-10B,fee_based,Liquidity,0.2238,,,r_fid,0.4981,Liquidity,0.2238,trust
+34629,"COMPUTERSHARE TRUST COMPANY, NATIONAL ASSOCIATION",MA,1132678,1B-10B,fee_based,Liquidity,0.3847,,,r_fid,0.9816,Liquidity,0.3847,trust
+34069,"WILMINGTON TRUST, NATIONAL ASSOCIATION",DE,787711,100M-1B,fee_based,Liquidity,0.8414,a_liq,0.8414,r_fid,0.9565,Liquidity,0.8414,trust
+26732,DEUTSCHE BANK NATIONAL TRUST COMPANY,CA,617998,100M-1B,fee_based,Liquidity,0.7867,a_liq,0.7867,r_fid,0.8246,Liquidity,0.7867,trust
+91325,CIBC NATIONAL TRUST COMPANY,GA,424734,100M-1B,fee_based,Liquidity,0.5073,a_liq,0.5073,r_fid,0.8572,Liquidity,0.5073,trust
+24867,BNY MELLON TRUST OF DELAWARE,DE,256418,100M-1B,fee_based,Liquidity,0.6845,a_liq,0.6845,r_fid,0.5901,Liquidity,0.6845,trust
+33026,SURETY BANK,FL,208208,100M-1B,fee_based,Liquidity,0.3412,,,r_svc,0.5239,Liquidity|Business|Commercial real estate,0.7508,commercial
+34813,U.S. BANK TRUST NATIONAL ASSOCIATION SD,SD,196216,100M-1B,fee_based,Liquidity,0.9866,a_liq,0.9866,r_fid,0.7252,Liquidity,0.9866,trust
+34056,"DEUTSCHE BANK TRUST COMPANY, NATIONAL ASSOCIATION",NY,174301,100M-1B,fee_based,Liquidity,0.9587,a_liq,0.9587,r_fid,0.8088,Liquidity,0.9587,trust
+59344,"TIAA TRUST, NATIONAL ASSOCIATION",NC,168685,100M-1B,fee_based,Liquidity,0.8882,a_liq,0.8882,r_fid,0.5618,Liquidity,0.8882,trust
+33962,"SYNOVUS TRUST COMPANY, NATIONAL ASSOCIATION",GA,166049,100M-1B,fee_based,Liquidity,0.7417,a_liq,0.7417,r_fid,0.9460,Liquidity,0.7417,trust
+26392,DEUTSCHE BANK TRUST COMPANY DELAWARE,DE,143761,100M-1B,fee_based,Liquidity,0.9789,a_liq,0.9789,r_fid,0.5473,Liquidity,0.9789,trust
+35063,"WINTRUST PRIVATE TRUST COMPANY, NATIONAL ASSOCIATION",IL,141444,100M-1B,fee_based,Liquidity,0.8141,a_liq,0.8141,r_fid,0.8850,Liquidity,0.8141,trust
+23741,"WELLINGTON TRUST COMPANY, NATIONAL ASSOCIATION",MA,113416,100M-1B,fee_based,Liquidity,0.0493,,,r_fid,1.0000,Liquidity,0.0493,trust
+33879,"RAYMOND JAMES TRUST, NATIONAL ASSOCIATION",FL,91313,<100M,fee_based,Liquidity,0.8108,a_liq,0.8108,r_fid,0.9553,Liquidity,0.8108,trust
+27102,"ASSOCIATED TRUST COMPANY, NATIONAL ASSOCIATION",WI,81410,<100M,fee_based,Liquidity,0.5500,a_liq,0.5500,r_fid,0.8902,Liquidity|Securities,0.6757,trust
+24938,"STATE STREET BANK AND TRUST COMPANY, NATIONAL ASSOCIATION",NY,66415,<100M,fee_based,Liquidity,0.8929,a_liq,0.8929,r_fid,0.9532,Liquidity,0.8929,trust
+58188,"HSBC TRUST COMPANY (DELAWARE), NATIONAL ASSOCIATION",DE,57591,<100M,fee_based,Liquidity,0.9678,a_liq,0.9678,r_fid,0.5071,Liquidity,0.9678,trust
+57793,FIRST NATIONAL TRUST COMPANY,PA,53155,<100M,fee_based,Liquidity,0.4872,,,r_fid,0.7523,Liquidity,0.4872,trust
+34935,GREENLEAF TRUST NATIONAL ASSOCIATION,MI,50448,<100M,fee_based,Liquidity,0.2918,,,r_fid,0.9135,Liquidity|Securities,0.5278,trust
+23826,2UNIFI BANK,WY,39500,<100M,fee_based,Liquidity,0.8188,a_liq,0.8188,r_fid,0.6194,Liquidity,0.8188,
+59337,DAYFORCE NATIONAL TRUST BANK,MN,35619,<100M,fee_based,Liquidity,0.9278,a_liq,0.9278,r_fid,0.9602,Liquidity,0.9278,trust
+25677,"CITICORP TRUST DELAWARE, NATIONAL ASSOCIATION",DE,23748,<100M,fee_based,Liquidity,0.9777,a_liq,0.9777,r_fid,0.9810,Liquidity,0.9777,trust
+59363,PAYCOM NATIONAL TRUST BANK,OK,21552,<100M,fee_based,Liquidity,0.7795,a_liq,0.7795,r_fid,0.9541,Liquidity,0.7795,trust
+59349,"INSPIRE TRUST COMPANY, NATIONAL ASSOCIATION",NV,16825,<100M,fee_based,Liquidity,0.8369,a_liq,0.8369,r_fid,0.9863,Liquidity,0.8369,trust
+35413,"BESSEMER TRUST COMPANY OF CALIFORNIA, NATIONAL ASSOCIATION",CA,13732,<100M,fee_based,Liquidity,0.8974,a_liq,0.8974,r_fid,0.8270,Liquidity,0.8974,trust
+59357,THE PREFERRED LEGACY NATIONAL TRUST BANK,OH,12549,<100M,fee_based,Liquidity,0.8426,a_liq,0.8426,r_fid,0.9572,Liquidity,0.8426,trust
+59069,KEY NATIONAL TRUST COMPANY OF DELAWARE,DE,9954,<100M,fee_based,Liquidity,0.9745,a_liq,0.9745,r_fid,0.9948,Liquidity,0.9745,trust
+58999,CANANDAIGUA NATIONAL TRUST COMPANY OF FLORIDA,FL,6899,<100M,fee_based,Liquidity,0.6781,a_liq,0.6781,r_fid,0.9858,Liquidity,0.6781,trust
+59346,"BESSEMER TRUST COMPANY OF NEVADA, NATIONAL ASSOCIATION",NV,6361,<100M,fee_based,Liquidity,0.3514,,,r_fid,0.9639,Liquidity,0.3514,trust
+1213,"CORNERSTONE CAPITAL BANK, SSB",TX,3423321,1B-10B,fee_based,Residential,0.3703,,,r_mtg,0.6815,Residential|Liquidity|Commercial real estate,0.6462,commercial
+15118,GATEWAY FIRST BANK,OK,2001591,1B-10B,fee_based,Residential,0.3443,,,r_mtg,0.4364,Residential|Commercial real estate,0.6490,commercial
+35518,THE FEDERAL SAVINGS BANK,IL,1336403,1B-10B,fee_based,Residential,0.6212,a_res_closed,0.6151,r_mtg,0.7920,Residential,0.6212,mortgage
+1678,PLAINS COMMERCE BANK,SD,1310015,1B-10B,fee_based,Residential,0.3263,,,r_mtg,0.5497,Residential|Commercial real estate|Agriculture,0.6980,commercial
+14587,UNIVERSITY BANK,MI,1294603,1B-10B,fee_based,Residential,0.6701,,,r_mtg,0.6145,Residential,0.6701,mortgage
+35014,NBKC BANK,KS,1237236,1B-10B,fee_based,Residential,0.3672,,,r_mtg,0.4468,Residential|Commercial real estate,0.6300,commercial
+12514,IXONIA BANK,WI,1052829,1B-10B,fee_based,Residential,0.3144,,,r_mtg,0.7303,Residential|Business|Commercial real estate,0.7580,commercial
+32363,"PRESIDENTIAL BANK, FSB",MD,1007014,1B-10B,fee_based,Residential,0.3529,,,r_mtg,0.4471,Residential|Commercial real estate,0.6794,commercial
+16635,LUMINATE BANK,MN,609453,100M-1B,fee_based,Residential,0.5343,a_res_closed,0.5146,r_mtg,0.7907,Residential|Commercial real estate,0.6863,commercial
+26185,CHARTER WEST BANK,NE,564642,100M-1B,fee_based,Residential,0.2523,,,r_mtg,0.4287,Residential|Agriculture|Business,0.6418,agricultural
+17262,ESSEX BANK,CT,541651,100M-1B,fee_based,Residential,0.3819,,,r_fid,0.5780,Residential|Business|Commercial real estate,0.6899,commercial
+12219,"FIRST STATE BANK OF ST. CHARLES, MISSOURI",MO,533870,100M-1B,fee_based,Residential,0.5579,a_res_closed,0.5105,r_mtg,0.4909,Residential|Business,0.7072,mortgage
+5116,GRANITE BANK,MN,375624,100M-1B,fee_based,Residential,0.3207,,,r_mtg,0.5368,Residential|Business,0.6124,commercial
+3302,"TEXANA BANK, NATIONAL ASSOCIATION",TX,321896,100M-1B,fee_based,Residential,0.3939,,,r_mtg,0.8163,Residential|Business,0.6757,commercial
+31127,"FIRST FEDERAL BANK, A FSB",AL,182027,100M-1B,fee_based,Residential,0.8063,a_res_closed,0.7409,r_mtg,0.6898,Residential,0.8063,mortgage
+35393,UNITED TRUST BANK,IL,180912,100M-1B,fee_based,Residential,0.6845,a_res_closed,0.6437,r_mtg,0.8125,Residential,0.6845,mortgage
+28349,HOME FEDERAL SAVINGS AND LOAN ASSOCIATION OF NILES,OH,156307,100M-1B,fee_based,Residential,0.5730,a_res_closed,0.5221,r_mtg,0.6951,Residential|Commercial real estate,0.7456,mortgage
+16247,NEIGHBORS BANK,MO,119478,100M-1B,fee_based,Residential,0.5995,a_res_closed,0.5995,r_mtg,0.9476,Residential|Agriculture,0.7354,mortgage
+9189,BRIGHTON BANK,TN,52959,<100M,fee_based,Residential,0.4087,,,r_mtg,0.6412,Residential|Liquidity,0.7281,
+24038,BRAZOS NATIONAL BANK,TX,26661,<100M,fee_based,Residential,0.5584,a_res_closed,0.5584,r_mtg,0.6449,Residential|Liquidity,0.8052,
+913,THE NORTHERN TRUST COMPANY,IL,165993977,>=100B,fee_based,Securities,0.3497,,,r_fid,0.6172,Securities|Liquidity,0.6674,trust
+21868,"BESSEMER TRUST COMPANY, NATIONAL ASSOCIATION",NY,4902605,1B-10B,fee_based,Securities,0.4907,,,r_fid,0.9111,Securities|Liquidity,0.6751,trust
+32961,"BLACKROCK INSTITUTIONAL TRUST COMPANY, NATIONAL ASSOCIATION",CA,4694534,1B-10B,fee_based,Securities,0.1366,,,r_fid,0.9867,Securities,0.1366,trust
+20015,BESSEMER TRUST COMPANY,NJ,2058330,1B-10B,fee_based,Securities,0.7171,a_sec_other,0.6979,r_fid,0.9113,Securities,0.7171,trust
+59276,ANCHORAGE DIGITAL BANK NATIONAL ASSOCIATION,SD,1984309,1B-10B,fee_based,Securities,0.9005,a_sec_other,0.9005,r_fid,0.6019,Securities,0.9005,trust
+12013,UNION COUNTY SAVINGS BANK,NJ,1410943,1B-10B,fee_based,Securities,0.6812,a_sec_other,0.6400,r_svc,0.7113,Securities,0.6812,
+33785,"STIFEL TRUST COMPANY, NATIONAL ASSOCIATION",MO,892168,100M-1B,fee_based,Securities,0.7966,,,r_fid,0.4290,Securities,0.7966,trust
+57295,AMG NATIONAL TRUST BANK,CO,713344,100M-1B,fee_based,Securities,0.3041,,,r_fid,0.6442,Securities|Liquidity|Commercial real estate,0.8038,commercial
+57093,NORTHWESTERN MUTUAL WEALTH MANAGEMENT,WI,616716,100M-1B,fee_based,Securities,0.9348,,,r_fid,0.9933,Securities,0.9348,trust
+16416,"FSNB, NATIONAL ASSOCIATION",OK,483282,100M-1B,fee_based,Securities,0.5528,a_sec_muni,0.4354,r_svc,0.5939,Securities|Commercial real estate,0.6781,
+3579,THE FIRST NATIONAL BANK OF MOUNT DORA,FL,349556,100M-1B,fee_based,Securities,0.4809,,,r_fid,0.4200,Securities|Residential,0.6513,trust
+35164,CAPITAL BANK AND TRUST COMPANY,CA,319051,100M-1B,fee_based,Securities,0.5962,a_sec_mbs,0.5870,r_fid,0.6403,Securities|Liquidity,0.7365,mortgage|trust
+11734,FLANAGAN STATE BANK,IL,311841,100M-1B,fee_based,Securities,0.2975,,,r_mtg,0.4254,Securities|Residential|Agriculture,0.7185,agricultural
+35317,"GLENMEDE TRUST COMPANY, NATIONAL ASSOCIATION",PA,225526,100M-1B,fee_based,Securities,0.2334,,,r_fid,0.9794,Securities|Liquidity,0.4523,trust
+35388,SEI PRIVATE TRUST COMPANY,PA,220838,100M-1B,fee_based,Securities,0.7593,a_sec_mbs,0.6366,r_fid,0.9823,Securities,0.7593,mortgage|trust
+57304,"VANGUARD NATIONAL TRUST COMPANY, NATIONAL ASSOCIATION",PA,205567,100M-1B,fee_based,Securities,0.5377,a_sec_other,0.5377,r_fid,0.9896,Securities|Liquidity,0.7429,trust
+28390,EDWARD JONES TRUST COMPANY,MO,164682,100M-1B,fee_based,Securities,0.5469,a_sec_other,0.5469,r_fid,0.9353,Securities|Liquidity,0.9228,trust
+34710,"NATIONWIDE TRUST COMPANY, FSB",OH,154295,100M-1B,fee_based,Securities,0.6697,a_sec_mbs,0.6690,r_fid,0.9961,Securities,0.6697,mortgage|trust
+57337,"GOLDMAN SACHS TRUST COMPANY, NATIONAL ASSOCIATION, THE",DE,153905,100M-1B,fee_based,Securities,0.4319,,,r_fid,0.9762,Securities|Liquidity,0.8418,trust
+35394,"MASSMUTUAL PRIVATE WEALTH & TRUST, FSB",MA,85277,<100M,fee_based,Securities,0.8506,,,r_fid,0.9772,Securities,0.8506,mortgage|trust
+35206,"FIDELITY PERSONAL TRUST COMPANY, FSB",NH,78024,<100M,fee_based,Securities,0.8917,a_sec_other,0.8917,r_fid,0.9443,Securities,0.8917,trust
+59194,"ADP TRUST COMPANY, NATIONAL ASSOCIATION",DE,54034,<100M,fee_based,Securities,0.6670,a_sec_other,0.6670,r_fid,0.9711,Securities,0.6670,trust
+58011,"BESSEMER TRUST COMPANY OF DELAWARE, NATIONAL ASSOCIATION",DE,47101,<100M,fee_based,Securities,0.4498,,,r_fid,0.9877,Securities|Liquidity,0.6335,trust
+35602,COUNTRY TRUST BANK,IL,44745,<100M,fee_based,Securities,0.6345,a_sec_muni,0.4088,r_fid,0.9851,Securities,0.6345,trust
+57380,"LEGACY TRUST COMPANY, N.A.",TX,38218,<100M,fee_based,Securities,0.7844,a_sec_other,0.7825,r_fid,0.9588,Securities,0.7844,trust
+34057,"THE PRIVATE TRUST COMPANY, NATIONAL ASSOCIATION",OH,37066,<100M,fee_based,Securities,0.5889,a_sec_other,0.5889,r_fid,0.9228,Securities|Liquidity,0.8109,trust
+57470,MEMBERS TRUST COMPANY,FL,33782,<100M,fee_based,Securities,0.6307,a_sec_mbs,0.5895,r_fid,0.9225,Securities,0.6307,mortgage|trust
+35075,THE PHILADELPHIA TRUST COMPANY,PA,28424,<100M,fee_based,Securities,0.4394,,,r_fid,0.9519,Securities|Liquidity,0.6318,trust
+57418,"PLANTE MORAN TRUST, NATIONAL ASSOCIATION",MI,23578,<100M,fee_based,Securities,0.8118,a_sec_other,0.8118,r_fid,0.9746,Securities,0.8118,trust
+59255,"CHILTON TRUST COMPANY, NATIONAL ASSOCIATION",FL,22750,<100M,fee_based,Securities,0.5957,a_sec_other,0.5957,r_fid,0.9722,Securities,0.5957,trust
+57160,NATIONAL ADVISORS TRUST COMPANY,KS,22028,<100M,fee_based,Securities,0.4816,,,r_fid,0.9065,Securities|Liquidity,0.7988,trust
+57109,EVERENCE TRUST COMPANY,IN,21025,<100M,fee_based,Securities,0.4927,,,r_fid,0.8621,Securities|Liquidity,0.6118,trust
+27479,"FIRST FINANCIAL TRUST, NATIONAL ASSOCIATION",MA,19730,<100M,fee_based,Securities,0.4962,,,r_fid,0.9025,Securities|Liquidity,0.7551,trust
+25824,"BROWN BROTHERS HARRIMAN TRUST COMPANY, NATIONAL ASSOCIATION",NY,18137,<100M,fee_based,Securities,0.4617,,,r_fid,0.8655,Securities|Liquidity,0.5843,trust
+57405,"CETERA TRUST COMPANY, NATIONAL ASSOCIATION",MN,17875,<100M,fee_based,Securities,0.7427,a_sec_other,0.7427,r_fid,0.8990,Securities,0.7427,trust
+59321,"HIGHTOWER TRUST COMPANY, NATIONAL ASSOCIATION",TX,17809,<100M,fee_based,Securities,0.8534,a_sec_other,0.8534,r_fid,0.8689,Securities,0.8534,trust
+59025,"BROWN BROTHERS HARRIMAN TRUST COMPANY OF DELAWARE, N.A.",DE,17545,<100M,fee_based,Securities,0.5082,a_sec_other,0.3276,r_fid,0.9494,Securities|Liquidity,0.6278,trust
+58927,"EVERCORE TRUST COMPANY, NATIONAL ASSOCIATION",NY,16007,<100M,fee_based,Securities,0.7865,a_sec_other,0.7865,r_fid,0.9669,Securities,0.7865,trust
+34799,THRIVENT TRUST COMPANY,WI,15772,<100M,fee_based,Securities,0.9287,a_sec_mbs,0.7171,r_fid,0.9506,Securities,0.9287,mortgage|trust
+26622,"ROCKEFELLER TRUST COMPANY, NATIONAL ASSOCIATION",NY,14510,<100M,fee_based,Securities,0.6612,a_sec_other,0.6612,r_fid,0.8686,Securities,0.6612,trust
+57179,"FIRST COMMUNITY TRUST, NATIONAL ASSOCIATION",IA,14129,<100M,fee_based,Securities,0.4899,,,r_fid,0.9223,Securities,0.4899,trust
+35510,DAVIDSON TRUST CO.,MT,13744,<100M,fee_based,Securities,0.8837,a_sec_mbs,0.5379,r_fid,0.9711,Securities,0.8837,mortgage|trust
+33239,"THE TRUST COMPANY OF TOLEDO, NATIONAL ASSOCIATION",OH,10970,<100M,fee_based,Securities,0.7909,a_sec_other,0.7663,r_fid,0.9843,Securities,0.7909,trust
+34732,"NEW COVENANT TRUST COMPANY, NATIONAL ASSOCIATION",IN,9890,<100M,fee_based,Securities,0.4741,,,r_fid,0.6993,Securities|Liquidity,0.7913,trust
+57081,SECURITY NATIONAL TRUST CO.,WV,9825,<100M,fee_based,Securities,0.6515,a_sec_other,0.6515,r_fid,0.9744,Securities,0.6515,trust
+35248,"TOWNE TRUST COMPANY, NATIONAL ASSOCIATION",VA,7451,<100M,fee_based,Securities,0.7859,a_sec_other,0.7313,r_fid,0.9432,Securities,0.7859,trust
+34331,DSRM NATIONAL BANK,NM,4477,<100M,fee_based,Securities,0.8089,a_sec_other,0.8089,r_mtg,0.8280,Securities,0.8089,
+57150,"WHEATON COLLEGE TRUST COMPANY, NATIONAL ASSOCIATION",IL,4063,<100M,fee_based,Securities,0.8851,a_sec_other,0.8851,r_fid,0.8220,Securities,0.8851,trust
+59046,NEUBERGER BERMAN TRUST COMPANY NATIONAL ASSOCIATION,NY,33883,<100M,fee_based,Trading,0.5479,a_trade,0.5479,r_fid,0.9917,Trading,0.5479,trust
+59047,NEUBERGER BERMAN TRUST COMPANY OF DELAWARE NATIONAL ASSOCIATION,DE,9458,<100M,fee_based,Trading,0.5040,a_trade,0.5040,r_fid,0.9909,Trading,0.5040,trust
+35237,"JOHN DEERE FINANCIAL, F.S.B.",WI,5146307,1B-10B,specialist,Agriculture,0.8193,a_ag_prod,0.8193,,,Agriculture,0.8193,agricultural
+958,UNITED BANK OF IOWA,IA,2526043,1B-10B,specialist,Agriculture,0.5016,a_ag_land,0.3206,,,Agriculture|Securities,0.7580,agricultural
+34384,PREMIER BANK,IA,834893,100M-1B,specialist,Agriculture,0.5728,a_ag_prod,0.3471,,,Agriculture|Business,0.7377,agricultural
+17229,HENDERSON STATE BANK,NE,718424,100M-1B,specialist,Agriculture,0.5448,a_ag_prod,0.3940,,,Agriculture|Securities,0.6689,agricultural
+8387,BANKNORTH,ND,694854,100M-1B,specialist,Agriculture,0.6643,a_ag_prod,0.4699,,,Agriculture,0.6643,agricultural
+5495,CITIZENS STATE BANK,NE,656072,100M-1B,specialist,Agriculture,0.5381,,,,,Agriculture|Securities,0.7080,agricultural
+11482,HOMESTEAD BANK,NE,601216,100M-1B,specialist,Agriculture,0.5301,,,,,Agriculture|Securities,0.7466,agricultural
+5800,"AMERICAN BANK, NATIONAL ASSOCIATION",IA,544490,100M-1B,specialist,Agriculture,0.6118,,,,,Agriculture,0.6118,agricultural
+235,SECURITY STATE BANK,IA,495257,100M-1B,specialist,Agriculture,0.5701,,,,,Agriculture|Business,0.7206,agricultural
+16231,DAKOTA HERITAGE BANK,ND,428724,100M-1B,specialist,Agriculture,0.5477,a_ag_prod,0.3457,,,Agriculture|Securities,0.6572,agricultural
+14195,FARMERS TRUST AND SAVINGS BANK,IA,423133,100M-1B,specialist,Agriculture,0.6583,,,,,Agriculture,0.6583,agricultural
+8867,ULTIMA BANK MINNESOTA,MN,346496,100M-1B,specialist,Agriculture,0.5381,,,,,Agriculture|Business,0.7595,agricultural
+1992,PATHWAY BANK,NE,335532,100M-1B,specialist,Agriculture,0.5044,,,,,Agriculture|Securities,0.7110,agricultural
+3677,THE HAVANA NATIONAL BANK,IL,332442,100M-1B,specialist,Agriculture,0.5543,,,,,Agriculture|Securities,0.7569,agricultural
+22895,PUTNAM COUNTY STATE BANK,MO,310493,100M-1B,specialist,Agriculture,0.5147,a_ag_land,0.3126,,,Agriculture|Liquidity,0.7267,agricultural
+485,SECURITY BANK MIDWEST,SD,297908,100M-1B,specialist,Agriculture,0.5362,a_ag_prod,0.3566,,,Agriculture|Securities,0.7647,agricultural
+954,FNB BANK,IA,287044,100M-1B,specialist,Agriculture,0.6220,,,,,Agriculture,0.6220,agricultural
+8943,MERCHANTS BANK,ND,256174,100M-1B,specialist,Agriculture,0.5790,,,,,Agriculture|Securities,0.7458,agricultural
+16161,"CAMPBELL COUNTY BANK, INC.",SD,247353,100M-1B,specialist,Agriculture,0.6888,a_ag_prod,0.5381,,,Agriculture,0.6888,agricultural
+8821,UNITED FARMERS STATE BANK,MN,235509,100M-1B,specialist,Agriculture,0.6033,,,,,Agriculture,0.6033,agricultural
+1434,TOWN & COUNTRY BANK,NE,234065,100M-1B,specialist,Agriculture,0.5002,a_ag_prod,0.3240,,,Agriculture|Securities,0.7684,agricultural
+14275,FARMERS AND MERCHANTS BANK,NE,219085,100M-1B,specialist,Agriculture,0.6232,,,,,Agriculture,0.6232,agricultural
+15405,HOUGHTON STATE BANK,IA,212386,100M-1B,specialist,Agriculture,0.5000,a_ag_prod,0.3133,,,Agriculture|Securities,0.6514,agricultural
+15598,HORIZON FINANCIAL BANK,ND,198769,100M-1B,specialist,Agriculture,0.5416,a_ag_prod,0.3443,,,Agriculture|Securities,0.6797,agricultural
+501,FARMERS AND MERCHANTS STATE BANK,SD,179739,100M-1B,specialist,Agriculture,0.5659,a_ag_prod,0.4882,,,Agriculture|Securities,0.6821,agricultural
+2301,THE FIRST STATE BANK,OK,170370,100M-1B,specialist,Agriculture,0.6110,,,,,Agriculture,0.6110,agricultural
+23099,THE BANK OF PROTECTION,KS,156339,100M-1B,specialist,Agriculture,0.5722,a_ag_prod,0.3714,,,Agriculture|Securities,0.7851,agricultural
+9007,HEARTLAND STATE BANK,SD,154543,100M-1B,specialist,Agriculture,0.6679,a_ag_prod,0.5400,,,Agriculture,0.6679,agricultural
+16547,BANK PLUS,IA,151834,100M-1B,specialist,Agriculture,0.5910,,,,,Agriculture|Business,0.7066,agricultural
+13962,BANK OF HARTINGTON,NE,146329,100M-1B,specialist,Agriculture,0.5054,a_ag_prod,0.3900,,,Agriculture|Securities,0.6632,agricultural
+15741,COMMERCIAL BANK OF MOTT,ND,140329,100M-1B,specialist,Agriculture,0.6012,,,,,Agriculture,0.6012,agricultural
+9735,STATE BANK OF NEW RICHLAND,MN,123199,100M-1B,specialist,Agriculture,0.6135,a_ag_land,0.4151,,,Agriculture,0.6135,agricultural
+9121,STATE BANK OF BOTTINEAU,ND,122342,100M-1B,specialist,Agriculture,0.5424,,,,,Agriculture|Residential,0.6825,agricultural
+5405,FIRST BANK AND TRUST OF FULLERTON,NE,115458,100M-1B,specialist,Agriculture,0.5568,,,,,Agriculture|Securities,0.7760,agricultural
+10162,FIRST STATE BANK MINNESOTA,MN,105545,100M-1B,specialist,Agriculture,0.5926,,,,,Agriculture|Liquidity,0.7001,agricultural
+11764,SIBLEY STATE BANK,IA,104789,100M-1B,specialist,Agriculture,0.5868,a_ag_prod,0.4506,,,Agriculture|Securities,0.8501,agricultural
+8207,PRAIRIE SUN BANK,MN,104367,100M-1B,specialist,Agriculture,0.5016,,,,,Agriculture|Securities,0.6403,agricultural
+19087,BANK OF LINDSAY,NE,102905,100M-1B,specialist,Agriculture,0.6746,,,,,Agriculture,0.6746,agricultural
+8833,CURRIE STATE BANK,MN,102644,100M-1B,specialist,Agriculture,0.6810,,,,,Agriculture,0.6810,agricultural
+4476,LOGAN STATE BANK,IA,89839,<100M,specialist,Agriculture,0.5774,,,,,Agriculture|Residential,0.7561,agricultural
+13251,CHAMBERS STATE BANK,NE,86925,<100M,specialist,Agriculture,0.5886,,,,,Agriculture|Liquidity,0.7911,agricultural
+16154,BANK OF ELGIN,NE,86112,<100M,specialist,Agriculture,0.6062,,,,,Agriculture,0.6062,agricultural
+11261,MCCLAVE STATE BANK,CO,83356,<100M,specialist,Agriculture,0.5599,,,,,Agriculture|Business,0.7331,agricultural
+14281,FIRST BANK OF UTICA,NE,76085,<100M,specialist,Agriculture,0.5149,,,,,Agriculture|Liquidity,0.7104,agricultural
+13196,PEOPLES STATE BANK,ND,70332,<100M,specialist,Agriculture,0.5056,,,,,Agriculture|Liquidity,0.7380,agricultural
+8858,STATE BANK OF CHANDLER,MN,70097,<100M,specialist,Agriculture,0.5198,,,,,Agriculture|Liquidity,0.6741,agricultural
+9819,NEBRASKA STATE BANK,NE,68866,<100M,specialist,Agriculture,0.7228,a_ag_land,0.4909,,,Agriculture,0.7228,agricultural
+8845,FARMERS AND MERCHANTS STATE BANK OF APPLETON,MN,59110,<100M,specialist,Agriculture,0.6441,,,,,Agriculture,0.6441,agricultural
+9120,ROLETTE STATE BANK,ND,50137,<100M,specialist,Agriculture,0.5464,a_ag_prod,0.4072,,,Agriculture|Liquidity,0.7103,agricultural
+16394,TABLE GROVE STATE BANK,IL,47548,<100M,specialist,Agriculture,0.5076,a_ag_land,0.3322,,,Agriculture|Securities,0.7344,agricultural
+9417,GRANT COUNTY STATE BANK,ND,45456,<100M,specialist,Agriculture,0.5225,,,,,Agriculture|Liquidity,0.9631,agricultural
+18724,CITIZENS STATE BANK,NE,38616,<100M,specialist,Agriculture,0.7251,a_ag_prod,0.4402,,,Agriculture,0.7251,agricultural
+4494,THE FIRST NATIONAL BANK OF PRIMGHAR,IA,36139,<100M,specialist,Agriculture,0.5509,a_ag_land,0.3843,,,Agriculture|Securities,0.7690,agricultural
+3018,THE FIRST NATIONAL BANK OF FLEMING,CO,31030,<100M,specialist,Agriculture,0.5761,,,,,Agriculture|Business,0.7291,agricultural
+16744,THE PEOPLES STATE BANK,KS,21635,<100M,specialist,Agriculture,0.5176,a_ag_prod,0.3805,,,Agriculture|Residential,0.7221,agricultural
+9087,1ST SOURCE BANK,IN,9338089,1B-10B,specialist,Business,0.5564,a_bus_ci,0.5079,,,Business|Securities,0.7191,commercial
+30776,"PATHWARD, NATIONAL ASSOCIATION",SD,7249955,1B-10B,specialist,Business,0.6331,a_bus_ci,0.6279,,,Business,0.6331,commercial
+57056,CELTIC BANK,UT,5808068,1B-10B,specialist,Business,0.7262,,,,,Business,0.7262,commercial
+58140,"ESQUIRE BANK, NATIONAL ASSOCIATION",NY,4795526,1B-10B,specialist,Business,0.5140,a_bus_ci,0.5034,,,Business|Commercial real estate,0.7143,commercial
+10988,STEARNS BANK NATIONAL ASSOCIATION,MN,3256975,1B-10B,specialist,Business,0.5337,a_bus_ci,0.4299,,,Business|Commercial real estate,0.7701,commercial
+34404,WEBBANK,UT,2851280,1B-10B,specialist,Business,0.5330,a_bus_ci,0.5330,,,Business|Consumer,0.8077,commercial
+18734,"NEWTEK BANK, NATIONAL ASSOCIATION",FL,2818850,1B-10B,specialist,Business,0.5262,,,,,Business|Commercial real estate,0.7163,commercial
+9123,WESTERN STATE BANK,ND,2507222,1B-10B,specialist,Business,0.5443,a_bus_ci,0.4823,,,Business|Commercial real estate,0.7602,commercial
+26960,FIRST BANK OF THE LAKE,MO,2388256,1B-10B,specialist,Business,0.8648,,,,,Business,0.8648,commercial
+1068,CASS COMMERCIAL BANK,MO,1399709,1B-10B,specialist,Business,0.6156,,,,,Business,0.6156,commercial
+10160,VERSABANK USA NATIONAL ASSOCIATION,MN,1222083,1B-10B,specialist,Business,0.6270,a_bus_ci,0.6270,,,Business,0.6270,commercial
+57920,PRIME ALLIANCE BANK,UT,1195472,1B-10B,specialist,Business,0.5110,a_bus_ci,0.5099,,,Business|Financial and other lending,0.7518,commercial
+57703,"T BANK, NATIONAL ASSOCIATION",TX,1166857,1B-10B,specialist,Business,0.6025,,,,,Business,0.6025,commercial
+59099,ENDEAVOR BANK,CA,834408,100M-1B,specialist,Business,0.5243,,,,,Business|Commercial real estate,0.7451,commercial
+57101,MISSION VALLEY BANK,CA,788911,100M-1B,specialist,Business,0.5134,a_bus_ci,0.3112,,,Business|Commercial real estate,0.7858,commercial
+58511,PLATINUM BANK,MN,728772,100M-1B,specialist,Business,0.5309,a_bus_ci,0.3513,,,Business|Commercial real estate,0.7421,commercial
+59287,ENTREBANK,MN,609691,100M-1B,specialist,Business,0.5439,a_bus_ci,0.4654,,,Business|Commercial real estate,0.7955,commercial
+3661,UNION NATIONAL BANK AND TRUST COMPANY OF ELGIN,IL,439925,100M-1B,specialist,Business,0.5144,a_bus_ownocc,0.3998,,,Business|Commercial real estate,0.7809,commercial
+58148,MILESTONE BANK,UT,341748,100M-1B,specialist,Business,0.7316,a_bus_ci,0.6807,,,Business,0.7316,commercial
+59195,FWBANK,IL,211732,100M-1B,specialist,Business,0.5222,,,,,Business|Securities,0.6897,commercial
+59289,WALDEN MUTUAL BANK,NH,200298,100M-1B,specialist,Business,0.5402,a_bus_ci,0.3717,,,Business|Securities,0.7495,commercial
+59283,INTEGRO BANK,AZ,197347,100M-1B,specialist,Business,0.5390,a_bus_ownocc,0.3603,,,Business|Commercial real estate,0.7360,commercial
+57571,CONTINENTAL BANK,UT,192041,100M-1B,specialist,Business,0.6938,a_bus_ci,0.6461,,,Business,0.6938,commercial
+59314,ICON BUSINESS BANK,CA,178358,100M-1B,specialist,Business,0.5732,a_bus_ci,0.3552,,,Business|Liquidity,0.7046,commercial
+58037,CALIFORNIA BUSINESS BANK,CA,141236,100M-1B,specialist,Business,0.5539,,,,,Business|Liquidity,0.7498,commercial
+10984,SECURITY BANK MINNESOTA,MN,140773,100M-1B,specialist,Business,0.5463,a_bus_ci,0.5008,,,Business|Securities,0.7319,commercial
+59273,GAINEY BUSINESS BANK,AZ,123232,100M-1B,specialist,Business,0.5764,a_bus_ci,0.4487,,,Business|Commercial real estate,0.8739,commercial
+59204,LEGACY BANK,CA,103592,100M-1B,specialist,Business,0.5786,,,,,Business|Liquidity,0.8574,commercial
+58426,WEST VALLEY NATIONAL BANK,AZ,76576,<100M,specialist,Business,0.5765,,,,,Business|Commercial real estate,0.8395,commercial
+16330,BATTLE CREEK STATE BANK,NE,70034,<100M,specialist,Business,0.5879,a_bus_ci,0.5879,,,Business|Agriculture,0.7351,commercial
+13960,THE BANK OF HOUSTON,MO,68027,<100M,specialist,Business,0.6097,a_bus_ownocc,0.3716,,,Business,0.6097,commercial
+10145,HART COUNTY BANK AND TRUST COMPANY,KY,23973,<100M,specialist,Business,0.5130,a_bus_ci,0.4034,,,Business|Commercial real estate,0.7405,commercial
+24156,OCEAN BANK,FL,7598506,1B-10B,specialist,Commercial real estate,0.5593,a_cre_nonown,0.4056,,,Commercial real estate|Business,0.7136,commercial
+18983,RIVER CITY BANK,CA,6381595,1B-10B,specialist,Commercial real estate,0.6536,,,,,Commercial real estate,0.6536,commercial
+29546,GREAT SOUTHERN BANK,MO,5824608,1B-10B,specialist,Commercial real estate,0.5369,,,,,Commercial real estate|Residential,0.6987,commercial
+58210,BRIDGEWATER BANK,MN,5605046,1B-10B,specialist,Commercial real estate,0.5399,,,,,Commercial real estate|Business,0.6786,commercial
+35361,FIVE STAR BANK,CA,5556197,1B-10B,specialist,Commercial real estate,0.5809,,,,,Commercial real estate|Business,0.7414,commercial
+19690,NORTHEAST BANK,ME,5353523,1B-10B,specialist,Commercial real estate,0.5914,a_cre_nonown,0.4590,,,Commercial real estate|Financial and other lending,0.7607,commercial
+58596,CARTER BANK & TRUST,VA,4718060,1B-10B,specialist,Commercial real estate,0.5151,a_cre_nonown,0.3305,,,Commercial real estate|Residential,0.6848,commercial
+90211,HINGHAM INSTITUTION FOR SAVINGS,MA,4581158,1B-10B,specialist,Commercial real estate,0.6130,,,,,Commercial real estate,0.6130,commercial
+30076,"SPENCER SAVINGS BANK, SLA",NJ,4090340,1B-10B,specialist,Commercial real estate,0.5623,a_cre_multi,0.3664,,,Commercial real estate|Residential,0.7058,commercial
+31189,"PONCE BANK, NATIONAL ASSOCIATION",NY,3674361,1B-10B,specialist,Commercial real estate,0.6610,,,,,Commercial real estate,0.6610,commercial
+35530,FIRST CAROLINA BANK,NC,3670535,1B-10B,specialist,Commercial real estate,0.5127,a_cre_nonown,0.3086,,,Commercial real estate|Business,0.6860,commercial
+19008,PARKWAY BANK AND TRUST COMPANY,IL,3573475,1B-10B,specialist,Commercial real estate,0.5225,,,,,Commercial real estate|Business,0.7863,commercial
+6423,AMBOY BANK,NJ,3099179,1B-10B,specialist,Commercial real estate,0.5142,,,,,Commercial real estate|Securities,0.6972,commercial
+19573,LAKESIDE BANK,IL,2886140,1B-10B,specialist,Commercial real estate,0.5722,,,,,Commercial real estate|Business,0.7301,commercial
+27074,STATE BANK OF TEXAS,TX,2490229,1B-10B,specialist,Commercial real estate,0.7873,a_cre_nonown,0.7186,,,Commercial real estate,0.7873,commercial
+29147,NORTHEAST COMMUNITY BANK,NY,2211777,1B-10B,specialist,Commercial real estate,0.8358,a_cre_constr,0.6637,,,Commercial real estate,0.8358,commercial
+16250,MARQUETTE BANK,IL,2031134,1B-10B,specialist,Commercial real estate,0.5126,a_cre_multi,0.3925,,,Commercial real estate|Securities,0.7319,commercial
+22319,LEGACY BANK & TRUST COMPANY,MO,1860253,1B-10B,specialist,Commercial real estate,0.5590,,,,,Commercial real estate|Liquidity,0.7099,commercial
+24540,BANK OF NEW ENGLAND,NH,1799416,1B-10B,specialist,Commercial real estate,0.7375,,,,,Commercial real estate,0.7375,commercial
+35430,OPTIMUMBANK,FL,1549457,1B-10B,specialist,Commercial real estate,0.5054,a_cre_nonown,0.4274,,,Commercial real estate|Business,0.7309,commercial
+32282,MALAGA BANK F.S.B.,CA,1462781,1B-10B,specialist,Commercial real estate,0.7988,a_cre_multi,0.7736,,,Commercial real estate,0.7988,commercial
+58626,GBANK,NV,1452050,1B-10B,specialist,Commercial real estate,0.6356,a_cre_nonown,0.6212,,,Commercial real estate,0.6356,commercial
+58060,FIRST GENERAL BANK,CA,1198616,1B-10B,specialist,Commercial real estate,0.5166,a_cre_nonown,0.3185,,,Commercial real estate|Business,0.7111,commercial
+58584,AMERICAN PRIDE BANK,GA,1192099,1B-10B,specialist,Commercial real estate,0.5302,a_cre_nonown,0.4326,,,Commercial real estate|Liquidity,0.6814,commercial
+27267,AMERASIA BANK,NY,1075219,1B-10B,specialist,Commercial real estate,0.5407,a_cre_nonown,0.3707,,,Commercial real estate|Securities,0.6780,commercial
+21606,HCN BANK,CA,1051778,1B-10B,specialist,Commercial real estate,0.6958,a_cre_nonown,0.6618,,,Commercial real estate,0.6958,commercial
+14995,RIVER BANK,WI,1009780,1B-10B,specialist,Commercial real estate,0.5889,,,,,Commercial real estate,0.5889,commercial
+58469,"AMERICAN PLUS BANK, N.A.",CA,934458,100M-1B,specialist,Commercial real estate,0.6966,a_cre_nonown,0.4647,,,Commercial real estate,0.6966,commercial
+14769,DMB COMMUNITY BANK,WI,882706,100M-1B,specialist,Commercial real estate,0.6410,a_cre_multi,0.5321,,,Commercial real estate,0.6410,commercial
+58712,FREEDOM BANK,NJ,854366,100M-1B,specialist,Commercial real estate,0.5873,,,,,Commercial real estate|Residential,0.7735,commercial
+17230,ALBANK NATIONAL ASSOCIATION,IL,741508,100M-1B,specialist,Commercial real estate,0.5869,a_cre_multi,0.3936,,,Commercial real estate|Liquidity,0.7606,commercial
+23966,ONEUNITED BANK,MA,658206,100M-1B,specialist,Commercial real estate,0.5987,a_cre_multi,0.5985,,,Commercial real estate|Securities,0.8389,commercial
+26487,WALPOLE CO-OPERATIVE BANK,MA,655142,100M-1B,specialist,Commercial real estate,0.5419,,,,,Commercial real estate|Residential,0.7423,commercial
+58668,SPRING BANK,NY,628375,100M-1B,specialist,Commercial real estate,0.5196,a_cre_nonown,0.3695,,,Commercial real estate|Securities,0.6678,commercial
+33380,ENTERPRISE BANK,NE,584698,100M-1B,specialist,Commercial real estate,0.5339,a_cre_nonown,0.3719,,,Commercial real estate|Business,0.7209,commercial
+14327,HORIZON BANK,NE,573703,100M-1B,specialist,Commercial real estate,0.5830,,,,,Commercial real estate|Liquidity,0.6984,commercial
+58401,MEGA BANK,CA,566905,100M-1B,specialist,Commercial real estate,0.5754,,,,,Commercial real estate|Liquidity,0.7123,commercial
+59154,PIERMONT BANK,NY,505830,100M-1B,specialist,Commercial real estate,0.5169,a_cre_multi,0.4421,,,Commercial real estate|Liquidity,0.7150,commercial
+59144,OHIO STATE BANK,OH,500281,100M-1B,specialist,Commercial real estate,0.5164,,,,,Commercial real estate|Residential,0.7624,commercial
+11347,GRINNELL STATE BANK,IA,488393,100M-1B,specialist,Commercial real estate,0.5149,a_cre_nonown,0.4494,,,Commercial real estate|Securities,0.6865,commercial
+58234,PACIFIC ALLIANCE BANK,CA,445036,100M-1B,specialist,Commercial real estate,0.5361,a_cre_nonown,0.3725,,,Commercial real estate|Liquidity,0.6834,commercial
+18564,FIRST NATIONAL BANK OF BROOKFIELD,IL,438564,100M-1B,specialist,Commercial real estate,0.6487,a_cre_multi,0.4198,,,Commercial real estate,0.6487,commercial
+59265,WATERFALL BANK,FL,417245,100M-1B,specialist,Commercial real estate,0.5947,a_cre_nonown,0.4422,,,Commercial real estate|Business,0.8264,commercial
+59193,FOUNDERS BANK,DC,410201,100M-1B,specialist,Commercial real estate,0.5776,a_cre_nonown,0.3668,,,Commercial real estate|Residential,0.7516,commercial
+58687,TOUCHMARK NATIONAL BANK,GA,404360,100M-1B,specialist,Commercial real estate,0.5163,a_cre_nonown,0.5156,,,Commercial real estate|Business,0.7288,commercial
+2068,THE FAHEY BANKING COMPANY,OH,389927,100M-1B,specialist,Commercial real estate,0.6218,a_cre_nonown,0.4950,,,Commercial real estate,0.6218,commercial
+30722,UNIVERSAL BANK,CA,385690,100M-1B,specialist,Commercial real estate,0.6144,a_cre_multi,0.4095,,,Commercial real estate,0.6144,commercial
+35331,"LIBERTY BANK, NATIONAL ASSOCIATION",CA,374576,100M-1B,specialist,Commercial real estate,0.7076,,,,,Commercial real estate,0.7076,commercial
+59245,GENESIS BANK,CA,362736,100M-1B,specialist,Commercial real estate,0.5158,a_cre_multi,0.4412,,,Commercial real estate|Liquidity,0.7847,commercial
+6662,RIVERHILLS BANK,OH,330809,100M-1B,specialist,Commercial real estate,0.5763,a_cre_multi,0.4700,,,Commercial real estate|Business,0.7163,commercial
+34585,PACIFIC CREST BANK,WA,321132,100M-1B,specialist,Commercial real estate,0.5307,,,,,Commercial real estate|Residential,0.6826,commercial
+23749,MISSION NATIONAL BANK,CA,290194,100M-1B,specialist,Commercial real estate,0.5019,a_cre_nonown,0.3729,,,Commercial real estate|Residential,0.7263,commercial
+29745,MARATHON BANK,WI,258918,100M-1B,specialist,Commercial real estate,0.5480,a_cre_nonown,0.3329,,,Commercial real estate|Residential,0.8052,commercial
+26271,HOME BANK OF CALIFORNIA,CA,257037,100M-1B,specialist,Commercial real estate,0.5287,a_cre_nonown,0.4213,,,Commercial real estate|Business,0.7429,commercial
+13242,FARMERS & MERCHANTS STATE BANK,WI,244618,100M-1B,specialist,Commercial real estate,0.5442,a_cre_multi,0.3739,,,Commercial real estate|Residential,0.7807,commercial
+58025,VERUS BANK OF COMMERCE,CO,212651,100M-1B,specialist,Commercial real estate,0.5771,a_cre_nonown,0.5160,,,Commercial real estate|Business,0.7304,commercial
+31406,FIRST FEDERAL SAVINGS AND LOAN ASSOCIATION OF SAN RAFAEL,CA,212397,100M-1B,specialist,Commercial real estate,0.8828,a_cre_multi,0.7901,,,Commercial real estate,0.8828,commercial
+57312,TOWN & COUNTRY BANK,NV,210313,100M-1B,specialist,Commercial real estate,0.5824,a_cre_nonown,0.4210,,,Commercial real estate|Business,0.7219,commercial
+23805,UNITED PACIFIC BANK,CA,199102,100M-1B,specialist,Commercial real estate,0.5863,a_cre_nonown,0.4851,,,Commercial real estate|Business,0.7557,commercial
+28712,FIRST FEDERAL SAVINGS OF MIDDLETOWN,NY,189883,100M-1B,specialist,Commercial real estate,0.7387,,,,,Commercial real estate,0.7387,commercial
+32277,EASTERN INTERNATIONAL BANK,CA,129349,100M-1B,specialist,Commercial real estate,0.6513,a_cre_nonown,0.4358,,,Commercial real estate,0.6513,commercial
+23373,UNITED ORIENT BANK,NY,103672,100M-1B,specialist,Commercial real estate,0.5176,a_cre_multi,0.4047,,,Commercial real estate|Residential,0.6904,commercial
+4297,"CAPITAL ONE, NATIONAL ASSOCIATION",VA,661462000,>=100B,specialist,Consumer,0.5067,a_con_card,0.3659,,,Consumer|Securities,0.6446,credit_card
+27471,AMERICAN EXPRESS NATIONAL BANK,UT,212673505,>=100B,specialist,Consumer,0.5529,a_con_card,0.5147,,,Consumer|Business,0.7700,credit_card
+27314,SYNCHRONY BANK,UT,115966000,>=100B,specialist,Consumer,0.7744,a_con_card,0.7318,,,Consumer,0.7744,credit_card
+26881,"SOFI BANK, NATIONAL ASSOCIATION",UT,63537620,10B-100B,specialist,Consumer,0.7670,a_con_other,0.7572,,,Consumer,0.7670,consumer
+57203,BARCLAYS BANK DELAWARE,DE,42489000,10B-100B,specialist,Consumer,0.6803,a_con_card,0.6637,,,Consumer,0.6803,credit_card
+58177,SALLIE MAE BANK,UT,28863320,10B-100B,specialist,Consumer,0.7190,a_con_other,0.7190,,,Consumer,0.7190,consumer
+35141,BMW BANK OF NORTH AMERICA,UT,14582457,10B-100B,specialist,Consumer,0.7431,a_con_auto,0.7431,,,Consumer,0.7431,consumer
+57570,COMENITY CAPITAL BANK,UT,14452664,10B-100B,specialist,Consumer,0.7733,a_con_card,0.7360,,,Consumer,0.7733,credit_card
+34519,MERRICK BANK,UT,9259276,1B-10B,specialist,Consumer,0.8382,a_con_card,0.6040,,,Consumer,0.8382,credit_card
+27499,COMENITY BANK,DE,7617964,1B-10B,specialist,Consumer,0.7693,a_con_card,0.7693,,,Consumer,0.7693,credit_card
+57449,MEDALLION BANK,UT,3009361,1B-10B,specialist,Consumer,0.9014,a_con_other,0.9014,,,Consumer,0.9014,consumer
+58257,DR BANK,CT,1106592,1B-10B,specialist,Consumer,0.5392,a_con_other,0.5391,,,Consumer|Residential,0.6714,consumer
+34313,EAGLEMARK SAVINGS BANK,NV,762988,100M-1B,specialist,Consumer,0.9074,a_con_other,0.9074,,,Consumer,0.9074,consumer
+26704,BALBOA THRIFT AND LOAN ASSOCIATION,CA,375226,100M-1B,specialist,Consumer,0.5680,a_con_auto,0.5309,,,Consumer|Commercial real estate,0.8204,commercial
+9450,FIRST BANK OF OHIO,OH,276723,100M-1B,specialist,Consumer,0.6774,a_con_auto,0.6077,,,Consumer,0.6774,consumer
+25803,HATCH BANK,CA,178701,100M-1B,specialist,Consumer,0.5723,a_con_other,0.5717,,,Consumer|Liquidity,0.7773,consumer
+15817,GENESIS BANK,MS,103146,100M-1B,specialist,Consumer,0.6638,a_con_other,0.6545,,,Consumer,0.6638,consumer
+58457,TRISTATE CAPITAL BANK,PA,24827146,10B-100B,specialist,Financial and other lending,0.5827,a_fin_other,0.5191,,,Financial and other lending|Commercial real estate,0.7188,
+34953,NORTHPOINTE BANK,MI,7666118,1B-10B,specialist,Financial and other lending,0.5198,a_fin_inst,0.5198,,,Financial and other lending|Residential,0.8845,
+623,DEUTSCHE BANK TRUST COMPANY AMERICAS,NY,42453000,10B-100B,specialist,Liquidity,0.5777,a_liq,0.5777,,,Liquidity|Financial and other lending,0.7466,
+59378,"EREBOR BANK, N.A.",OH,8674257,1B-10B,specialist,Liquidity,0.8539,a_liq,0.8539,,,Liquidity,0.8539,
+20099,TEXAS EXCHANGE BANK,TX,4434129,1B-10B,specialist,Liquidity,0.6166,a_liq,0.6166,,,Liquidity,0.6166,
+21843,MIZUHO BANK (USA),NY,1748883,1B-10B,specialist,Liquidity,0.7313,a_liq,0.7313,,,Liquidity,0.7313,
+13718,"WELLS FARGO TRUST COMPANY, NATIONAL ASSOCIATION",UT,1337494,1B-10B,specialist,Liquidity,0.5623,a_liq,0.5623,,,Liquidity,0.5623,
+57047,U.S. BANK TRUST NATIONAL ASSOCIATION,DE,971544,100M-1B,specialist,Liquidity,0.9578,a_liq,0.9578,,,Liquidity,0.9578,
+35533,FIRST ELECTRONIC BANK,UT,500896,100M-1B,specialist,Liquidity,0.5818,a_liq,0.5818,,,Liquidity|Consumer,0.9566,consumer
+27503,THE BERKSHIRE BANK,NY,483722,100M-1B,specialist,Liquidity,0.5906,a_liq,0.5906,,,Liquidity|Commercial real estate,0.8139,
+59190,"VARO BANK, NATIONAL ASSOCIATION",UT,347620,100M-1B,specialist,Liquidity,0.5386,a_liq,0.5386,,,Liquidity|Consumer,0.8084,
+59354,BANKMIAMI,FL,324284,100M-1B,specialist,Liquidity,0.6034,a_liq,0.6034,,,Liquidity,0.6034,commercial
+15104,BANK OF YORK,SC,319756,100M-1B,specialist,Liquidity,0.5249,a_liq,0.5249,,,Liquidity|Securities,0.6509,
+58482,BANK OF MONTANA,MT,286763,100M-1B,specialist,Liquidity,0.7339,a_liq,0.7339,,,Liquidity,0.7339,
+34465,"WELLS FARGO DELAWARE TRUST COMPANY, NATIONAL ASSOCIATION",DE,244659,100M-1B,specialist,Liquidity,0.9729,a_liq,0.9729,,,Liquidity,0.9729,
+34193,APPLIED BANK,DE,240827,100M-1B,specialist,Liquidity,0.7797,a_liq,0.7797,,,Liquidity,0.7797,
+91406,"FIDELITY DIGITAL ASSETS, NATIONAL ASSOCIATION",MA,224189,100M-1B,specialist,Liquidity,0.8002,a_liq,0.8002,,,Liquidity,0.8002,
+59369,LIBERTY BANK OF NEW JERSEY,NJ,141627,100M-1B,specialist,Liquidity,0.8738,a_liq,0.8738,,,Liquidity,0.8738,
+59345,FIVE RIVERS BANK,NJ,113681,100M-1B,specialist,Liquidity,0.7673,a_liq,0.7673,,,Liquidity,0.7673,commercial
+58586,TURTLE MOUNTAIN STATE BANK,ND,111897,100M-1B,specialist,Liquidity,0.5077,a_liq,0.5077,,,Liquidity|Business,0.6910,agricultural
+59377,ECHELON BANK,FL,87450,<100M,specialist,Liquidity,0.7567,a_liq,0.7567,,,Liquidity,0.7567,
+492,WESTERN DAKOTA BANK,SD,79547,<100M,specialist,Liquidity,0.6042,a_liq,0.6042,,,Liquidity,0.6042,agricultural
+13959,CBW BANK,KS,77491,<100M,specialist,Liquidity,0.7872,a_liq,0.7872,,,Liquidity,0.7872,
+3158,CITIZENS NATIONAL BANK OF CROSBYTON,TX,77381,<100M,specialist,Liquidity,0.5801,a_liq,0.5801,,,Liquidity|Agriculture,0.7850,agricultural
+21761,"JPMORGAN CHASE BANK, DEARBORN",MI,71953,<100M,specialist,Liquidity,0.9740,a_liq,0.9740,,,Liquidity,0.9740,
+22839,LATIMER STATE BANK,OK,64190,<100M,specialist,Liquidity,0.5487,a_liq,0.5487,,,Liquidity|Securities,0.7962,
+15749,THE SECURITY STATE BANK,SD,61069,<100M,specialist,Liquidity,0.5054,a_liq,0.5054,,,Liquidity|Agriculture,0.7122,agricultural
+59381,PORTRAIT BANK,FL,56594,<100M,specialist,Liquidity,0.9021,a_liq,0.9021,,,Liquidity,0.9021,
+6156,FARMERS STATE BANK,WA,54032,<100M,specialist,Liquidity,0.5513,a_liq,0.5513,,,Liquidity|Securities,0.9204,
+59379,CORNERSTONE COMMUNITY BANK,KY,52678,<100M,specialist,Liquidity,0.6393,a_liq,0.6393,,,Liquidity,0.6393,
+59360,HOUSTON BANK & TRUST,TX,50326,<100M,specialist,Liquidity,0.8318,a_liq,0.8318,,,Liquidity,0.8318,commercial
+59362,SOLUTIONS PLUS BANK,AL,49974,<100M,specialist,Liquidity,0.7510,a_liq,0.7510,,,Liquidity,0.7510,
+33855,CREDIT FIRST NATIONAL ASSOCIATION,OH,39760,<100M,specialist,Liquidity,0.9446,a_liq,0.9446,,,Liquidity,0.9446,
+59385,PRIVATE BANK & TRUST,GA,39320,<100M,specialist,Liquidity,0.8858,a_liq,0.8858,,,Liquidity,0.8858,
+526,FARMERS STATE BANK,WY,37387,<100M,specialist,Liquidity,0.5258,a_liq,0.5258,,,Liquidity|Residential,0.6755,
+59365,GENERATIONS COMMUNITY BANK,IN,33590,<100M,specialist,Liquidity,0.6851,a_liq,0.6851,,,Liquidity,0.6851,
+59364,NOLA BANK,LA,28767,<100M,specialist,Liquidity,0.9155,a_liq,0.9155,,,Liquidity,0.9155,
+3303,THE FIRST NATIONAL BANK OF LIPAN,TX,27268,<100M,specialist,Liquidity,0.5444,a_liq,0.5444,,,Liquidity|Securities,0.6992,
+17825,BOELUS STATE BANK,NE,24236,<100M,specialist,Liquidity,0.6170,a_liq,0.6170,,,Liquidity,0.6170,agricultural
+18483,ANDES STATE BANK,SD,23796,<100M,specialist,Liquidity,0.5253,a_liq,0.5253,,,Liquidity|Agriculture,0.6897,agricultural
+16516,NEBRASKA STATE BANK,NE,22574,<100M,specialist,Liquidity,0.5272,a_liq,0.5272,,,Liquidity|Agriculture,0.8691,agricultural
+17632,THE FARMERS STATE BANK,KS,19508,<100M,specialist,Liquidity,0.5931,a_liq,0.5931,,,Liquidity|Agriculture,0.7651,agricultural
+27010,YOUNG AMERICANS BANK,CO,14054,<100M,specialist,Liquidity,0.9830,a_liq,0.9830,,,Liquidity,0.9830,
+26816,"STITCH BANK, INC.",UT,11188,<100M,specialist,Liquidity,0.8031,a_liq,0.8031,,,Liquidity,0.8031,
+91405,"ONESOURCE VIRTUAL TRUST BANK, NATIONAL ASSOCIATION",TX,9355,<100M,specialist,Liquidity,1.0000,a_liq,1.0000,,,Liquidity,1.0000,
+58216,BMO HARRIS CENTRAL NATIONAL ASSOCIATION,IL,8226,<100M,specialist,Liquidity,0.9782,a_liq,0.9782,,,Liquidity,0.9782,
+57834,EMIGRANT MERCANTILE BANK,NY,3503,<100M,specialist,Liquidity,1.0000,a_liq,1.0000,,,Liquidity,1.0000,
+30012,THIRD FEDERAL SAVINGS AND LOAN ASSOCIATION OF CLEVELAND,OH,18178459,10B-100B,specialist,Residential,0.9001,a_res_closed,0.6507,,,Residential,0.9001,mortgage
+25178,"BANK OF AMERICA CALIFORNIA, NATIONAL ASSOCIATION",CA,14192000,10B-100B,specialist,Residential,0.6381,a_res_closed,0.6381,,,Residential,0.6381,mortgage
+27981,CAPITOL FEDERAL SAVINGS BANK,KS,9688504,1B-10B,specialist,Residential,0.6000,a_res_closed,0.5906,,,Residential,0.6000,commercial
+27389,WELLS FARGO NATIONAL BANK WEST,NV,8640974,1B-10B,specialist,Residential,0.5436,a_res_closed,0.5436,,,Residential|Liquidity,0.7988,mortgage
+17438,FIRST NATIONAL BANK OF AMERICA,MI,6991852,1B-10B,specialist,Residential,0.8536,a_res_closed,0.8495,,,Residential,0.8536,mortgage
+31945,TRUSTCO BANK,NY,6493125,1B-10B,specialist,Residential,0.7767,a_res_closed,0.7037,,,Residential,0.7767,mortgage
+23287,THE CAPE COD FIVE CENTS SAVINGS BANK,MA,5676647,1B-10B,specialist,Residential,0.6057,a_res_closed,0.5488,,,Residential,0.6057,mortgage
+90250,INSTITUTION FOR SAVINGS IN NEWBURYPORT AND ITS VICINITY,MA,5534741,1B-10B,specialist,Residential,0.5836,a_res_closed,0.5703,,,Residential|Commercial real estate,0.7456,mortgage
+58181,METRO CITY BANK,GA,4543557,1B-10B,specialist,Residential,0.5112,a_res_closed,0.5112,,,Residential|Business,0.6927,commercial
+32296,UNION SAVINGS BANK,OH,4069789,1B-10B,specialist,Residential,0.7398,a_res_closed,0.6736,,,Residential,0.7398,mortgage
+29708,"NORTH AMERICAN SAVINGS BANK, F.S.B.",MO,3226796,1B-10B,specialist,Residential,0.5241,a_res_closed,0.5238,,,Residential|Securities,0.7091,mortgage
+29488,FIRST FEDERAL SAVINGS AND LOAN ASSOCIATION OF LAKEWOOD,OH,3002458,1B-10B,specialist,Residential,0.5595,a_res_closed,0.5276,,,Residential|Commercial real estate,0.6812,mortgage
+5146,"WELLS FARGO BANK SOUTH CENTRAL, NATIONAL ASSOCIATION",TX,2541566,1B-10B,specialist,Residential,0.6569,a_res_closed,0.6563,,,Residential,0.6569,mortgage
+26336,THE VILLAGE BANK,MA,2095658,1B-10B,specialist,Residential,0.5318,a_res_closed,0.4571,,,Residential|Commercial real estate,0.7632,commercial
+18199,NEWTOWN SAVINGS BANK,CT,1993622,1B-10B,specialist,Residential,0.5576,a_res_closed,0.5285,,,Residential|Commercial real estate,0.6757,mortgage
+17897,KENNEBEC SAVINGS BANK,ME,1903044,1B-10B,specialist,Residential,0.5635,a_res_closed,0.5284,,,Residential|Business,0.7128,commercial
+18238,CHELSEA GROTON BANK,CT,1767543,1B-10B,specialist,Residential,0.5220,a_res_closed,0.4925,,,Residential|Securities,0.6882,mortgage
+26517,CAPE & COAST BANK,MA,1733300,1B-10B,specialist,Residential,0.5226,a_res_closed,0.4759,,,Residential|Commercial real estate,0.7305,commercial
+17180,MEREDITH VILLAGE SAVINGS BANK,NH,1673516,1B-10B,specialist,Residential,0.5496,a_res_closed,0.4978,,,Residential|Commercial real estate,0.6683,mortgage
+9176,APEX BANK,TN,1467214,1B-10B,specialist,Residential,0.7016,a_res_closed,0.6279,,,Residential,0.7016,mortgage
+17743,SACO & BIDDEFORD SAVINGS INSTITUTION,ME,1460191,1B-10B,specialist,Residential,0.5342,a_res_closed,0.4886,,,Residential|Commercial real estate,0.7424,commercial
+27998,GUARDIAN SAVINGS BANK,OH,1402033,1B-10B,specialist,Residential,0.7297,a_res_closed,0.6944,,,Residential,0.7297,mortgage
+90190,MARTHA'S VINEYARD BANK,MA,1330321,1B-10B,specialist,Residential,0.6129,a_res_closed,0.5747,,,Residential,0.6129,mortgage
+32718,HELM BANK USA,FL,1183574,1B-10B,specialist,Residential,0.5237,a_res_closed,0.5237,,,Residential|Securities,0.8676,mortgage
+34969,FIRST CENTRAL SAVINGS BANK,NY,1087408,1B-10B,specialist,Residential,0.5195,a_res_closed,0.4656,,,Residential|Commercial real estate,0.8010,commercial
+32242,"LIBERTY SAVINGS BANK, F.S.B.",OH,1079291,1B-10B,specialist,Residential,0.6319,a_res_closed,0.5286,,,Residential,0.6319,mortgage
+29657,"GREAT MIDWEST BANK, S.S.B.",WI,1076425,1B-10B,specialist,Residential,0.6481,a_res_closed,0.6101,,,Residential,0.6481,mortgage
+90203,CAPE ANN SAVINGS BANK,MA,1064250,1B-10B,specialist,Residential,0.5199,a_res_closed,0.4648,,,Residential|Securities,0.7380,mortgage
+28599,OLYMPIA FEDERAL SAVINGS AND LOAN ASSOCIATION,WA,1026049,1B-10B,specialist,Residential,0.6424,a_res_closed,0.6315,,,Residential,0.6424,mortgage
+28706,FIRST FEDERAL SAVINGS AND LOAN ASSOCIATION OF GREENE CO,PA,1025132,1B-10B,specialist,Residential,0.6592,a_res_closed,0.6570,,,Residential,0.6592,mortgage
+90140,ADAMS COMMUNITY BANK,MA,993174,100M-1B,specialist,Residential,0.7013,a_res_closed,0.6619,,,Residential,0.7013,mortgage
+29047,FIRST FEDERAL BANK OF KANSAS CITY,MO,962412,100M-1B,specialist,Residential,0.5394,a_res_closed,0.4959,,,Residential|Securities,0.6560,mortgage
+27238,WINCHESTER CO-OPERATIVE BANK,MA,932657,100M-1B,specialist,Residential,0.6247,a_res_closed,0.5825,,,Residential,0.6247,mortgage
+29011,MECHANICS BANK,OH,919594,100M-1B,specialist,Residential,0.7068,a_res_closed,0.6802,,,Residential,0.7068,mortgage
+57807,QUONTIC BANK,NY,886619,100M-1B,specialist,Residential,0.7269,a_res_closed,0.7234,,,Residential,0.7269,mortgage
+29009,LIBERTY BANK FOR SAVINGS,IL,873013,100M-1B,specialist,Residential,0.5332,a_res_closed,0.5332,,,Residential|Securities,0.8622,mortgage
+31516,FIRST FEDERAL SAVINGS BANK,IN,700335,100M-1B,specialist,Residential,0.6545,a_res_closed,0.5870,,,Residential,0.6545,mortgage
+27763,INFIRST BANK,PA,689457,100M-1B,specialist,Residential,0.5899,a_res_closed,0.5664,,,Residential|Commercial real estate,0.7321,commercial
+30350,THE BANK OF BENNINGTON,VT,670262,100M-1B,specialist,Residential,0.5853,a_res_closed,0.5507,,,Residential|Securities,0.7482,mortgage
+30111,OCONEE FEDERAL SAVINGS AND LOAN ASSOCIATION,SC,669181,100M-1B,specialist,Residential,0.5933,a_res_closed,0.5639,,,Residential|Securities,0.7747,mortgage
+30397,GEDDES FEDERAL SAVINGS AND LOAN ASSOCIATION,NY,668238,100M-1B,specialist,Residential,0.8461,a_res_closed,0.8207,,,Residential,0.8461,mortgage
+28818,CREST SAVINGS BANK,NJ,646321,100M-1B,specialist,Residential,0.5121,a_res_closed,0.4945,,,Residential|Commercial real estate,0.6444,mortgage
+18038,CLAREMONT SAVINGS BANK,NH,627339,100M-1B,specialist,Residential,0.5194,a_res_closed,0.5001,,,Residential|Business,0.6564,commercial
+30155,"HATBORO FEDERAL SAVINGS, FA",PA,596467,100M-1B,specialist,Residential,0.8074,a_res_closed,0.7586,,,Residential,0.8074,mortgage
+28859,FIRST PIEDMONT FEDERAL SAVINGS AND LOAN ASSOCIATION OF GAFFNEY,SC,591753,100M-1B,specialist,Residential,0.6430,a_res_closed,0.5483,,,Residential,0.6430,mortgage
+27824,SALEM CO-OPERATIVE BANK,NH,585898,100M-1B,specialist,Residential,0.5388,a_res_closed,0.5152,,,Residential|Commercial real estate,0.7010,commercial
+29838,FIRST FEDERAL SAVINGS AND LOAN ASSOCIATION OF LORAIN,OH,570517,100M-1B,specialist,Residential,0.7892,a_res_closed,0.7659,,,Residential,0.7892,mortgage
+26922,THE COOPERATIVE BANK,MA,549434,100M-1B,specialist,Residential,0.5547,a_res_closed,0.4981,,,Residential|Commercial real estate,0.7566,commercial
+29835,MILFORD FEDERAL BANK,MA,536894,100M-1B,specialist,Residential,0.7671,a_res_closed,0.7038,,,Residential,0.7671,mortgage
+27697,FIFTH DISTRICT SAVINGS BANK,LA,536719,100M-1B,specialist,Residential,0.6222,a_res_closed,0.6029,,,Residential,0.6222,mortgage
+29800,LISLE SAVINGS BANK,IL,536391,100M-1B,specialist,Residential,0.5233,a_res_closed,0.5165,,,Residential|Securities,0.8331,mortgage
+30260,CROSS COUNTY SAVINGS BANK,NY,530308,100M-1B,specialist,Residential,0.5486,a_res_closed,0.4960,,,Residential|Commercial real estate,0.7483,mortgage
+15969,RONDOUT SAVINGS BANK,NY,514569,100M-1B,specialist,Residential,0.5424,a_res_closed,0.5127,,,Residential|Commercial real estate,0.6726,mortgage
+29035,"HANCOCK COUNTY SAVINGS BANK, F.S.B.",WV,512808,100M-1B,specialist,Residential,0.7998,a_res_closed,0.7573,,,Residential,0.7998,mortgage
+90268,SEAMEN'S BANK,MA,505282,100M-1B,specialist,Residential,0.5263,a_res_closed,0.4996,,,Residential|Securities,0.6818,mortgage
+11113,HAMLIN BANK AND TRUST COMPANY,PA,501048,100M-1B,specialist,Residential,0.5141,a_res_closed,0.5141,,,Residential|Securities,0.8123,mortgage
+28780,ARUNDEL BANK,MD,496716,100M-1B,specialist,Residential,0.5588,a_res_closed,0.5328,,,Residential|Commercial real estate,0.7564,mortgage
+29744,FIRST SEACOAST BANK,NH,493742,100M-1B,specialist,Residential,0.5055,a_res_closed,0.4663,,,Residential|Securities,0.6883,commercial
+30315,FIRST FEDERAL SAVINGS BANK OF LINCOLNTON,NC,472258,100M-1B,specialist,Residential,0.6294,a_res_closed,0.5714,,,Residential,0.6294,mortgage
+2608,THE NATIONAL GRAND BANK OF MARBLEHEAD,MA,445997,100M-1B,specialist,Residential,0.6971,a_res_closed,0.6651,,,Residential,0.6971,mortgage
+28213,"WINTER HILL BANK, FSB",MA,422376,100M-1B,specialist,Residential,0.5078,a_res_closed,0.4943,,,Residential|Commercial real estate,0.7120,mortgage
+18028,SUGAR RIVER BANK,NH,416449,100M-1B,specialist,Residential,0.5306,a_res_closed,0.5165,,,Residential|Securities,0.7090,mortgage
+28924,FIRST FEDERAL SAVINGS BANK,IL,407779,100M-1B,specialist,Residential,0.5031,a_res_closed,0.4839,,,Residential|Securities,0.6799,mortgage
+31694,VOLUNTEER FEDERAL SAVINGS BANK,TN,396622,100M-1B,specialist,Residential,0.5214,a_res_closed,0.4901,,,Residential|Securities,0.7337,mortgage
+8074,THE GARRETT STATE BANK,IN,394537,100M-1B,specialist,Residential,0.5424,a_res_closed,0.5335,,,Residential|Securities,0.7159,mortgage
+28208,SAN LUIS VALLEY FEDERAL BANK,CO,389108,100M-1B,specialist,Residential,0.5481,a_res_closed,0.5193,,,Residential|Securities,0.7272,mortgage
+33565,"DESJARDINS BANK, NATIONAL ASSOCIATION",FL,386128,100M-1B,specialist,Residential,0.7218,a_res_closed,0.7148,,,Residential,0.7218,mortgage
+30812,FIRST FEDERAL SAVINGS AND LOAN ASSOCIATION,MS,383897,100M-1B,specialist,Residential,0.7787,a_res_closed,0.7664,,,Residential,0.7787,mortgage
+16030,THE NORTH COUNTRY SAVINGS BANK,NY,380260,100M-1B,specialist,Residential,0.7898,a_res_closed,0.7601,,,Residential,0.7898,mortgage
+26536,BANKGLOUCESTER,MA,380079,100M-1B,specialist,Residential,0.5428,a_res_closed,0.4839,,,Residential|Business,0.7079,commercial
+17443,PISCATAQUA SAVINGS BANK,NH,369349,100M-1B,specialist,Residential,0.5181,a_res_closed,0.4765,,,Residential|Securities,0.8461,mortgage
+16757,THE CAMPBELL & FETTER BANK,IN,367573,100M-1B,specialist,Residential,0.5562,a_res_closed,0.5390,,,Residential|Securities,0.7282,mortgage
+30680,FIRST SHORE FEDERAL SAVINGS AND LOAN ASSOCIATION,MD,363165,100M-1B,specialist,Residential,0.5059,a_res_closed,0.4960,,,Residential|Consumer,0.6518,mortgage
+1086,THE BANK OF VERSAILLES,MO,361185,100M-1B,specialist,Residential,0.6770,a_res_closed,0.6580,,,Residential,0.6770,mortgage
+31184,CITIZENS SAVINGS BANK,PA,354572,100M-1B,specialist,Residential,0.8252,a_res_closed,0.8013,,,Residential,0.8252,mortgage
+30637,GREENVILLE SAVINGS BANK,PA,347592,100M-1B,specialist,Residential,0.6819,a_res_closed,0.6295,,,Residential,0.6819,mortgage
+2496,THE NATIONAL IRON BANK,CT,340775,100M-1B,specialist,Residential,0.7103,a_res_closed,0.6452,,,Residential,0.7103,mortgage
+33103,"GATEWAY BANK, F.S.B.",CA,329059,100M-1B,specialist,Residential,0.5648,a_res_closed,0.5631,,,Residential|Commercial real estate,0.7968,commercial
+32257,ABACUS FEDERAL SAVINGS BANK,NY,325026,100M-1B,specialist,Residential,0.6381,a_res_closed,0.6348,,,Residential,0.6381,mortgage
+20872,CITIZENS GUARANTY BANK,KY,315325,100M-1B,specialist,Residential,0.5364,a_res_closed,0.5180,,,Residential|Commercial real estate,0.7009,commercial
+28942,"CARTHAGE SAVINGS AND LOAN, NATIONAL ASSOCIATION",NY,310785,100M-1B,specialist,Residential,0.7184,a_res_closed,0.6209,,,Residential,0.7184,mortgage
+33959,"NATBANK, NATIONAL ASSOCIATION",FL,306623,100M-1B,specialist,Residential,0.7310,a_res_closed,0.7233,,,Residential,0.7310,mortgage
+30367,1ST BANK OF SEA ISLE CITY,NJ,303487,100M-1B,specialist,Residential,0.6479,a_res_closed,0.6262,,,Residential,0.6479,mortgage
+90229,WASHINGTON SAVINGS BANK,MA,303349,100M-1B,specialist,Residential,0.5309,a_res_closed,0.4898,,,Residential|Commercial real estate,0.7629,commercial
+29874,DEARBORN FEDERAL SAVINGS BANK,MI,301675,100M-1B,specialist,Residential,0.6278,a_res_closed,0.6134,,,Residential,0.6278,mortgage
+29090,FIRST FEDERAL SAVINGS AND LOAN ASSOCIATION,OH,292608,100M-1B,specialist,Residential,0.5805,a_res_closed,0.4688,,,Residential|Securities,0.7157,mortgage
+31864,"GRAND BANK FOR SAVINGS, FSB",MS,288704,100M-1B,specialist,Residential,0.7018,a_res_closed,0.4926,,,Residential,0.7018,mortgage
+27969,COMMUNITY SAVINGS,OH,283867,100M-1B,specialist,Residential,0.8383,a_res_closed,0.8260,,,Residential,0.8383,mortgage
+29164,FIRST FEDERAL SAVINGS AND LOAN ASSOCIATION OF VALDOSTA,GA,283273,100M-1B,specialist,Residential,0.7101,a_res_closed,0.6692,,,Residential,0.7101,mortgage
+27806,FAIRFIELD FEDERAL SAVINGS AND LOAN ASSOCIATION OF LANCASTER,OH,282560,100M-1B,specialist,Residential,0.8423,a_res_closed,0.7971,,,Residential,0.8423,mortgage
+29937,FIRST FEDERAL SAVINGS BANK OF KENTUCKY,KY,278938,100M-1B,specialist,Residential,0.6883,a_res_closed,0.6305,,,Residential,0.6883,mortgage
+28277,OZARKS FEDERAL SAVINGS AND LOAN ASSOCIATION,MO,278772,100M-1B,specialist,Residential,0.7099,a_res_closed,0.6633,,,Residential,0.7099,mortgage
+31539,THE WILMINGTON SAVINGS BANK,OH,268018,100M-1B,specialist,Residential,0.5593,a_res_closed,0.5332,,,Residential|Commercial real estate,0.7077,mortgage
+90234,MARBLEHEAD BANK,MA,265692,100M-1B,specialist,Residential,0.6546,a_res_closed,0.5469,,,Residential,0.6546,mortgage
+6078,ONE AMERICAN BANK,SD,263494,100M-1B,specialist,Residential,0.6044,a_res_closed,0.5977,,,Residential,0.6044,mortgage
+27965,GREENVILLE FEDERAL,OH,258738,100M-1B,specialist,Residential,0.5086,a_res_closed,0.4790,,,Residential|Business,0.6731,commercial
+30313,EAST WISCONSIN SAVINGS BANK,WI,257271,100M-1B,specialist,Residential,0.5171,a_res_closed,0.4880,,,Residential|Securities,0.7226,mortgage
+30119,PENNCREST BANK,PA,245670,100M-1B,specialist,Residential,0.5546,a_res_closed,0.5410,,,Residential|Securities,0.8265,mortgage
+2317,METHOD BANK,OK,243642,100M-1B,specialist,Residential,0.6155,a_res_closed,0.6148,,,Residential,0.6155,mortgage
+13113,PEOPLES TRUST AND SAVINGS BANK,IN,236296,100M-1B,specialist,Residential,0.5630,a_res_closed,0.5271,,,Residential|Securities,0.7493,mortgage
+32348,"TAYLORSVILLE SAVINGS BANK, SSB",NC,233189,100M-1B,specialist,Residential,0.6135,a_res_closed,0.6009,,,Residential,0.6135,mortgage
+30516,CROSSBRIDGE COMMUNITY BANK,WI,222266,100M-1B,specialist,Residential,0.5325,a_res_closed,0.5159,,,Residential|Business,0.6694,mortgage
+28908,IRON WORKERS SAVINGS BANK,PA,212975,100M-1B,specialist,Residential,0.5237,a_res_closed,0.4947,,,Residential|Commercial real estate,0.6576,mortgage
+29676,"PAPER CITY SAVINGS BANK, S.A.",WI,211307,100M-1B,specialist,Residential,0.5282,a_res_closed,0.4572,,,Residential|Commercial real estate,0.7833,commercial
+6051,APOLLO TRUST COMPANY,PA,207712,100M-1B,specialist,Residential,0.6481,a_res_closed,0.6413,,,Residential,0.6481,mortgage
+30429,MASSENA SAVINGS AND LOAN,NY,202851,100M-1B,specialist,Residential,0.7623,a_res_closed,0.7347,,,Residential,0.7623,mortgage
+29135,FIRST FEDERAL SAVINGS AND LOAN ASSOCIATION OF VAN WERT,OH,202109,100M-1B,specialist,Residential,0.5401,a_res_closed,0.5276,,,Residential|Securities,0.7145,mortgage
+29975,THE PEOPLES SAVINGS BANK,OH,194278,100M-1B,specialist,Residential,0.5863,a_res_closed,0.5614,,,Residential|Commercial real estate,0.7034,mortgage
+26576,WRENTHAM CO-OPERATIVE BANK,MA,193023,100M-1B,specialist,Residential,0.5945,a_res_closed,0.5718,,,Residential|Liquidity,0.8132,mortgage
+31900,CBL STATE SAVINGS BANK,SC,192194,100M-1B,specialist,Residential,0.5169,a_res_closed,0.4838,,,Residential|Securities,0.7326,mortgage
+30976,GOUVERNEUR SAVINGS AND LOAN ASSOCIATION,NY,191831,100M-1B,specialist,Residential,0.5623,a_res_closed,0.5500,,,Residential|Securities,0.7505,mortgage
+28425,CENTRAL FEDERAL SAVINGS AND LOAN ASSOCIATION,IL,190748,100M-1B,specialist,Residential,0.6612,a_res_closed,0.6477,,,Residential,0.6612,mortgage
+30150,CITIZENS FEDERAL SAVINGS BANK,KS,188479,100M-1B,specialist,Residential,0.6453,a_res_closed,0.6344,,,Residential,0.6453,mortgage
+28060,CITIZENS FEDERAL SAVINGS AND LOAN ASSOCIATION,OH,186049,100M-1B,specialist,Residential,0.6469,a_res_closed,0.5919,,,Residential,0.6469,mortgage
+29636,FIRST FEDERAL SAVINGS AND LOAN ASSOCIATION OF BATH,ME,185627,100M-1B,specialist,Residential,0.6994,a_res_closed,0.6768,,,Residential,0.6994,mortgage
+27015,42 NORTH PRIVATE BANK,MA,183585,100M-1B,specialist,Residential,0.6214,a_res_closed,0.5565,,,Residential,0.6214,mortgage
+26358,STATE BANK OF SOUTHWEST MISSOURI,MO,182253,100M-1B,specialist,Residential,0.5787,a_res_closed,0.4539,,,Residential|Commercial real estate,0.6923,mortgage
+31994,SLOVENIAN SAVINGS AND LOAN ASSOCIATION OF FRANKLIN-CONEMAUGH,PA,180917,100M-1B,specialist,Residential,0.6144,a_res_closed,0.6050,,,Residential,0.6144,mortgage
+30084,MERCER SAVINGS BANK,OH,176363,100M-1B,specialist,Residential,0.5335,a_res_closed,0.5083,,,Residential|Agriculture,0.7397,mortgage
+4398,LNB COMMUNITY BANK,IN,175563,100M-1B,specialist,Residential,0.5686,a_res_closed,0.5411,,,Residential|Liquidity,0.6728,mortgage
+30707,EQUITABLE SAVINGS AND LOAN ASSOCIATION,CO,167515,100M-1B,specialist,Residential,0.8276,a_res_closed,0.8276,,,Residential,0.8276,mortgage
+29357,FAMILY BANK,GA,165634,100M-1B,specialist,Residential,0.5794,a_res_closed,0.5618,,,Residential|Business,0.7129,mortgage
+31410,"1ST FEDERAL SAVINGS BANK OF SC, INC.",SC,162056,100M-1B,specialist,Residential,0.6923,a_res_closed,0.6523,,,Residential,0.6923,mortgage
+28035,"BELMONT SAVINGS BANK, SSB",NC,159174,100M-1B,specialist,Residential,0.7125,a_res_closed,0.6293,,,Residential,0.7125,mortgage
+26450,CANTON CO-OPERATIVE BANK,MA,156215,100M-1B,specialist,Residential,0.5307,a_res_closed,0.3993,,,Residential|Securities,0.7344,mortgage
+30072,SCHUYLER SAVINGS BANK,NJ,154674,100M-1B,specialist,Residential,0.6623,a_res_closed,0.6372,,,Residential,0.6623,mortgage
+26512,METHUEN CO-OPERATIVE BANK,MA,143437,100M-1B,specialist,Residential,0.5239,a_res_closed,0.4961,,,Residential|Business,0.6549,mortgage
+35060,THE SETTLERS BANK,OH,141626,100M-1B,specialist,Residential,0.5111,a_res_closed,0.4232,,,Residential|Securities,0.6896,mortgage
+31089,"PICKENS SAVINGS AND LOAN ASSOCIATION, FA",SC,140575,100M-1B,specialist,Residential,0.5024,a_res_closed,0.4616,,,Residential|Securities,0.7697,mortgage
+28769,FIRST FEDERAL SAVINGS BANK OF ANGOLA,IN,139898,100M-1B,specialist,Residential,0.7155,a_res_closed,0.7124,,,Residential,0.7155,mortgage
+28315,"RG BANK, A SAVINGS AND LOAN ASSOCIATION",CO,138899,100M-1B,specialist,Residential,0.5383,a_res_closed,0.5258,,,Residential|Securities,0.6530,mortgage
+29517,PIONEER STATE BANK,MT,135127,100M-1B,specialist,Residential,0.6129,a_res_closed,0.5807,,,Residential,0.6129,mortgage
+29426,"WORTHINGTON FEDERAL SAVINGS BANK, FSB",MN,134495,100M-1B,specialist,Residential,0.6137,a_res_closed,0.5947,,,Residential,0.6137,mortgage
+26513,STOUGHTON CO-OPERATIVE BANK,MA,133167,100M-1B,specialist,Residential,0.7234,a_res_closed,0.6451,,,Residential,0.7234,mortgage
+17759,THE BALTIC STATE BANK,OH,126592,100M-1B,specialist,Residential,0.5008,a_res_closed,0.3447,,,Residential|Liquidity,0.6305,mortgage
+29208,"DALHART FEDERAL SAVINGS & LOAN ASSOCIATION, SSB",TX,123886,100M-1B,specialist,Residential,0.5464,a_res_closed,0.5460,,,Residential|Securities,0.7463,mortgage
+11466,HOMEPRIDE BANK,MO,123245,100M-1B,specialist,Residential,0.5105,a_res_closed,0.5103,,,Residential|Liquidity,0.6456,mortgage
+28585,"MAPLE CITY SAVINGS BANK, FSB",NY,120959,100M-1B,specialist,Residential,0.5711,a_res_closed,0.5662,,,Residential|Securities,0.7184,mortgage
+29241,HENDERSON FEDERAL SAVINGS BANK,TX,119422,100M-1B,specialist,Residential,0.5283,a_res_closed,0.5283,,,Residential|Liquidity,0.7258,mortgage
+28103,COLLINSVILLE BUILDING AND LOAN ASSOCIATION,IL,116169,100M-1B,specialist,Residential,0.7077,a_res_closed,0.7077,,,Residential,0.7077,mortgage
+28217,WARSAW FEDERAL SAVINGS AND LOAN ASSOCIATION,OH,114236,100M-1B,specialist,Residential,0.7024,a_res_closed,0.6991,,,Residential,0.7024,mortgage
+30889,THE PEOPLES SAVINGS AND LOAN COMPANY,OH,109911,100M-1B,specialist,Residential,0.6764,a_res_closed,0.6763,,,Residential,0.6764,mortgage
+29617,"FIRST MUTUAL BANK, FSB",OH,107690,100M-1B,specialist,Residential,0.5562,a_res_closed,0.5128,,,Residential|Securities,0.7651,mortgage
+29627,SECOND FEDERAL SAVINGS AND LOAN ASSOCIATION OF PHILADELPHIA,PA,104911,100M-1B,specialist,Residential,0.5020,a_res_closed,0.5020,,,Residential|Commercial real estate,0.7683,commercial
+28288,"AUBURN SAVINGS BANK, FSB",ME,104034,100M-1B,specialist,Residential,0.5954,a_res_closed,0.5331,,,Residential|Securities,0.7082,mortgage
+28635,FIRST FEDERAL SAVINGS AND LOAN BANK,KS,103872,100M-1B,specialist,Residential,0.7589,a_res_closed,0.7589,,,Residential,0.7589,mortgage
+30878,BAR HARBOR SAVINGS AND LOAN ASSOCIATION,ME,103718,100M-1B,specialist,Residential,0.6588,a_res_closed,0.6257,,,Residential,0.6588,mortgage
+29238,WOODRUFF FEDERAL SAVINGS AND LOAN ASSOCIATION,SC,103224,100M-1B,specialist,Residential,0.5132,a_res_closed,0.5077,,,Residential|Liquidity,0.6584,mortgage
+27567,THE GLEN BURNIE MUTUAL SAVINGS BANK,MD,102126,100M-1B,specialist,Residential,0.7785,a_res_closed,0.7785,,,Residential,0.7785,mortgage
+31329,WEST PLAINS SAVINGS AND LOAN ASSOCIATION,MO,100803,100M-1B,specialist,Residential,0.5260,a_res_closed,0.5260,,,Residential|Commercial real estate,0.7073,mortgage
+30688,PEOPLES FIRST SAVINGS BANK,OH,100155,100M-1B,specialist,Residential,0.5867,a_res_closed,0.4853,,,Residential|Business,0.7615,mortgage
+30388,GUNNISON SAVINGS AND LOAN ASSOCIATION,CO,99838,<100M,specialist,Residential,0.5295,a_res_closed,0.5259,,,Residential|Securities,0.8572,mortgage
+28790,SUPERIOR SAVINGS BANK,WI,99833,<100M,specialist,Residential,0.6340,a_res_closed,0.6187,,,Residential,0.6340,mortgage
+5141,THE MINERS NATIONAL BANK OF EVELETH,MN,99077,<100M,specialist,Residential,0.5488,a_res_closed,0.4764,,,Residential|Securities,0.6982,mortgage
+28637,MILTON SAVINGS BANK,PA,97237,<100M,specialist,Residential,0.5122,a_res_closed,0.5074,,,Residential|Securities,0.7504,mortgage
+28302,MUTUAL FEDERAL BANK,IL,96048,<100M,specialist,Residential,0.6822,a_res_closed,0.6525,,,Residential,0.6822,mortgage
+29471,ARMSTRONG COUNTY BUILDING AND LOAN ASSOCIATION,PA,94922,<100M,specialist,Residential,0.6498,a_res_closed,0.6188,,,Residential,0.6498,mortgage
+29186,LAWRENCEBURG FEDERAL BANK,TN,94222,<100M,specialist,Residential,0.7684,a_res_closed,0.7684,,,Residential,0.7684,mortgage
+15784,"THE STOCK EXCHANGE BANK, CALDWELL, KANSAS",KS,93341,<100M,specialist,Residential,0.5013,a_res_closed,0.5003,,,Residential|Agriculture,0.6717,mortgage
+29710,FIRST FEDERAL SAVINGS BANK OF WASHINGTON,IN,92377,<100M,specialist,Residential,0.5839,a_res_closed,0.5698,,,Residential|Commercial real estate,0.6996,mortgage
+28983,LADYSMITH FEDERAL SAVINGS AND LOAN ASSOCIATION,WI,91482,<100M,specialist,Residential,0.5752,a_res_closed,0.5620,,,Residential|Securities,0.7127,mortgage
+5150,THE FIRST NATIONAL BANK OF GILBERT,MN,91266,<100M,specialist,Residential,0.6115,a_res_closed,0.6115,,,Residential,0.6115,mortgage
+28369,"ROCKLAND SAVINGS BANK, FSB",ME,91245,<100M,specialist,Residential,0.6002,a_res_closed,0.5602,,,Residential,0.6002,mortgage
+6280,THE FIRST NATIONAL BANK OF ORWELL,VT,89838,<100M,specialist,Residential,0.6361,a_res_closed,0.6361,,,Residential,0.6361,mortgage
+29268,EUREKA HOMESTEAD,LA,88805,<100M,specialist,Residential,0.8038,a_res_closed,0.8038,,,Residential,0.8038,mortgage
+29231,COUNTY SAVINGS BANK,PA,86907,<100M,specialist,Residential,0.5299,a_res_closed,0.5148,,,Residential|Securities,0.7142,mortgage
+9733,VANTAGE BANK,MN,86839,<100M,specialist,Residential,0.5637,a_res_closed,0.5137,,,Residential|Business,0.7391,commercial
+28063,THE COVINGTON SAVINGS AND LOAN ASSOCIATION,OH,81408,<100M,specialist,Residential,0.5020,a_res_closed,0.5006,,,Residential|Securities,0.7353,mortgage
+32307,GALION BUILDING AND LOAN BANK,OH,79572,<100M,specialist,Residential,0.5283,a_res_closed,0.4959,,,Residential|Securities,0.6947,mortgage
+28949,"AMORY FIRST SAVINGS AND LOAN BANK, SSB",MS,79503,<100M,specialist,Residential,0.7411,a_res_closed,0.7411,,,Residential,0.7411,mortgage
+31197,FIRST FEDERAL SAVINGS AND LOAN ASSOCIATION,KY,78332,<100M,specialist,Residential,0.7215,a_res_closed,0.7138,,,Residential,0.7215,mortgage
+28677,CONNEAUT SAVINGS BANK,OH,77157,<100M,specialist,Residential,0.5197,a_res_closed,0.5055,,,Residential|Securities,0.7120,mortgage
+29910,SCOTTSBURG BUILDING AND LOAN ASSOCIATION,IN,76162,<100M,specialist,Residential,0.5428,a_res_closed,0.5330,,,Residential|Securities,0.7813,mortgage
+93,RIVERSIDE BANK,AR,75441,<100M,specialist,Residential,0.5387,a_res_closed,0.5050,,,Residential|Commercial real estate,0.6602,mortgage
+28266,CONNECT COMMUNITY BANK,WA,71787,<100M,specialist,Residential,0.7294,a_res_closed,0.7065,,,Residential,0.7294,mortgage
+28507,ARGENTINE FEDERAL SAVINGS,KS,71051,<100M,specialist,Residential,0.5813,a_res_closed,0.4726,,,Residential|Securities,0.8384,mortgage
+31972,FIRST WESTERN FEDERAL SAVINGS BANK,SD,67008,<100M,specialist,Residential,0.8205,a_res_closed,0.8205,,,Residential,0.8205,mortgage
+28703,VERSAILLES SAVINGS AND LOAN COMPANY,OH,62060,<100M,specialist,Residential,0.6595,a_res_closed,0.6595,,,Residential,0.6595,mortgage
+31090,BLUE GRASS FEDERAL SAVINGS AND LOAN ASSOCIATION,KY,61716,<100M,specialist,Residential,0.5164,a_res_closed,0.4656,,,Residential|Liquidity,0.6524,mortgage
+30358,FIRST SAVINGS AND LOAN ASSOCIATION,NC,55155,<100M,specialist,Residential,0.6077,a_res_closed,0.6077,,,Residential,0.6077,mortgage
+29430,COMPASS SAVINGS BANK,PA,54587,<100M,specialist,Residential,0.8740,a_res_closed,0.8193,,,Residential,0.8740,mortgage
+27847,THE PIONEER SAVINGS BANK,OH,54541,<100M,specialist,Residential,0.5757,a_res_closed,0.5757,,,Residential|Securities,0.8002,mortgage
+22954,"CITIZENS BANK OF MORGANTOWN, INC.",WV,53949,<100M,specialist,Residential,0.5753,a_res_closed,0.5331,,,Residential|Securities,0.7620,mortgage
+29061,"TARBORO SAVINGS BANK, SSB",NC,52933,<100M,specialist,Residential,0.6134,a_res_closed,0.6065,,,Residential,0.6134,mortgage
+178,TALBOT STATE BANK,GA,50292,<100M,specialist,Residential,0.5326,a_res_closed,0.5326,,,Residential|Securities,0.7817,mortgage
+30176,HOME SAVINGS BANK OF WAPAKONETA,OH,44832,<100M,specialist,Residential,0.7276,a_res_closed,0.6485,,,Residential,0.7276,mortgage
+30065,"PEOPLES COMMUNITY BANK SB OF MONTICELLO, INDIANA",IN,44441,<100M,specialist,Residential,0.7482,a_res_closed,0.7278,,,Residential,0.7482,mortgage
+27897,"BLACK MOUNTAIN SAVINGS BANK, SSB",NC,42847,<100M,specialist,Residential,0.6335,a_res_closed,0.6335,,,Residential,0.6335,mortgage
+28663,THE BROOKVILLE BUILDING AND SAVINGS ASSOCIATION,OH,42820,<100M,specialist,Residential,0.5685,a_res_closed,0.5392,,,Residential|Liquidity,0.7157,mortgage
+27841,CITIZENS FEDERAL SAVINGS AND LOAN ASSOCIATION,KY,41701,<100M,specialist,Residential,0.6965,a_res_closed,0.6770,,,Residential,0.6965,mortgage
+29449,NORTH SIDE FEDERAL SAVINGS AND LOAN ASSOCIATION OF CHICAGO,IL,41293,<100M,specialist,Residential,0.6355,a_res_closed,0.6006,,,Residential,0.6355,mortgage
+31409,FIRST FEDERAL SAVINGS AND LOAN ASSOCIATION,KY,40350,<100M,specialist,Residential,0.5596,a_res_closed,0.5596,,,Residential|Commercial real estate,0.7219,commercial
+31774,HOME FEDERAL SAVINGS AND LOAN ASSOCIATION,SC,40244,<100M,specialist,Residential,0.6425,a_res_closed,0.5838,,,Residential,0.6425,mortgage
+29486,KINGSTREE FEDERAL SAVINGS AND LOAN ASSOCIATION,SC,39972,<100M,specialist,Residential,0.5254,a_res_closed,0.4878,,,Residential|Commercial real estate,0.7014,mortgage
+29059,TUCUMCARI FEDERAL SAVINGS AND LOAN ASSOCIATION,NM,38434,<100M,specialist,Residential,0.5608,a_res_closed,0.5608,,,Residential|Liquidity,0.7538,mortgage
+27716,MUTUAL SAVINGS AND LOAN ASSOCIATION,LA,35802,<100M,specialist,Residential,0.7914,a_res_closed,0.7818,,,Residential,0.7914,mortgage
+29685,MARTINSVILLE FIRST SAVINGS BANK,VA,32556,<100M,specialist,Residential,0.5439,a_res_closed,0.5435,,,Residential|Liquidity,0.8316,mortgage
+26755,"MINNESOTA FIRST CREDIT AND SAVINGS, INCORPORATED",MN,30840,<100M,specialist,Residential,0.5502,a_res_closed,0.5408,,,Residential|Consumer,0.8463,mortgage
+31266,"JACKSON SAVINGS BANK, SSB",NC,30644,<100M,specialist,Residential,0.6268,a_res_closed,0.6268,,,Residential,0.6268,mortgage
+30152,MILFORD BUILDING AND LOAN ASSOCIATION,IL,27388,<100M,specialist,Residential,0.5819,a_res_closed,0.5819,,,Residential|Liquidity,0.8946,mortgage
+29490,FIRST FEDERAL SAVINGS & LOAN ASSOCIATION OF RAVENSWOOD,WV,26778,<100M,specialist,Residential,0.6489,a_res_closed,0.6489,,,Residential,0.6489,mortgage
+31723,"HOME SAVINGS BANK, FSB",KY,25266,<100M,specialist,Residential,0.6059,a_res_closed,0.5621,,,Residential,0.6059,mortgage
+31345,"HERTFORD SAVINGS BANK, SSB",NC,21001,<100M,specialist,Residential,0.5669,a_res_closed,0.5534,,,Residential|Liquidity,0.7753,mortgage
+28480,COLUMBIA SAVINGS AND LOAN ASSOCIATION,WI,19698,<100M,specialist,Residential,0.5418,a_res_closed,0.5418,,,Residential|Business,0.7810,commercial
+30031,HUNTINGDON SAVINGS BANK,PA,17369,<100M,specialist,Residential,0.7719,a_res_closed,0.7719,,,Residential,0.7719,mortgage
+29966,THE EQUITABLE SAVINGS AND LOAN COMPANY,OH,8601,<100M,specialist,Residential,0.6985,a_res_closed,0.6985,,,Residential,0.6985,mortgage
+57450,"CHARLES SCHWAB BANK, SSB",TX,246713000,>=100B,specialist,Securities,0.6445,a_sec_mbs,0.5572,,,Securities,0.6445,mortgage
+33947,"TD BANK USA, NATIONAL ASSOCIATION",DE,31084888,10B-100B,specialist,Securities,0.5284,a_sec_other,0.3412,,,Securities|Consumer,0.7902,
+33497,"CHARLES SCHWAB PREMIER BANK, SSB",TX,26649000,10B-100B,specialist,Securities,0.7928,a_sec_mbs,0.5768,,,Securities,0.7928,
+58303,"AMERIPRISE BANK, FSB",MN,24691240,10B-100B,specialist,Securities,0.7915,a_sec_mbs,0.7337,,,Securities,0.7915,mortgage
+57833,BEAL BANK USA,NV,10400774,10B-100B,specialist,Securities,0.5645,a_sec_other,0.5435,,,Securities|Business,0.7537,commercial
+59108,CHARLES SCHWAB TRUST BANK,TX,10343513,10B-100B,specialist,Securities,0.8614,a_sec_mbs,0.6736,,,Securities,0.8614,
+34507,PRINCIPAL BANK,IA,9696080,1B-10B,specialist,Securities,0.6274,a_sec_mbs,0.3812,,,Securities,0.6274,mortgage
+3657,FIRST AMERICAN BANK,IL,8788619,1B-10B,specialist,Securities,0.5516,a_sec_other,0.3583,,,Securities|Commercial real estate,0.6781,
+26312,"FIRST AMERICAN TRUST, FSB",CA,8561509,1B-10B,specialist,Securities,0.8156,a_sec_mbs,0.6257,,,Securities,0.8156,mortgage
+3430,WESTAMERICA BANK,CA,5755098,1B-10B,specialist,Securities,0.7518,a_sec_other,0.5295,,,Securities,0.7518,
+22653,GREEN DOT BANK DBA BONNEVILLE BANK,UT,5509905,1B-10B,specialist,Securities,0.5169,a_sec_mbs,0.3895,,,Securities|Liquidity,0.7918,
+91403,"BITGO BANK & TRUST, NATIONAL ASSOCIATION",SD,4508959,1B-10B,specialist,Securities,0.7217,a_sec_other,0.7217,,,Securities,0.7217,
+31313,FIRST FEDERAL BANK,FL,4506256,1B-10B,specialist,Securities,0.5618,a_sec_mbs,0.3717,,,Securities|Residential,0.6716,
+30953,"EL DORADO SAVINGS BANK, F.S.B.",CA,2419757,1B-10B,specialist,Securities,0.5326,a_sec_mbs,0.4978,,,Securities|Liquidity,0.7736,mortgage
+16363,CAPRA BANK,IA,1543452,1B-10B,specialist,Securities,0.5087,a_sec_mbs,0.4170,,,Securities|Business,0.7022,commercial
+13397,BANK OF UTICA,NY,1520794,1B-10B,specialist,Securities,0.8491,a_sec_other,0.7735,,,Securities,0.8491,
+57710,GREENE COUNTY COMMERCIAL BANK,NY,1450692,1B-10B,specialist,Securities,0.8450,a_sec_muni,0.5180,,,Securities,0.8450,
+4190,AMERICAN HERITAGE BANK,OK,1440660,1B-10B,specialist,Securities,0.5227,,,,,Securities|Residential,0.6569,
+9325,JONESBORO STATE BANK,LA,1278783,1B-10B,specialist,Securities,0.8798,,,,,Securities,0.8798,
+1874,BANK OF LABOR,KS,1109239,1B-10B,specialist,Securities,0.5117,,,,,Securities|Business,0.7191,commercial
+16810,FARMERS AND MERCHANTS BANK,NE,1023652,1B-10B,specialist,Securities,0.6445,,,,,Securities,0.6445,agricultural
+58827,OAK VIEW NATIONAL BANK,VA,934094,100M-1B,specialist,Securities,0.5124,,,,,Securities|Residential,0.7098,
+14885,FIRST BANK,AK,925153,100M-1B,specialist,Securities,0.5415,a_sec_mbs,0.3809,,,Securities|Liquidity,0.6853,
+13951,COMMUNITY BANK OF LOUISIANA,LA,820640,100M-1B,specialist,Securities,0.5857,,,,,Securities|Commercial real estate,0.7352,commercial
+57123,"FIRST CENTURY BANK, NATIONAL ASSOCIATION",GA,779470,100M-1B,specialist,Securities,0.5701,a_sec_other,0.5546,,,Securities|Liquidity,0.7695,
+340,"THE PEOPLES BANK, BILOXI, MISSISSIPPI",MS,775186,100M-1B,specialist,Securities,0.5272,,,,,Securities|Commercial real estate,0.6965,commercial
+12259,LEA COUNTY STATE BANK,NM,749752,100M-1B,specialist,Securities,0.6013,,,,,Securities,0.6013,
+23772,COMMERCE BANK,TX,749130,100M-1B,specialist,Securities,0.6757,a_sec_mbs,0.6720,,,Securities,0.6757,mortgage
+15898,FIRST STATE BANK OF LIVINGSTON,TX,664980,100M-1B,specialist,Securities,0.5700,,,,,Securities|Financial and other lending,0.6847,
+18880,FIRST NATIONAL BANK OF GILLETTE,WY,635283,100M-1B,specialist,Securities,0.6777,a_sec_mbs,0.5014,,,Securities,0.6777,mortgage
+27686,SLOVENIAN SAVINGS AND LOAN ASSOCIATION OF CANONSBURG,PA,631236,100M-1B,specialist,Securities,0.5120,a_sec_other,0.4908,,,Securities|Residential,0.8563,
+3103,THE STATE NATIONAL BANK OF BIG SPRING,TX,624161,100M-1B,specialist,Securities,0.7475,a_sec_other,0.5767,,,Securities,0.7475,
+30996,CENLAR FSB,NJ,609003,100M-1B,specialist,Securities,0.5369,a_sec_mbs,0.5305,,,Securities|Residential,0.7751,mortgage
+3193,THE FALLS CITY NATIONAL BANK,TX,599714,100M-1B,specialist,Securities,0.5034,a_sec_mbs,0.4368,,,Securities|Liquidity,0.7599,mortgage
+926,PEOPLES NATIONAL BANK OF KEWANEE,IL,591251,100M-1B,specialist,Securities,0.5975,a_sec_muni,0.4356,,,Securities|Commercial real estate,0.6999,
+15871,THE PEOPLES BANK,MS,578941,100M-1B,specialist,Securities,0.5059,,,,,Securities|Residential,0.6665,
+24961,INTERNATIONAL BANK OF COMMERCE,TX,563264,100M-1B,specialist,Securities,0.6316,a_sec_mbs,0.6267,,,Securities,0.6316,mortgage
+14801,FIRST STATE BANK & TRUST,ND,538652,100M-1B,specialist,Securities,0.5241,a_sec_muni,0.3576,,,Securities|Business,0.6707,
+11559,FIRST STATE BANK AND TRUST COMPANY,TX,527662,100M-1B,specialist,Securities,0.5383,a_sec_mbs,0.3701,,,Securities|Residential,0.7311,mortgage
+18227,STAFFORD SAVINGS BANK,CT,504583,100M-1B,specialist,Securities,0.6802,a_sec_other,0.6388,,,Securities,0.6802,
+3339,THE FIRST NATIONAL BANK OF MERTZON,TX,495004,100M-1B,specialist,Securities,0.5379,a_sec_other,0.5299,,,Securities|Liquidity,0.8217,agricultural
+5432,FIRST NORTHEAST BANK OF NEBRASKA,NE,474055,100M-1B,specialist,Securities,0.5676,a_sec_other,0.5283,,,Securities|Agriculture,0.7984,agricultural
+9245,"THE BANK OF LAFAYETTE, GEORGIA",GA,438591,100M-1B,specialist,Securities,0.5166,,,,,Securities|Residential,0.7510,
+3292,THE LAMESA NATIONAL BANK,TX,412633,100M-1B,specialist,Securities,0.7094,a_sec_other,0.6892,,,Securities,0.7094,agricultural
+17280,THE BANK OF TIOGA,ND,391036,100M-1B,specialist,Securities,0.5549,,,,,Securities|Agriculture,0.6861,agricultural
+3639,FIRST NATIONAL BANK & TRUST COMPANY,IL,387211,100M-1B,specialist,Securities,0.5074,,,,,Securities|Agriculture,0.6107,agricultural
+2229,RSNB BANK,WY,380661,100M-1B,specialist,Securities,0.5095,,,,,Securities|Business,0.7189,commercial
+5410,THE FIRST NATIONAL BANK OF GORDON,NE,376772,100M-1B,specialist,Securities,0.6065,,,,,Securities,0.6065,agricultural
+5536,THE FIRST NATIONAL BANK OF STANTON,TX,374646,100M-1B,specialist,Securities,0.6069,,,,,Securities,0.6069,
+27760,WEST VIEW SAVINGS BANK,PA,365125,100M-1B,specialist,Securities,0.6860,a_sec_mbs,0.4567,,,Securities,0.6860,mortgage
+8506,NEW ALBIN SAVINGS BANK,IA,359176,100M-1B,specialist,Securities,0.6406,,,,,Securities,0.6406,agricultural
+8536,PROGROWTH BANK,MN,358763,100M-1B,specialist,Securities,0.7334,,,,,Securities,0.7334,agricultural
+10523,BANK OF COMMERCE & TRUST CO.,LA,358265,100M-1B,specialist,Securities,0.6039,a_sec_other,0.4479,,,Securities,0.6039,agricultural
+12305,COLUMBUS STATE BANK,TX,344489,100M-1B,specialist,Securities,0.5591,a_sec_other,0.5144,,,Securities|Liquidity,0.9253,agricultural
+22867,COMMUNITY BANK OF RAYMORE,MO,341714,100M-1B,specialist,Securities,0.5479,a_sec_mbs,0.3598,,,Securities|Business,0.7766,commercial
+14674,THE FIRST NATIONAL BANK IN AMBOY,IL,324288,100M-1B,specialist,Securities,0.5165,,,,,Securities|Agriculture,0.7246,agricultural
+41,PHENIX-GIRARD BANK,AL,322245,100M-1B,specialist,Securities,0.6432,,,,,Securities,0.6432,
+2249,WESTERN BANK,NM,317903,100M-1B,specialist,Securities,0.6430,,,,,Securities,0.6430,agricultural
+13006,THE PECOS COUNTY STATE BANK,TX,310144,100M-1B,specialist,Securities,0.5004,,,,,Securities|Business,0.7109,commercial
+30154,SEWICKLEY SAVINGS BANK,PA,305478,100M-1B,specialist,Securities,0.6640,,,,,Securities,0.6640,
+59043,"STIFEL TRUST COMPANY DELAWARE, NATIONAL ASSOCIATION",DE,301688,100M-1B,specialist,Securities,0.6623,a_sec_other,0.4243,,,Securities,0.6623,
+1913,CASTLE ROCK BANK,MN,298218,100M-1B,specialist,Securities,0.5056,a_sec_muni,0.3762,,,Securities|Residential,0.6643,
+18924,OLD GLORY BANK,OK,284103,100M-1B,specialist,Securities,0.6984,,,,,Securities,0.6984,
+11711,BANK OF RANTOUL,IL,274018,100M-1B,specialist,Securities,0.5187,,,,,Securities|Agriculture,0.6941,agricultural
+1049,FIRST NATIONAL BANK OF STEELEVILLE,IL,271680,100M-1B,specialist,Securities,0.5005,,,,,Securities|Residential,0.6583,
+8534,ST. LANDRY BANK AND TRUST COMPANY,LA,270641,100M-1B,specialist,Securities,0.6004,a_sec_other,0.4569,,,Securities,0.6004,
+3255,THE CITIZENS NATIONAL BANK OF HILLSBORO,TX,246724,100M-1B,specialist,Securities,0.5832,a_sec_mbs,0.3899,,,Securities|Liquidity,0.6942,
+5538,THE FIRST NATIONAL BANK OF STERLING CITY,TX,240134,100M-1B,specialist,Securities,0.7500,,,,,Securities,0.7500,agricultural
+2784,FIRST BANK OF BOAZ,AL,238066,100M-1B,specialist,Securities,0.6064,a_sec_muni,0.5499,,,Securities,0.6064,
+22381,ANAHUAC NATIONAL BANK,TX,232487,100M-1B,specialist,Securities,0.5230,,,,,Securities|Business,0.6689,
+15523,MUENSTER STATE BANK,TX,223451,100M-1B,specialist,Securities,0.5785,a_sec_mbs,0.3857,,,Securities|Residential,0.7284,
+9336,"BATTLE BANK, NATIONAL ASSOCIATION",MN,214207,100M-1B,specialist,Securities,0.5232,a_sec_mbs,0.4452,,,Securities|Liquidity,0.7547,
+15580,FIRST BANK OF COASTAL GEORGIA,GA,213521,100M-1B,specialist,Securities,0.6070,,,,,Securities,0.6070,commercial
+18895,FIRST NATIONAL BANK OF LAKE JACKSON,TX,202112,100M-1B,specialist,Securities,0.5965,a_sec_mbs,0.4951,,,Securities|Liquidity,0.7429,commercial
+4067,OKLAHOMA BANK AND TRUST COMPANY,OK,198081,100M-1B,specialist,Securities,0.5692,a_sec_other,0.3510,,,Securities|Agriculture,0.7122,agricultural
+16600,FIRST STATE BANK,NM,196753,100M-1B,specialist,Securities,0.7158,a_sec_other,0.7041,,,Securities,0.7158,
+8214,FARMERS STATE BANK OF HAMEL,MN,191618,100M-1B,specialist,Securities,0.5396,,,,,Securities|Residential,0.6943,
+11904,"FIRST STATE BANK OF BEN WHEELER, TEXAS",TX,190794,100M-1B,specialist,Securities,0.5491,a_sec_mbs,0.4966,,,Securities|Residential,0.6930,mortgage
+17193,THE WARRINGTON BANK,FL,183218,100M-1B,specialist,Securities,0.5951,a_sec_other,0.5951,,,Securities|Residential,0.7410,
+1982,THE FIRST STATE BANK OF MALTA,MT,180436,100M-1B,specialist,Securities,0.5155,a_sec_mbs,0.3483,,,Securities|Agriculture,0.7773,agricultural
+2753,"CITIZENS BANK AND TRUST OF LEBANON, INC.",KY,174920,100M-1B,specialist,Securities,0.5274,,,,,Securities|Residential,0.6905,
+4059,THE PEOPLES NATIONAL BANK OF CHECOTAH,OK,168440,100M-1B,specialist,Securities,0.5552,,,,,Securities|Liquidity,0.6810,
+11013,THE FIRST STATE BANK OF SHELBY,MT,165966,100M-1B,specialist,Securities,0.7377,,,,,Securities,0.7377,agricultural
+3320,"BIG BEND BANKS, N.A.",TX,162067,100M-1B,specialist,Securities,0.6746,a_sec_muni,0.5121,,,Securities,0.6746,
+6762,THE FAYETTE COUNTY NATIONAL BANK OF FAYETTEVILLE,WV,159696,100M-1B,specialist,Securities,0.5018,a_sec_other,0.4868,,,Securities|Residential,0.8317,
+17096,LIBERTY STATE BANK,ND,158294,100M-1B,specialist,Securities,0.5391,,,,,Securities|Agriculture,0.7709,agricultural
+7274,WSB MUNICIPAL BANK,NY,153479,100M-1B,specialist,Securities,0.9431,a_sec_other,0.9431,,,Securities,0.9431,
+8126,"COMMONWEALTH COMMUNITY BANK, INC.",KY,152205,100M-1B,specialist,Securities,0.5084,,,,,Securities|Residential,0.6940,
+10672,THE EXCHANGE BANK,OK,149066,100M-1B,specialist,Securities,0.5157,a_sec_muni,0.4097,,,Securities|Commercial real estate,0.6338,
+30987,SPRATT SAVINGS BANK,SC,148146,100M-1B,specialist,Securities,0.5406,a_sec_mbs,0.3707,,,Securities|Residential,0.7014,
+13600,POINTWEST BANK,TX,140651,100M-1B,specialist,Securities,0.5212,a_sec_mbs,0.4359,,,Securities|Residential,0.6848,mortgage
+12207,BANK OF WINONA,MS,136628,100M-1B,specialist,Securities,0.5488,,,,,Securities|Residential,0.7481,
+34014,TEXAS NATIONAL BANK,TX,136121,100M-1B,specialist,Securities,0.5721,,,,,Securities|Residential,0.6739,
+15939,PEOPLES STATE BANK,TX,134718,100M-1B,specialist,Securities,0.5591,,,,,Securities|Agriculture,0.7006,agricultural
+10804,DU QUOIN STATE BANK,IL,134559,100M-1B,specialist,Securities,0.5816,a_sec_muni,0.4291,,,Securities|Residential,0.7237,
+30357,STREATOR HOME SAVINGS BANK,IL,132504,100M-1B,specialist,Securities,0.5906,a_sec_mbs,0.3955,,,Securities|Residential,0.8552,mortgage
+12283,FIRST STATE BANK,OK,131136,100M-1B,specialist,Securities,0.5624,,,,,Securities|Liquidity,0.6876,
+13616,CORYDON STATE BANK,IA,130671,100M-1B,specialist,Securities,0.6363,a_sec_muni,0.6363,,,Securities,0.6363,agricultural
+234,POCAHONTAS STATE BANK,IA,126621,100M-1B,specialist,Securities,0.5830,a_sec_muni,0.5830,,,Securities|Agriculture,0.7899,agricultural
+22358,THE CITIZENS BANK,AL,125703,100M-1B,specialist,Securities,0.5205,a_sec_mbs,0.3977,,,Securities|Liquidity,0.6671,agricultural
+3977,DNB NATIONAL BANK,SD,124995,100M-1B,specialist,Securities,0.6720,a_sec_mbs,0.4504,,,Securities,0.6720,agricultural
+16185,"THE SAMSON BANKING COMPANY, INC.",AL,124961,100M-1B,specialist,Securities,0.5147,a_sec_mbs,0.3228,,,Securities|Residential,0.7124,
+2273,THE FIRST NATIONAL BANK OF ELY,NV,124256,100M-1B,specialist,Securities,0.7648,a_sec_mbs,0.5021,,,Securities,0.7648,
+21692,PEOPLES BANK OF GRACEVILLE,FL,116885,100M-1B,specialist,Securities,0.5909,,,,,Securities|Residential,0.7757,
+19595,THE COMMERCIAL BANK,TX,115315,100M-1B,specialist,Securities,0.5380,,,,,Securities|Residential,0.7313,mortgage
+15501,"THE LYTLE STATE BANK OF LYTLE, TEXAS",TX,114593,100M-1B,specialist,Securities,0.5074,,,,,Securities|Consumer,0.6524,
+9385,"BANK OF BROOKFIELD - PURDIN, NATIONAL ASSOCIATION",MO,112553,100M-1B,specialist,Securities,0.6364,,,,,Securities,0.6364,agricultural
+8519,WHITE STATE BANK,IA,112114,100M-1B,specialist,Securities,0.5256,a_sec_other,0.4794,,,Securities|Agriculture,0.6663,agricultural
+13450,INTEGRITY BANK,KS,101380,100M-1B,specialist,Securities,0.5838,a_sec_other,0.4403,,,Securities|Agriculture,0.7637,agricultural
+3248,THE FIRST NATIONAL BANK OF HEBBRONVILLE,TX,100876,100M-1B,specialist,Securities,0.6024,,,,,Securities,0.6024,
+13798,FIRST NATIONAL BANK IN FREDONIA,KS,100005,100M-1B,specialist,Securities,0.6036,,,,,Securities,0.6036,
+2328,"AMERICAN EXCHANGE BANK, LINDSAY, OKLAHOMA",OK,96645,<100M,specialist,Securities,0.5357,a_sec_muni,0.4260,,,Securities|Business,0.6694,
+8383,FIRST STATE BANK OF HARVEY,ND,96256,<100M,specialist,Securities,0.5463,,,,,Securities|Agriculture,0.6780,agricultural
+1745,THE FARMERS & MERCHANTS BANK,AL,96099,<100M,specialist,Securities,0.8224,,,,,Securities,0.8224,agricultural
+16198,MASON CITY NATIONAL BANK,IL,94157,<100M,specialist,Securities,0.5588,a_sec_muni,0.3660,,,Securities|Agriculture,0.7778,agricultural
+5422,THE FIRST NATIONAL BANK OF JOHNSON,NE,94143,<100M,specialist,Securities,0.5127,a_sec_other,0.4615,,,Securities|Agriculture,0.6859,agricultural
+27201,COMMUNITY STATE BANK,OK,90295,<100M,specialist,Securities,0.5214,a_sec_mbs,0.4868,,,Securities|Liquidity,0.6405,mortgage
+3336,MENARD BANK,TX,85979,<100M,specialist,Securities,0.7110,a_sec_muni,0.6351,,,Securities,0.7110,agricultural
+15078,JUNCTION NATIONAL BANK,TX,84388,<100M,specialist,Securities,0.5339,,,,,Securities|Liquidity,0.7597,agricultural
+10057,BANK OF HANCOCK COUNTY,GA,83691,<100M,specialist,Securities,0.5714,a_sec_muni,0.4184,,,Securities|Liquidity,0.7554,
+8268,"FARMERS BANK OF LOHMAN, MISSOURI",MO,80856,<100M,specialist,Securities,0.5529,,,,,Securities|Residential,0.7162,
+4094,BANK OF EUFAULA,OK,80754,<100M,specialist,Securities,0.5579,a_sec_other,0.3522,,,Securities|Residential,0.6809,
+24064,ATASCOSA BANK,TX,79763,<100M,specialist,Securities,0.5416,a_sec_mbs,0.3268,,,Securities|Liquidity,0.7253,agricultural
+16667,WASHINGTON STATE BANK,IL,79517,<100M,specialist,Securities,0.5613,a_sec_mbs,0.3701,,,Securities|Residential,0.7960,mortgage
+5518,THE CITY NATIONAL BANK OF SAN SABA,TX,78660,<100M,specialist,Securities,0.6981,,,,,Securities,0.6981,agricultural
+15105,ZAVALA COUNTY BANK,TX,76801,<100M,specialist,Securities,0.6019,a_sec_mbs,0.5441,,,Securities,0.6019,mortgage
+13054,"PARK BANK, NATIONAL ASSOCIATION",WI,75162,<100M,specialist,Securities,0.5141,a_sec_muni,0.5109,,,Securities|Residential,0.7076,
+1986,COMMERCIAL STATE BANK,NE,74998,<100M,specialist,Securities,0.6691,a_sec_other,0.5500,,,Securities,0.6691,agricultural
+8121,SECURITY BANK AND TRUST CO.,KY,71104,<100M,specialist,Securities,0.5448,a_sec_other,0.5448,,,Securities|Residential,0.7000,
+8144,BANK OF GUEYDAN,LA,69093,<100M,specialist,Securities,0.5920,a_sec_other,0.3997,,,Securities|Agriculture,0.7124,agricultural
+3826,THE FIRST NATIONAL BANK OF OKAWVILLE,IL,64554,<100M,specialist,Securities,0.5688,,,,,Securities|Agriculture,0.7579,agricultural
+17350,FIRST STATE BANK OF SAN DIEGO,TX,63066,<100M,specialist,Securities,0.5272,a_sec_mbs,0.3522,,,Securities|Liquidity,0.7576,
+10471,CAMP GROVE STATE BANK,IL,62789,<100M,specialist,Securities,0.5509,a_sec_mbs,0.5070,,,Securities|Business,0.6587,mortgage
+107,THE MERCHANTS & PLANTERS BANK,AR,51395,<100M,specialist,Securities,0.5188,,,,,Securities|Commercial real estate,0.6673,agricultural
+15326,THE UNION BANKING COMPANY,OH,50527,<100M,specialist,Securities,0.7040,,,,,Securities,0.7040,mortgage
+9879,FIRST STATE BANK,OK,47440,<100M,specialist,Securities,0.5064,,,,,Securities|Residential,0.6920,
+5605,BANK OF BREWTON,AL,46930,<100M,specialist,Securities,0.5286,a_sec_other,0.3206,,,Securities|Business,0.7234,
+34619,ITS BANK,IA,44757,<100M,specialist,Securities,0.8480,,,,,Securities,0.8480,
+15442,ROBERT LEE STATE BANK,TX,43622,<100M,specialist,Securities,0.5058,,,,,Securities|Residential,0.6856,
+4122,1ST BANK IN HOMINY,OK,43169,<100M,specialist,Securities,0.5281,a_sec_mbs,0.3271,,,Securities|Business,0.6912,
+4652,NINNESCAH VALLEY BANK,KS,43087,<100M,specialist,Securities,0.5271,,,,,Securities|Agriculture,0.7227,agricultural
+17160,COTTONWOOD VALLEY BANK,KS,38093,<100M,specialist,Securities,0.5736,a_sec_muni,0.5736,,,Securities|Liquidity,0.7990,agricultural
+10077,FARMERS STATE BANK OF EMDEN,IL,37930,<100M,specialist,Securities,0.5731,a_sec_other,0.4829,,,Securities|Agriculture,0.8175,agricultural
+13931,STATE BANK OF SCHALLER,IA,37757,<100M,specialist,Securities,0.5656,,,,,Securities|Agriculture,0.7414,agricultural
+5142,THE FIRST NATIONAL BANK OF FAIRFAX,MN,34341,<100M,specialist,Securities,0.6250,a_sec_other,0.5822,,,Securities,0.6250,agricultural
+22549,FIRST PROGRESSIVE BANK,AL,30792,<100M,specialist,Securities,0.5392,a_sec_other,0.5085,,,Securities|Residential,0.6888,
+11302,FIRST STATE BANK OF ST. PETER,IL,30351,<100M,specialist,Securities,0.6549,a_sec_other,0.4053,,,Securities,0.6549,agricultural
+59312,GS&L MUNICIPAL BANK,NY,28877,<100M,specialist,Securities,0.5453,,,,,Securities,0.5453,
+29857,"THE LIBERTY SAVINGS ASSOCIATION, FSA",KS,28069,<100M,specialist,Securities,0.5102,,,,,Securities|Residential,0.7800,mortgage
+10120,AMERICAN TRUST AND SAVINGS BANK,IA,26993,<100M,specialist,Securities,0.6522,,,,,Securities,0.6522,agricultural
+59366,"IRACE DIGITAL BANK, NATIONAL ASSOCIATION",TX,24834,<100M,specialist,Securities,0.5857,a_sec_other,0.5857,,,Securities,0.5857,
+4098,THE FIRST NATIONAL BANK OF FLETCHER,OK,22522,<100M,specialist,Securities,0.5757,a_sec_muni,0.3496,,,Securities|Liquidity,0.7592,
+34478,CEDAR HILL NATIONAL BANK,NC,15319,<100M,specialist,Securities,0.6498,a_sec_other,0.6498,,,Securities,0.6498,
+91407,"FIRST NATIONAL DIGITAL CURRENCY BANK, NATIONAL ASSOCIATION",NY,10047,<100M,specialist,Securities,0.8801,a_sec_other,0.8801,,,Securities,0.8801,
+59395,"ALVAREZ & MARSAL TRUST COMPANY, NATIONAL ASSOCIATION",DE,9806,<100M,specialist,Securities,0.9124,a_sec_other,0.9124,,,Securities,0.9124,

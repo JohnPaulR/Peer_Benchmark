@@ -1,8 +1,8 @@
-class_id,rule,source,note
-credit_card,SPECGRP == 3,RIS,FDIC asset concentration group: credit card lenders.
-agricultural,SPECGRP == 2,RIS,FDIC asset concentration group: agricultural banks.
-mortgage,SPECGRP == 5,RIS,FDIC asset concentration group: mortgage lenders.
-commercial,SPECGRP == 4,RIS,FDIC asset concentration group: commercial lenders.
-consumer,SPECGRP == 6,RIS,FDIC asset concentration group: consumer lenders.
-bankers_bank,(K656 == 1) & ((K657 > 0) | (K658 > 0)),"FFIEC bulk Call Report, Schedule RC-O item 10","Banker's bank certification answered yes, and a non-zero banker's bank deduction (10.a) or deduction limit (10.b). The second condition drops banks that answer yes with no deduction, which look like misreports (JP, 15 Dec 2026)."
-trust,(TREXER == 1) & (NIM_TTM + NONII_TTM > 0) & (IFIDUC_TTM >= 0.40 * (NIM_TTM + NONII_TTM)),RIS,"Trust powers exercised and fiduciary income at least 40% of trailing-four-quarter revenue (JP, 15 Dec 2026). Overlaps the fee-based specialist rule, so recovery of this class is partly by construction."
+class_id,rule,expected_main,source,note
+credit_card,SPECGRP == 3,Consumer,RIS,FDIC asset concentration group: credit card lenders.
+agricultural,SPECGRP == 2,Agriculture,RIS,FDIC asset concentration group: agricultural banks.
+mortgage,SPECGRP == 5,Residential,RIS,FDIC asset concentration group: mortgage lenders.
+commercial,SPECGRP == 4,Business|Commercial real estate,RIS,FDIC asset concentration group: commercial lenders.
+consumer,SPECGRP == 6,Consumer|Residential,RIS,FDIC asset concentration group: consumer lenders.
+bankers_bank,(K656 == 1) & ((K657 > 0) | (K658 > 0)),,"FFIEC bulk Call Report, Schedule RC-O item 10","Banker's bank certification answered yes, and a non-zero banker's bank deduction (10.a) or deduction limit (10.b). The second condition drops banks that answer yes with no deduction, which look like misreports (JP, 15 Dec 2026)."
+trust,(TREXER == 1) & (NIM_TTM + NONII_TTM > 0) & (IFIDUC_TTM >= 0.40 * (NIM_TTM + NONII_TTM)),r_fid,RIS,"Trust powers exercised and fiduciary income at least 40% of trailing-four-quarter revenue (JP, 15 Dec 2026). Overlaps the fee-based specialist rule, so recovery of this class is partly by construction."

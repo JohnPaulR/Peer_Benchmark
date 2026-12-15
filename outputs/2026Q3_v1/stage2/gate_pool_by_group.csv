@@ -1,0 +1,4 @@
+group,banks,p10,median,in_band_fewer_than_min,any_size_median,any_size_fewer_than_min
+diversified,3573,36.0,190.0,146,819.0,24
+specialist,574,4.0,58.0,104,318.5,24
+fee_based,120,2.0,13.0,39,80.0,2

@@ -16,6 +16,14 @@ Amendments decided by JP at the gate (the draft was never run downstream, so the
 - Revenue definitions of `r_fid`, `r_mtg` and `r_ins` confirmed as drafted.
 - Specialty classes (labels only) are defined in `config/specialty_classes.csv`.
 
+Profile rule decided by JP at the Stage 1 gate (the mapping file is unchanged, so the ID stays v1):
+
+- Asset and funding lines are floored at zero at each quarter-end and shares are taken of the floored
+  block total, as revenue lines already were on the trailing-four-quarter amount. Every composition
+  share is now between 0 and 1. The rule is in `common.build_profiles`.
+- `config/specialty_classes.csv` gains the column `expected_main`: the asset families or revenue line a
+  bank of the class should show as its main line. It is used only for the Stage 2 agreement table.
+
 As drafted:
 
 First mapping of the build-instructions variable set (three compositions, nine indicators) to FDIC RIS

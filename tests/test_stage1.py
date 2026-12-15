@@ -16,9 +16,6 @@ needs_outputs = pytest.mark.skipif(not (OUT / "profiles.parquet").exists() or no
 SYNCHRONY = 27314
 BANKERS_BANKS = {22180, 23210, 23537, 23647, 24829, 25247, 25849, 26677, 26871, 27219, 27351}   # 2026Q3
 YES_WITHOUT_DEDUCTION = {999, 8865, 9812, 30152}
-# Composition lines whose share can be genuinely negative: negative equity, time deposits above
-# interest-bearing deposits, and mortgage-backed plus municipal securities above total securities.
-MAY_BE_NEGATIVE = {"f_equity", "f_ib_nonmat", "a_sec_other"}
 
 
 # ----------------------------------------------------------------- averaging, on a hand-built fixture
@@ -82,6 +79,21 @@ def test_ttm_revenue_is_floored_and_shares_sum_to_one():
     assert p.loc[(1, "r_other"), "amount"] == -9 and bool(p.loc[(1, "r_other"), "floored"])
     assert p.loc[(1, "r_other"), "value"] == 0 and p.loc[(1, "r_nii"), "value"] == 1
     assert p.loc[(1, "r_trade"), "status"] == "rolled_up" and np.isnan(p.loc[(1, "r_trade"), "value"])
+
+
+def test_negative_balance_line_is_floored_at_each_quarter_end():
+    q = ["2025Q4", "2026Q1", "2026Q2", "2026Q3"]
+    panel = pd.DataFrame({"cert": 3, "quarter": q, "form": "041", "ASSET": 100.0, "ALLOW": 0.0, "CARD": 60.0,
+                          "AUTO": 0.0, "CON": 60.0, "CASH": [10.0, 10.0, 10.0, -10.0], "FID": 0.0,
+                          "NIM": [4.0, 1.0, 2.0, 3.0], "NONII": 0.0})
+    p = c.build_profiles(c.build_lines(panel, tiny_map()), ["2026Q3"]).set_index("line_id")
+    # the last quarter: cash -10 is floored to 0, so the lines sum to 110 and card is 60 / 110
+    assert p.loc["a_liq", "value"] == pytest.approx((0.1 * 3 + 0.0) / 4) and bool(p.loc["a_liq", "floored"])
+    assert p.loc["a_con_card", "value"] == pytest.approx((0.6 * 3 + 60 / 110) / 4)
+    assert not p.loc["a_con_card", "floored"]
+    asset = p[p["block"] == "asset"]["value"]
+    assert asset.sum() == pytest.approx(1.0) and asset.between(0, 1).all()
+    assert p.loc["a_liq", "amount"] == -10                     # the reported amount is kept as it is
 
 
 def test_a_line_that_cannot_be_built_now_stays_blank():
@@ -151,12 +163,12 @@ def test_blocks_reconcile(prof, panel):
 @needs_outputs
 def test_shares_lie_between_zero_and_one(prof):
     comp = prof[prof["block"].isin(c.COMPOSITION_BLOCKS) & prof["value"].notna()]
-    bad = comp[(comp["value"] < -1e-9) | (comp["value"] > 1 + 1e-9)]
-    assert (bad["value"] < 0).all(), "no share above 1"
-    assert set(bad["line_id"]) <= MAY_BE_NEGATIVE, set(bad["line_id"]) - MAY_BE_NEGATIVE
-    assert len(bad) / len(comp) < 0.001
-    assert not len(bad[bad["block"] == "revenue"])            # revenue is floored at zero
-    assert (comp.loc[comp["line_id"] == "a_other", "value"] >= 0).all()
+    # every line is floored at zero before shares are taken, so there are no exceptions
+    assert comp["value"].between(0, 1 + 1e-9).all()
+    floored = comp[comp["floored"]]
+    assert len(floored) and (floored["block"] != "revenue").any()
+    # a line that is negative in every quarter of the window has a share of exactly zero
+    assert (comp.loc[(comp["block"] == "revenue") & comp["floored"], "value"] == 0).all()
 
 
 @needs_outputs

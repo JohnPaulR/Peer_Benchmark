@@ -65,6 +65,23 @@ AGG_RULES = {"mean4", "ttm", "december", "last"}
 TEXT_FIELDS = {"CALLFORM", "SPECGRP", "MUTUAL", "SUBCHAPS", "BKCLASS", "TRUSTPWR", "ACTIVE", "NAMEFULL",
                "STALP", "CB", "TRACT", "TREXER", "TRPOWER", "DEPUNIF", "REPDTE"}
 
+NET_INTEREST_LINE = "r_nii"                    # never a fee line
+OTHER_FAMILY = "Other"                         # never a main family
+
+# Matching parameters. Starting values from the build instructions; results are reported as they
+# come out and no value is tuned to pass a threshold. Sensitivity runs pass a changed copy.
+PARAMS = {
+    "MAIN_COVERAGE": 0.60,      # combined asset share the main families must reach
+    "MAIN_MAX": 3,              # most main families per bank
+    "MAIN_MIN": 0.10,           # smallest asset share for a second or third main family
+    "SPECIALIST_SHARE": 0.50,   # top-family share that makes a bank a specialist
+    "LINE_DOMINANCE": 0.60,     # share of the top family that makes one line dominant
+    "FEE_SHARE": 0.40,          # revenue share that makes a bank a fee-based specialist
+    "GATE_RATIO": 0.50,         # candidate share required, as a multiple of the target's share
+    "BAND_STEPS": [(0.5, 1.5), (0.33, 3.0), (0.2, 5.0), None],   # size bands, x target assets; None = no limit
+    "MIN_PEERS": 10,            # a specialist widens its band while fewer qualify
+}
+
 # Break detection (coverage report): a jump between adjacent quarters in a line's industry share.
 BREAK_REL = 0.15               # quarter-on-quarter change in industry share that flags a break
 BREAK_Z = 5.0                  # ... and robust z-score of that change
@@ -559,9 +576,11 @@ def read_ffiec(quarter: str, schedule: str, items: list[str]) -> pd.DataFrame:
 
 # --------------------------------------------------------------------------- specialty classes
 def load_classes(path: Path = CLASS_FILE) -> pd.DataFrame:
-    """Existing specialty classes. Labels for checking the logic; never an input to matching."""
+    """Existing specialty classes. Labels for checking the logic; never an input to matching.
+    `expected_main` names the asset families (separated by |) or the revenue line a bank of the
+    class should show as its main line; blank when the class implies none."""
     k = pd.read_csv(path, dtype=str, keep_default_na=False)
-    missing = [c for c in ["class_id", "rule", "source", "note"] if c not in k.columns]
+    missing = [c for c in ["class_id", "rule", "expected_main", "source", "note"] if c not in k.columns]
     if missing or k["class_id"].duplicated().any():
         raise ValueError(f"specialty class file: missing columns {missing} or duplicate class_id")
     return k
@@ -647,12 +666,22 @@ def build_profiles(lines: pd.DataFrame, quarters: list[str], window: int = 4) ->
     A composition line counts as built only if it can be built in every quarter the bank has in
     the window. Otherwise it is rolled up for the whole window, and what it held in the quarters
     where it was built moves to its rollup_to line, so the shares of a block still sum to 1.
+
+    Every composition line is floored at zero before shares are taken (JP, Stage 1 gate): asset
+    and funding lines at each quarter-end, revenue lines on the trailing-four-quarter amount.
+    Shares are of the floored block total, so each lies between 0 and 1. `floored` marks a line
+    that was negative in any quarter used.
     """
     keys = ["cert", "line_id"]
     cols = ["cert", "quarter", "line_id", "block", "family", "agg", "form", "value", "amount", "total",
             "status", "n_quarters", "floored"]
     L = lines.copy()
     L["value"] = np.where(L["block"].isin(VALUE_BLOCKS), L["amount"], L["amount"] / L["total"])
+    point = L["block"].isin(COMPOSITION_BLOCKS) & (L["agg"] == "mean4")
+    floor = L.loc[point, "amount"].clip(lower=0)
+    den = floor.groupby([L.loc[point, "cert"], L.loc[point, "quarter"], L.loc[point, "block"]]).transform("sum")
+    L.loc[point, "value"] = (floor / den).where(den > 0)
+    L["neg"] = point & (L["amount"] < 0)
 
     R = L[L["agg"] == "ttm"].sort_values(keys + ["quarter"]).reset_index(drop=True)
     if len(R):
@@ -682,7 +711,8 @@ def build_profiles(lines: pd.DataFrame, quarters: list[str], window: int = 4) ->
             target = pd.MultiIndex.from_frame(M[["cert", "line_id", "quarter"]])
             M["value"] = M["value"] + add.reindex(target).fillna(0.0).values
         d = asof[asof["agg"] == "mean4"].drop(columns="value").merge(
-            M.groupby(keys)["value"].agg(mean="mean", n="count").reset_index(), on=keys, how="left")
+            M.groupby(keys).agg(mean=("value", "mean"), n=("value", "count"), floored=("neg", "any")).reset_index(),
+            on=keys, how="left")
         if len(partial):
             d = d.merge(partial, on=keys, how="left")
             d.loc[d["partial"].notna(), "status"] = "rolled_up"
@@ -691,7 +721,7 @@ def build_profiles(lines: pd.DataFrame, quarters: list[str], window: int = 4) ->
         d["n_quarters"] = d["n"].mask(unbuilt, 0)
         d["status"] = np.where(unbuilt | (d["status"] == "residual"), d["status"],
                                np.where(d["value"] == 0, "zero", "reported"))
-        out.append(d.assign(floored=False)[cols])
+        out.append(d[cols])
 
         # the December value inside the window
         dec = next(q for q in win if q.endswith("Q4"))
@@ -730,3 +760,141 @@ def build_profiles(lines: pd.DataFrame, quarters: list[str], window: int = 4) ->
     prof = pd.concat(out, ignore_index=True)
     prof["n_quarters"] = prof["n_quarters"].fillna(0).astype(int)
     return prof.sort_values(["quarter", "cert", "line_id"]).reset_index(drop=True)
+
+
+# --------------------------------------------------------------------------- main lines (Rules 1-3)
+def family_shares(profiles: pd.DataFrame, params: dict = PARAMS) -> pd.DataFrame:
+    """Rule 1. One row per bank, quarter and asset family (Other left out): share, rank, whether
+    it is a main family, and whether the bank reports line detail inside it.
+
+    Families are taken largest first. The top family always counts. The next is added while the
+    main families cover less than MAIN_COVERAGE, fewer than MAIN_MAX are held, and the next
+    holds at least MAIN_MIN. A bank with nothing outside Other has no main family. A family has
+    line detail when none of its lines is rolled up into its unsplit line.
+    """
+    a = profiles[(profiles["block"] == "asset") & (profiles["family"] != OTHER_FAMILY)]
+    a = a.assign(rolled=a["status"] == "rolled_up")
+    f = a.groupby(["cert", "quarter", "family"]).agg(share=("value", "sum"), rolled=("rolled", "any")).reset_index()
+    f["line_detail"] = ~f.pop("rolled")
+    f = f.sort_values(["cert", "quarter", "share", "family"], ascending=[True, True, False, True]).reset_index(drop=True)
+    g = f.groupby(["cert", "quarter"])
+    f["rank"] = g.cumcount() + 1
+    before = g["share"].cumsum() - f["share"]              # coverage of the families ranked above
+    ok = (f["rank"] == 1) | ((before < params["MAIN_COVERAGE"]) & (f["share"] >= params["MAIN_MIN"])
+                             & (f["rank"] <= params["MAIN_MAX"]))
+    # a family is main only if every family ranked above it is main
+    f["is_main"] = ok.astype(int).groupby([f["cert"], f["quarter"]]).cumprod().astype(bool) & (f["share"] > 0)
+    return f
+
+
+def main_lines(profiles: pd.DataFrame, params: dict = PARAMS) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Rules 1 and 2. Returns (main, families).
+
+    `main` has one row per bank and quarter: main families and coverage, top family, specialist
+    flag, dominant line, fee-based flag and its revenue line, and `group` ('fee_based',
+    'specialist' or 'diversified'; fee-based wins when a bank is both). `families` is the table
+    from family_shares.
+
+    Specialist: top family at least SPECIALIST_SHARE of assets. Dominant line: one line at least
+    LINE_DOMINANCE of that family, looked for only where the family has line detail; an unsplit
+    line is never dominant. Fee-based: one revenue line other than net interest income and the
+    residual holds at least FEE_SHARE of revenue. Without a revenue mix the flag is unknown.
+    """
+    key = ["cert", "quarter"]
+    fam = family_shares(profiles, params)
+    mains = fam[fam["is_main"]]
+    main = profiles[key].drop_duplicates().sort_values(key).reset_index(drop=True)
+    agg = mains.groupby(key).agg(n_main=("family", "size"), main_families=("family", "|".join),
+                                 main_coverage=("share", "sum")).reset_index()
+    main = main.merge(agg, on=key, how="left")
+    main["n_main"] = main["n_main"].fillna(0).astype(int)
+    main["main_families"] = main["main_families"].fillna("")
+    main["main_coverage"] = main["main_coverage"].fillna(0.0)
+    top = fam[(fam["rank"] == 1) & (fam["share"] > 0)].rename(columns={
+        "family": "top_family", "share": "top_share", "line_detail": "top_line_detail"})
+    main = main.merge(top[key + ["top_family", "top_share", "top_line_detail"]], on=key, how="left")
+    main["top_family"] = main["top_family"].fillna("")
+    main["top_share"] = main["top_share"].fillna(0.0)
+    main["specialist"] = main["top_share"] >= params["SPECIALIST_SHARE"]
+
+    # dominant line of the top family
+    lines = profiles[(profiles["block"] == "asset") & ~profiles["line_id"].str.endswith("_unsplit")
+                     & profiles["value"].notna()]
+    lines = lines.merge(main[key + ["top_family", "top_share", "specialist", "top_line_detail"]], on=key)
+    lines = lines[(lines["family"] == lines["top_family"]) & lines["specialist"] & lines["top_line_detail"].astype(bool)]
+    best = lines.sort_values(key + ["value", "line_id"], ascending=[True, True, False, True]).drop_duplicates(key)
+    best = best[best["value"] >= params["LINE_DOMINANCE"] * best["top_share"]]
+    main = main.merge(best[key + ["line_id", "value"]].rename(columns={
+        "line_id": "dominant_line", "value": "dominant_share"}), on=key, how="left")
+    main["dominant_line"] = main["dominant_line"].fillna("")
+
+    # fee-based: the largest revenue line other than net interest income and the residual
+    rev = profiles[profiles["block"] == "revenue"]
+    has_mix = (rev.groupby(key)["value"].count() > 0).rename("has_revenue_mix").reset_index()
+    fee = rev[~rev["line_id"].isin([NET_INTEREST_LINE, BLOCK_RESIDUAL["revenue"]]) & rev["value"].notna()]
+    fee = fee.sort_values(key + ["value", "line_id"], ascending=[True, True, False, True]).drop_duplicates(key)
+    main = main.merge(has_mix, on=key, how="left").merge(
+        fee[key + ["line_id", "value"]].rename(columns={"line_id": "top_fee_line", "value": "top_fee_share"}),
+        on=key, how="left")
+    main["has_revenue_mix"] = main["has_revenue_mix"].fillna(False).astype(bool)
+    is_fee = (main["top_fee_share"] >= params["FEE_SHARE"]).astype("boolean").mask(~main["has_revenue_mix"])
+    main["fee_based"] = is_fee
+    main["fee_line"] = main["top_fee_line"].where(is_fee.fillna(False), "").fillna("")
+    main["fee_share"] = main["top_fee_share"].where(is_fee.fillna(False))
+    main["group"] = np.where(is_fee.fillna(False), "fee_based", np.where(main["specialist"], "specialist", "diversified"))
+    return main.drop(columns=["top_line_detail"]), fam
+
+
+def gate_requirements(main: pd.DataFrame, families: pd.DataFrame, params: dict = PARAMS) -> pd.DataFrame:
+    """Rule 3 as a table: what a candidate must hold to be a peer of each target.
+
+    One row per target, quarter and requirement: level ('family', 'line' or 'revenue'), key (the
+    family name or line ID), target_share and required_share = GATE_RATIO x target_share.
+    A fee-based specialist is gated on its main revenue line and nothing else. Any other bank is
+    gated on each main family, and a specialist with a dominant line on that line as well.
+    """
+    key = ["cert", "quarter"]
+    fee = main[main["group"] == "fee_based"]
+    rest = main[main["group"] != "fee_based"]
+    parts = [
+        fee[key].assign(level="revenue", key=fee["fee_line"].values, target_share=fee["fee_share"].values),
+        families[families["is_main"]].merge(rest[key], on=key)[key + ["family", "share"]].rename(
+            columns={"family": "key", "share": "target_share"}).assign(level="family"),
+        rest.loc[rest["dominant_line"] != "", key].assign(
+            level="line", key=rest.loc[rest["dominant_line"] != "", "dominant_line"].values,
+            target_share=rest.loc[rest["dominant_line"] != "", "dominant_share"].values),
+    ]
+    req = pd.concat(parts, ignore_index=True)[key + ["level", "key", "target_share"]]
+    req["required_share"] = params["GATE_RATIO"] * req["target_share"]
+    return req.sort_values(key + ["level", "key"]).reset_index(drop=True)
+
+
+def gate_features(profiles: pd.DataFrame, families: pd.DataFrame, quarter: str) -> pd.DataFrame:
+    """What each bank holds, for testing a gate: one row per bank, one column per asset family
+    and per asset or revenue line. A line that is rolled up stays blank."""
+    p = profiles[(profiles["quarter"] == quarter) & profiles["block"].isin(["asset", "revenue"])]
+    lines = p.pivot(index="cert", columns="line_id", values="value")
+    fams = families[families["quarter"] == quarter].pivot(index="cert", columns="family", values="share")
+    return fams.join(lines, how="outer").sort_index()
+
+
+def gate_matrix(req: pd.DataFrame, features: pd.DataFrame, quarter: str) -> pd.DataFrame:
+    """Which candidates pass each target's gate in one quarter.
+
+    Returns a boolean frame, targets in rows and candidates in columns, both in the order of
+    `features`. A candidate passes when it holds at least the required share in every
+    requirement of the target. A blank (rolled up or missing) never passes a requirement.
+    A target with no requirement is passed by every bank.
+    """
+    r = req[req["quarter"] == quarter]
+    certs = features.index.to_numpy()
+    pos = pd.Series(np.arange(len(certs)), index=certs)
+    ok = np.ones((len(certs), len(certs)), dtype=bool)
+    for k, g in r.groupby("key"):
+        if k not in features.columns:
+            raise KeyError(f"gate requirement on {k!r}, which no bank holds")
+        held = features[k].to_numpy(dtype=float)
+        rows = pos.reindex(g["cert"]).to_numpy()
+        need = g["required_share"].to_numpy()[:, None]
+        ok[rows] &= np.nan_to_num(held, nan=-np.inf)[None, :] >= need - 1e-12
+    return pd.DataFrame(ok, index=certs, columns=certs)

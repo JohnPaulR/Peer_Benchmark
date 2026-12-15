@@ -2,9 +2,21 @@
 
 As of 2026Q3 · variable set v1 · gate report for JP
 
-**Status: stopped at the Stage 1 gate.** Profiles are built for every bank and the coverage report
-is written. No main-line rules and no matching have been built. Four decisions are in
-[section 5](#5-decisions-needed); this is also the point to revise the variable set.
+**Status: approved by JP on 15 December 2026, with the four decisions below.** Stage 2 follows in
+`docs/stage2_specialists.md`.
+
+## Decisions, 15 December 2026
+
+| # | Question | Decision | Change made |
+|---|---|---|---|
+| 1 | Negative shares | Floor asset and funding lines at zero and rescale, as for revenue | `build_profiles` floors each line at each quarter-end. No share is negative any more. 166 asset and funding rows across the seven quarters (18 banks in 2026Q3) carry the `floored` flag. |
+| 2 | Banks without a revenue mix | Keep in M0, M1 and M2; leave out of M3 and M4 | New flag `no_revenue_mix` in `bank_quarter.parquet` (16 banks in 2026Q3). Applies at Stage 3. |
+| 3 | The 2024Q4 definition change | Leave the mapping as it is | None. The evaluation report will name it beside the year-over-year stability figures. |
+| 4 | Variable set | Unchanged | None. `VARSET_ID` stays `v1`. |
+
+Sections 1 to 7 are the report as it stood at the gate. The negative shares in sections 1, 3 and 4
+describe the profiles before decision 1; the "every share lies between 0 and 1" test now passes
+with no exceptions.
 
 The full tables are in `outputs/2026Q3_v1/stage1/coverage_report.md`, which is regenerated on every
 run. This page is the reviewed summary.

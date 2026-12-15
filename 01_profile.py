@@ -49,7 +49,10 @@ def bank_table(p: pd.DataFrame, prof: pd.DataFrame, classes: pd.DataFrame) -> tu
     flags = pd.DataFrame({
         "short_history": rev.groupby(["cert", "quarter"])["status"].agg(lambda s: (s == "short_history").any()),
         "revenue_ttm": rev.groupby(["cert", "quarter"])["total"].first(),
-        "n_floored": rev.groupby(["cert", "quarter"])["floored"].sum()}).reset_index()
+        "n_floored": rev.groupby(["cert", "quarter"])["floored"].sum(),
+        "no_revenue_mix": rev.groupby(["cert", "quarter"])["value"].agg(lambda s: s.isna().all()),
+        "n_floored_balance": prof[prof["block"].isin(["asset", "funding"])].groupby(
+            ["cert", "quarter"])["floored"].sum()}).reset_index()
     basis = prof.loc[prof["line_id"] == "i_uninsured_reported", ["cert", "quarter", "value"]].rename(
         columns={"value": "uninsured_reported"})
     present = p.loc[p["quarter"].isin({c.quarter_shift(t, -k) for t in PROFILE_QUARTERS for k in range(WINDOW)}),
@@ -162,9 +165,11 @@ def indicator_coverage(prof: pd.DataFrame, bq: pd.DataFrame, quarter: str) -> pd
 def revenue_flags(prof: pd.DataFrame, bq: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     by_q = bq.groupby("quarter").agg(
         banks=("cert", "size"), fewer_than_4_quarters=("n_quarters", lambda s: (s < WINDOW).sum()),
-        short_history=("short_history", "sum"), revenue_nonpositive=("revenue_nonpositive", "sum"),
-        banks_with_a_floored_line=("n_floored", lambda s: (s > 0).sum())).reset_index()
-    rev = prof[(prof["agg"] == "ttm") & prof["amount"].notna()]
+        short_history=("short_history", "sum"), no_revenue_mix=("no_revenue_mix", "sum"),
+        revenue_nonpositive=("revenue_nonpositive", "sum"),
+        banks_with_a_floored_revenue_line=("n_floored", lambda s: (s > 0).sum()),
+        banks_with_a_floored_balance_line=("n_floored_balance", lambda s: (s > 0).sum())).reset_index()
+    rev = prof[prof["block"].isin(c.COMPOSITION_BLOCKS) & prof["amount"].notna()]
     by_line = rev.groupby("line_id").agg(n=("floored", "size"), n_floored=("floored", "sum"),
                                          share_floored=("floored", "mean")).reset_index()
     return by_q, by_line
@@ -233,7 +238,7 @@ def main():
 
     for name, df in {"coverage_quarter_end": cov_qe, "coverage_profile": cov_prof, "reconciliation": rec,
                      "residuals": res, "out_of_range": oor, "indicator_coverage": ind,
-                     "revenue_flags_by_quarter": rev_q, "revenue_floored_by_line": rev_line, "breaks": brk,
+                     "revenue_flags_by_quarter": rev_q, "floored_by_line": rev_line, "breaks": brk,
                      "class_counts": cls, "class_unknown": cls_unknown, "bankers_bank_certification": bb_yes,
                      "uninsured_basis": basis, "synchrony_profile": syn}.items():
         df.to_csv(OUT / f"{name}.csv", index=False)
@@ -256,7 +261,8 @@ def main():
         "Residual lines (profile share of the block total)": c.md_table(res, "{:.4f}"),
         "Composition shares outside 0 to 1": c.md_table(oor, "{:.5f}"),
         "History and revenue flags by profile quarter": c.md_table(rev_q),
-        "Revenue lines floored at zero": c.md_table(rev_line, "{:.4f}"),
+        "Lines floored at zero (asset and funding: any quarter-end in the window; revenue: trailing four "
+        "quarters)": c.md_table(rev_line[rev_line["n_floored"] > 0], "{:.5f}"),
         "Indicators: share of banks with a value, by size class, " + c.ASOF: c.md_table(ind),
         "Uninsured deposits: share of banks on the reported basis, " + c.ASOF: c.md_table(basis),
         "Breaks in industry share between adjacent quarters (full history)": c.md_table(brk),

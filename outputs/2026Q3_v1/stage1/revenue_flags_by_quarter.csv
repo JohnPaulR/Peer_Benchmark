@@ -1,8 +1,8 @@
-quarter,banks,fewer_than_4_quarters,short_history,revenue_nonpositive,banks_with_a_floored_line
-2023Q3,4669,10,13,4,225
-2024Q3,4572,4,5,1,213
-2025Q3,4435,4,9,1,195
-2025Q4,4394,3,3,2,145
-2026Q1,4336,5,7,1,171
-2026Q2,4297,10,10,1,179
-2026Q3,4267,15,16,1,195
+quarter,banks,fewer_than_4_quarters,short_history,no_revenue_mix,revenue_nonpositive,banks_with_a_floored_revenue_line,banks_with_a_floored_balance_line
+2023Q3,4669,10,13,14,4,225,44
+2024Q3,4572,4,5,5,1,213,32
+2025Q3,4435,4,9,9,1,195,23
+2025Q4,4394,3,3,4,2,145,21
+2026Q1,4336,5,7,7,1,171,15
+2026Q2,4297,10,10,10,1,179,13
+2026Q3,4267,15,16,16,1,195,18
