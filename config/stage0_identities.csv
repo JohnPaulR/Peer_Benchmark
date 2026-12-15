@@ -1,0 +1,37 @@
+id,lhs,rhs,expect,shows
+A01,ASSET,LIABEQ,hold,Balance sheet balances
+A02,ASSET,CHBAL + SC + FREPO + LNLSNET + TRADE + BKPREM + ORE + INVSUB + INVSUORE + INTAN + OA,hold,Complete list of asset blocks; fixes what a_other contains
+A03,ASSET,CHBAL + SC + nz(SCEQFV) + FREPO + LNLSNET + TRADE + BKPREM + ORE + INVSUB + INVSUORE + INTAN + OA,fail,Equity securities are already inside SC; adding SCEQFV double counts
+L01,LNLSNET,LNLSGR - LNATRES,hold,Net loans = total loans less allowance
+L02,LNLSGR,LNLS - UNINC,hold,Total loans = gross loans less unearned income
+L03,LNLS,LNRE + LNAG + LNCI + LNCON + LNDEP + nz(LNFG) + LNMUNI + LNOTHER + LS,hold,Complete list of loan categories; LNFG blank means zero
+L04,LNLS,LNRE + LNAG + LNCI + LNCON + LNDEP + nz(LNFG) + LNOTHER + LS,fail,LNMUNI is not inside LNOTHER
+L05,LNRE,LNRECONS + LNREAG + LNRERES + LNREMULT + LNRENRES + nz(LNREFOR),hold,Real estate detail is domestic offices; foreign-office real estate (031) is separate and unsplit
+L06,LNRE,LNRECONS + LNREAG + LNRERES + LNREMULT + LNRENRES,fail,Fails on 031 only: foreign-office real estate has no line detail
+L07,LNRERES,LNRERSFM + LNRERSF2 + LNRELOC,hold,Residential family splits fully
+L08,LNRENRES,LNRENROW + LNRENROT,hold,Nonfarm nonresidential splits into owner-occupied and other
+L09,LNRECONS,LNRECNFM + LNRECNOT,hold,Construction splits into 1-4 family and other
+L10,LNCON,LNCRCD + LNCONRP + LNAUTO + LNCONOTH,hold,Consumer family splits fully
+L11,LNOTHER,LNOTHERD,fail,Differs on 031 only: foreign-office other loans
+S01,SC,SCHA + SCAF + nz(SCEQFV) - nz(SCHTMRES),hold,SC = HTM + AFS + equity securities less HTM allowance
+S02,SC,SCHA + SCAF,fail,Equity securities and the HTM allowance are part of SC since 2018
+S03,SCUS,SCUST + SCAGE,hold,Treasury and agency
+C01,CHBAL,CHBALI + CHBALNI,hold,Cash splits into interest-bearing and not
+D01,DEP,DEPDOM + nz(DEPFOR),hold,DEPFOR blank means zero (no foreign offices)
+D02,DEPDOM,DEPNIDOM + DEPIDOM,hold,Domestic deposits split by interest-bearing
+D03,DEPDOM,TRN + NTR,hold,Domestic deposits split by transaction type
+D04,NTR,NTRSMMDA + NTRSOTH + NTRTIME,hold,Nontransaction = MMDA + other savings + time
+D05,NTRTIME,NTRCDSMJ + NTRTMLGJ,hold,Time deposits split at the insurance limit
+D06,NTRTIME,NTRTMMED + NTRTMLGJ,fail,NTRTMMED is NOT all time deposits of $250k or less despite its label
+F01,LIAB,DEP + FREPP + nz(TRADEL) + OTHBOR + SUBND + OL,hold,Complete list of liability blocks; fixes what f_other contains
+F02,LIABEQ,LIAB + EQTOT,hold,Total equity incl. noncontrolling interests closes the balance sheet
+F03,LIABEQ,LIAB + EQ,fail,EQ excludes noncontrolling interests
+F04,EQTOT,EQ + EQCONSUB,hold,Equity plus noncontrolling interests
+R01,NIM,INTINC - EINTEXP,hold,NIM is dollars of net interest income
+R02,NONII,IFIDUC + ISERCHG + nz(IGLTRAD) + IINVFEE + nz(IVENCAP) + ISERFEE + nz(ISECZ) + IINSCOM + NETGNSLN + NETGNSRE + NETGNAST + IOTNII,hold,Complete list of noninterest income; where trading/venture/securitization are blank (051) they sit inside IOTNII
+R03,NONII,IFIDUC + ISERCHG + IGLTRAD + IINVFEE + IVENCAP + ISERFEE + ISECZ + IINSCOM + NETGNSLN + NETGNSRE + NETGNAST + IOTNII,hold,Same with strict blanks: evaluable only where every item is collected
+R04,IINVFEE,IINVBNK + ISECBROK,hold,Combined investment line = investment banking + securities brokerage
+R06,IINVFEE,IINVBNK + ISECBROK + IFEEANU,fail,Annuity sales fees are NOT in the investment line
+R05,IINSCOM,IINSUND + IINSOTH + IFEEANU,hold,Insurance total = underwriting + other insurance + annuity sales fees
+I01,LNSERV,MSRECE + MSRNRECE,fail,LNSERV is not the 1-4 family serviced-for-others total
+I02,DEPUNINS,DEPUNA,fail,Equal wherever DEPUNA is filed ($1B and up); below that DEPUNA is zero and DEPUNINS is FDIC's estimate

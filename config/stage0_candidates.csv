@@ -1,0 +1,180 @@
+field,line_id,role,concept
+ASSET,,total,Total assets (denominator of asset and funding mix)
+LIABEQ,,total,Total liabilities and equity
+LNLSGR,,parent,Total loans and leases
+LNLS,,parent,Loans and leases before unearned income
+LNLSNET,,parent,Loans and leases net of allowance
+LNATRES,,contra,Allowance for credit losses on loans
+UNINC,,contra,Unearned income
+LNRE,,parent,Real estate loans
+LNREFOR,,component,Real estate loans in foreign offices
+LNRERES,a_res_unsplit,parent,1-4 family residential (family total)
+LNRERSFM,a_res_closed,primary,Closed-end 1-4 family first liens
+LNRERSF2,a_res_closed,primary,Closed-end 1-4 family junior liens
+LNRERSF1,a_res_closed,alt,First liens (adjusted variant)
+LNRELOC,a_res_heloc,primary,Home equity lines
+LNREMULT,a_cre_multi,primary,Multifamily
+LNRECONS,a_cre_constr,primary,Construction and land development
+LNRECNFM,a_cre_constr,component,1-4 family construction (M0 line)
+LNRECNOT,a_cre_constr,component,Other construction (M0 line)
+LNRENRES,,parent,Nonfarm nonresidential
+LNRENROT,a_cre_nonown,primary,Non-owner-occupied nonfarm nonresidential
+LNRENROW,a_bus_ownocc,primary,Owner-occupied nonfarm nonresidential
+LNCI,a_bus_ci,primary,Commercial and industrial
+LNREAG,a_ag_land,primary,Farmland
+LNAG,a_ag_prod,primary,Agricultural production
+LNCON,a_con_unsplit,parent,Consumer loans (family total)
+LNCRCD,a_con_card,primary,Credit cards
+LNAUTO,a_con_auto,primary,Auto
+LNCONRP,a_con_other,primary,Other revolving consumer
+LNCONOTH,a_con_other,primary,Other consumer
+LNCONOT1,a_con_other,alt,Consumer home improvement (suspected dead)
+LNDEP,a_fin_inst,primary,Loans to depository institutions
+LNNDEPD,a_fin_inst,primary,Loans to nondepository financial institutions (domestic offices)
+LNNDEPC,a_fin_inst,alt,Loans to nondepository financial institutions (consolidated)
+LNOTHER,a_fin_other,parent,Loans to nondepository FIs and other loans
+LNOTHERD,a_fin_other,alt,Loans to nondepository FIs and other loans (domestic)
+LNOTHD,a_fin_other,alt,All other loans (domestic)
+LNFG,a_fin_other,primary,Loans to foreign governments
+LNMUNI,a_fin_other,primary,Loans to states and political subdivisions
+LS,a_fin_lease,primary,Leases
+SC,a_sec_unsplit,parent,Securities (family total)
+SCMTGBK,a_sec_mbs,primary,Mortgage-backed securities
+SCMUNI,a_sec_muni,primary,Municipal securities
+SCUS,a_sec_other,component,US Treasury and agency
+SCUST,a_sec_other,component,US Treasury
+SCAGE,a_sec_other,component,US agency
+SCDOMO,a_sec_other,component,Other domestic debt
+SCFORD,a_sec_other,component,Foreign debt
+SCABS,a_sec_other,component,Asset-backed securities
+SCSFP,a_sec_other,component,Structured financial products
+SCEQ,a_sec_other,alt,Equity securities (suspected dead)
+SCEQFV,a_sec_other,primary,Equity securities with readily determinable fair value (RC 2.c)
+SCEQO,a_sec_other,alt,Equity investments without readily determinable fair value
+SCHA,,component,Held-to-maturity securities
+SCAF,,component,Available-for-sale securities
+SCHTMRES,,contra,Allowance on held-to-maturity securities
+CHBAL,a_liq,primary,Cash and balances due
+CHBALI,a_liq,component,Interest-bearing balances
+CHBALNI,a_liq,component,Noninterest-bearing balances
+FREPO,a_liq,primary,Fed funds sold and reverse repos
+TRADE,a_trade,primary,Trading assets
+BKPREM,a_other,component,Premises and fixed assets
+ORE,a_other,component,Other real estate owned
+INVSUB,a_other,component,Investments in unconsolidated subsidiaries
+INVSUORE,a_other,component,Direct and indirect investments in real estate ventures
+INTAN,a_other,component,Intangible assets
+OA,a_other,component,Other assets
+DEP,,parent,Total deposits
+DEPDOM,,parent,Deposits in domestic offices
+DEPFOR,f_foreign,primary,Deposits in foreign offices
+DEPNI,f_nib,alt,Noninterest-bearing deposits (all offices)
+DEPNIDOM,f_nib,primary,Noninterest-bearing deposits in domestic offices
+DEPIDOM,f_ib_nonmat,primary,Interest-bearing deposits in domestic offices
+DEPI,f_ib_nonmat,alt,Interest-bearing deposits (all offices)
+TRN,f_ib_nonmat,component,Transaction accounts
+NTR,f_ib_nonmat,component,Nontransaction accounts
+DDT,f_ib_nonmat,component,Demand deposits
+NTRSMMDA,f_ib_nonmat,component,Money market deposit accounts
+NTRSOTH,f_ib_nonmat,component,Other savings deposits
+NTRTIME,f_ib_nonmat,primary,Total time deposits
+NTRTMMED,f_time_small,primary,Time deposits of $250000 or less
+NTRTMLGJ,f_time_large,primary,Time deposits above $250000
+NTRCDSMJ,f_time_small,alt,Time deposits at or below the insurance limit
+FREPP,f_repo,primary,Fed funds purchased and repos
+OTHBOR,f_borrow,primary,Other borrowed money
+OTHBFHLB,f_borrow,component,FHLB advances
+OTHBOT,f_borrow,alt,Other borrowed money total
+SUBND,f_subdebt,primary,Subordinated notes and debentures
+TRADEL,f_other,component,Trading liabilities
+OL,f_other,component,Other liabilities
+LIAB,,parent,Total liabilities
+EQTOT,f_equity,primary,Total equity capital
+EQ,f_equity,alt,Bank equity capital
+EQCONSUB,f_equity,component,Noncontrolling interests
+NIM,r_nii,primary,Net interest income (dollars)
+INTINC,r_nii,component,Total interest income
+EINTEXP,r_nii,component,Total interest expense
+NONII,,parent,Total noninterest income
+ISERCHG,r_svc,primary,Service charges on deposit accounts
+IFIDUC,r_fid,primary,Fiduciary activities income
+IINVFEE,r_fid,primary,Investment banking brokerage and other fees (combined)
+IINVBNK,r_fid,component,Investment banking and advisory fees
+ISECBROK,r_fid,component,Securities brokerage fees
+IFEEANU,r_fid,component,Annuity sales fees
+ISERFEE,r_mtg,primary,Net servicing fees
+NETGNSLN,r_mtg,primary,Net gains on sales of loans
+IGLTRAD,r_trade,primary,Trading revenue
+IGLTRADE,r_trade,alt,Trading account revenues (suspected dead)
+ITRADE,r_trade,trap,Interest income on trading assets (NOT trading revenue)
+IINSCOM,r_ins,primary,Insurance commissions and fees (total)
+IINSUND,r_ins,component,Insurance underwriting income
+IINSOTH,r_ins,component,Other insurance commissions and fees
+ISECZ,r_secz,primary,Net securitization income
+IVENCAP,r_other,component,Venture capital revenue
+NETGNSRE,r_other,component,Net gains on other real estate owned
+NETGNAST,r_other,component,Net gains on sales of other assets
+IOTNII,r_other,component,Other noninterest income
+IOTHNII,r_other,alt,All other noninterest income (suspected dead)
+IOTHFEE,r_other,alt,Other fee income (suspected dead)
+IGLSEC,,outcome,Realized securities gains (outside operating revenue)
+NIMQ,r_nii,flow,Net interest income - quarterly (CDI)
+NONIIQ,,flow,Noninterest income - quarterly (CDI)
+ISERCHGQ,r_svc,flow,Service charges - quarterly (CDI)
+IFIDUCQ,r_fid,flow,Fiduciary income - quarterly (CDI)
+IINVFEEQ,r_fid,flow,Investment banking fees - quarterly (CDI)
+ISERFEEQ,r_mtg,flow,Servicing fees - quarterly (CDI)
+NTGLLNQ,r_mtg,flow,Net gains on loan sales - quarterly (CDI)
+IGLTRDQ,r_trade,flow,Trading revenue - quarterly (CDI)
+IINSCOMQ,r_ins,flow,Insurance commissions - quarterly (CDI)
+ISECZQ,r_secz,flow,Securitization income - quarterly (CDI)
+IOTNIIQ,r_other,flow,Other noninterest income - quarterly (CDI)
+TTMA,i_fid_assets,primary,Fiduciary accounts - managed assets
+TTNMA,i_fid_assets,primary,Fiduciary accounts - non-managed assets
+TCSNMA,i_fid_assets,primary,Custody and safekeeping accounts
+ASSETTR,i_fid_assets,alt,Trust assets
+TRACT,i_fid_assets,label,Fiduciary or related activity flag
+TREXER,i_fid_assets,label,Trust powers exercised flag
+TRPOWER,i_fid_assets,label,Has trust powers flag
+TITOT,i_fid_assets,alt,Total gross fiduciary income (RC-T)
+UCCRCD,i_card_lines,primary,Unused credit card lines
+SZLNRES,i_securitized,primary,Securitized with servicing retained - 1-4 family
+SZLNHEL,i_securitized,primary,Securitized - home equity
+SZLNCRCD,i_securitized,primary,Securitized - credit card
+SZLAUTO,i_securitized,primary,Securitized - auto
+SZLNCON,i_securitized,primary,Securitized - other consumer
+SZLNCI,i_securitized,primary,Securitized - C&I
+SZLNOTH,i_securitized,primary,Securitized - all other
+SZLNTL,i_securitized,primary,Securitized total (FFIEC 051 single item)
+LNLSSALE,i_hfs,primary,Loans and leases held for sale
+MSRECE,i_serviced,primary,1-4 family serviced for others with recourse
+MSRNRECE,i_serviced,primary,1-4 family serviced for others without recourse
+LNSERV,i_serviced,alt,Principal balance of loans serviced for others
+ASTSERV,i_serviced,alt,Assets serviced for others - total
+BRO,i_brokered,primary,Brokered deposits
+DEPUNA,i_uninsured,primary,Estimated uninsured deposits (reported)
+DEPUNINS,i_uninsured,alt,Estimated uninsured deposits (CDI derived)
+DEPINS,i_uninsured,alt,Estimated insured deposits (CDI derived)
+DEPLGAMT,i_uninsured,alt,Amount in deposit accounts above $250000
+DEPLGNUM,i_uninsured,alt,Number of deposit accounts above $250000
+DEPUNIF,i_uninsured,label,Estimated uninsured deposit flag
+OFFDOM,i_offices,primary,Domestic offices (STRU)
+OFFTOT,i_offices,alt,Total offices (STRU)
+OFFSOD,i_offices,alt,Summary of Deposits offices (STRU)
+OFFFOR,i_offices,alt,Foreign offices (STRU)
+NUMOFF,i_offices,alt,Number of offices consolidated (FTS)
+CALLFORM,,label,Report form
+SPECGRP,,label,FDIC asset concentration hierarchy (existing specialty class)
+MUTUAL,,label,Ownership type
+SUBCHAPS,,label,Subchapter S flag
+BKCLASS,,label,Institution class (STRU)
+TRUSTPWR,,label,Trust powers granted code (STRU)
+ACTIVE,,label,Active flag (STRU)
+NAMEFULL,,label,Institution name (STRU)
+STALP,,label,State (STRU)
+CB,,label,Community bank flag (RAT)
+ROAPTX,,outcome,Pre-tax return on assets (RAT)
+EEFFR,,outcome,Efficiency ratio (RAT)
+IBEFTAX,,outcome,Income before taxes
+NONIX,,outcome,Noninterest expense
+NETINC,,outcome,Net income

@@ -1,0 +1,109 @@
+id,lhs,rhs,expect,shows,form,n,share_evaluable,pass_rate,gap_to_assets_p01,gap_to_assets_p99,as_expected
+A01,ASSET,LIABEQ,hold,Balance sheet balances,031,3392,1.0,1.0,0.0,0.0,True
+A01,ASSET,LIABEQ,hold,Balance sheet balances,041,76210,1.0,1.0,-1.404590714819093e-06,2.4287391390056513e-06,True
+A01,ASSET,LIABEQ,hold,Balance sheet balances,051,138761,1.0,1.0,-3.2458722456405167e-06,5.0883541404243884e-06,True
+A02,ASSET,CHBAL + SC + FREPO + LNLSNET + TRADE + BKPREM + ORE + INVSUB + INVSUORE + INTAN + OA,hold,Complete list of asset blocks; fixes what a_other contains,031,3392,1.0,1.0,0.0,0.0,True
+A02,ASSET,CHBAL + SC + FREPO + LNLSNET + TRADE + BKPREM + ORE + INVSUB + INVSUORE + INTAN + OA,hold,Complete list of asset blocks; fixes what a_other contains,041,76210,1.0,1.0,0.0,0.0,True
+A02,ASSET,CHBAL + SC + FREPO + LNLSNET + TRADE + BKPREM + ORE + INVSUB + INVSUORE + INTAN + OA,hold,Complete list of asset blocks; fixes what a_other contains,051,138761,1.0,1.0,0.0,0.0,True
+A03,ASSET,CHBAL + SC + nz(SCEQFV) + FREPO + LNLSNET + TRADE + BKPREM + ORE + INVSUB + INVSUORE + INTAN + OA,fail,Equity securities are already inside SC; adding SCEQFV double counts,031,3392,1.0,0.7759433962264151,-0.016643328153039764,0.0,True
+A03,ASSET,CHBAL + SC + nz(SCEQFV) + FREPO + LNLSNET + TRADE + BKPREM + ORE + INVSUB + INVSUORE + INTAN + OA,fail,Equity securities are already inside SC; adding SCEQFV double counts,041,76210,1.0,0.925495341818659,-0.014263852563539951,0.0,True
+A03,ASSET,CHBAL + SC + nz(SCEQFV) + FREPO + LNLSNET + TRADE + BKPREM + ORE + INVSUB + INVSUORE + INTAN + OA,fail,Equity securities are already inside SC; adding SCEQFV double counts,051,138761,1.0,0.9347727387378298,-0.018959207852398755,0.0,True
+L01,LNLSNET,LNLSGR - LNATRES,hold,Net loans = total loans less allowance,031,3392,1.0,1.0,0.0,0.0,True
+L01,LNLSNET,LNLSGR - LNATRES,hold,Net loans = total loans less allowance,041,76210,1.0,1.0,0.0,0.0,True
+L01,LNLSNET,LNLSGR - LNATRES,hold,Net loans = total loans less allowance,051,138761,1.0,1.0,0.0,0.0,True
+L02,LNLSGR,LNLS - UNINC,hold,Total loans = gross loans less unearned income,031,3392,1.0,1.0,0.0,0.0,True
+L02,LNLSGR,LNLS - UNINC,hold,Total loans = gross loans less unearned income,041,76210,1.0,1.0,0.0,0.0,True
+L02,LNLSGR,LNLS - UNINC,hold,Total loans = gross loans less unearned income,051,138761,1.0,1.0,0.0,0.0,True
+L03,LNLS,LNRE + LNAG + LNCI + LNCON + LNDEP + nz(LNFG) + LNMUNI + LNOTHER + LS,hold,Complete list of loan categories; LNFG blank means zero,031,3392,1.0,1.0,-4.6941447166165654e-07,1.7833038992580126e-07,True
+L03,LNLS,LNRE + LNAG + LNCI + LNCON + LNDEP + nz(LNFG) + LNMUNI + LNOTHER + LS,hold,Complete list of loan categories; LNFG blank means zero,041,76210,1.0,1.0,-8.297768285452991e-06,9.18558643512174e-06,True
+L03,LNLS,LNRE + LNAG + LNCI + LNCON + LNDEP + nz(LNFG) + LNMUNI + LNOTHER + LS,hold,Complete list of loan categories; LNFG blank means zero,051,138761,1.0,1.0,-1.266492906229299e-05,1.3442341952360914e-05,True
+L04,LNLS,LNRE + LNAG + LNCI + LNCON + LNDEP + nz(LNFG) + LNOTHER + LS,fail,LNMUNI is not inside LNOTHER,031,3392,1.0,0.5280070754716981,-2.3356374810841672e-07,0.04463260331336154,True
+L04,LNLS,LNRE + LNAG + LNCI + LNCON + LNDEP + nz(LNFG) + LNOTHER + LS,fail,LNMUNI is not inside LNOTHER,041,76210,1.0,0.5119013252853957,-5.1367153489823715e-06,0.06279971113085192,True
+L04,LNLS,LNRE + LNAG + LNCI + LNCON + LNDEP + nz(LNFG) + LNOTHER + LS,fail,LNMUNI is not inside LNOTHER,051,138761,1.0,0.5678612866727683,-9.320568135427737e-06,0.041766508262435345,True
+L05,LNRE,LNRECONS + LNREAG + LNRERES + LNREMULT + LNRENRES + nz(LNREFOR),hold,Real estate detail is domestic offices; foreign-office real estate (031) is separate and unsplit,031,3392,1.0,1.0,0.0,0.0,True
+L05,LNRE,LNRECONS + LNREAG + LNRERES + LNREMULT + LNRENRES + nz(LNREFOR),hold,Real estate detail is domestic offices; foreign-office real estate (031) is separate and unsplit,041,76210,1.0,1.0,0.0,0.0,True
+L05,LNRE,LNRECONS + LNREAG + LNRERES + LNREMULT + LNRENRES + nz(LNREFOR),hold,Real estate detail is domestic offices; foreign-office real estate (031) is separate and unsplit,051,138761,1.0,1.0,0.0,0.0,True
+L06,LNRE,LNRECONS + LNREAG + LNRERES + LNREMULT + LNRENRES,fail,Fails on 031 only: foreign-office real estate has no line detail,031,3392,1.0,0.7824292452830188,0.0,0.08403081495517462,True
+L06,LNRE,LNRECONS + LNREAG + LNRERES + LNREMULT + LNRENRES,fail,Fails on 031 only: foreign-office real estate has no line detail,041,76210,1.0,1.0,0.0,0.0,True
+L06,LNRE,LNRECONS + LNREAG + LNRERES + LNREMULT + LNRENRES,fail,Fails on 031 only: foreign-office real estate has no line detail,051,138761,1.0,1.0,0.0,0.0,True
+L07,LNRERES,LNRERSFM + LNRERSF2 + LNRELOC,hold,Residential family splits fully,031,3392,1.0,1.0,0.0,0.0,True
+L07,LNRERES,LNRERSFM + LNRERSF2 + LNRELOC,hold,Residential family splits fully,041,76210,1.0,1.0,0.0,0.0,True
+L07,LNRERES,LNRERSFM + LNRERSF2 + LNRELOC,hold,Residential family splits fully,051,138761,1.0,1.0,0.0,0.0,True
+L08,LNRENRES,LNRENROW + LNRENROT,hold,Nonfarm nonresidential splits into owner-occupied and other,031,3392,1.0,1.0,0.0,0.0,True
+L08,LNRENRES,LNRENROW + LNRENROT,hold,Nonfarm nonresidential splits into owner-occupied and other,041,76210,1.0,1.0,0.0,0.0,True
+L08,LNRENRES,LNRENROW + LNRENROT,hold,Nonfarm nonresidential splits into owner-occupied and other,051,138761,1.0,1.0,0.0,0.0,True
+L09,LNRECONS,LNRECNFM + LNRECNOT,hold,Construction splits into 1-4 family and other,031,3392,1.0,1.0,0.0,0.0,True
+L09,LNRECONS,LNRECNFM + LNRECNOT,hold,Construction splits into 1-4 family and other,041,76210,1.0,1.0,0.0,0.0,True
+L09,LNRECONS,LNRECNFM + LNRECNOT,hold,Construction splits into 1-4 family and other,051,138761,1.0,1.0,0.0,0.0,True
+L10,LNCON,LNCRCD + LNCONRP + LNAUTO + LNCONOTH,hold,Consumer family splits fully,031,3392,1.0,1.0,0.0,0.0,True
+L10,LNCON,LNCRCD + LNCONRP + LNAUTO + LNCONOTH,hold,Consumer family splits fully,041,76210,1.0,1.0,0.0,0.0,True
+L10,LNCON,LNCRCD + LNCONRP + LNAUTO + LNCONOTH,hold,Consumer family splits fully,051,138761,1.0,1.0,0.0,0.0,True
+L11,LNOTHER,LNOTHERD,fail,Differs on 031 only: foreign-office other loans,031,3392,1.0,0.7859669811320755,0.0,0.03596861954059387,True
+L11,LNOTHER,LNOTHERD,fail,Differs on 031 only: foreign-office other loans,041,76210,1.0,1.0,0.0,0.0,True
+L11,LNOTHER,LNOTHERD,fail,Differs on 031 only: foreign-office other loans,051,138761,1.0,1.0,0.0,0.0,True
+S01,SC,SCHA + SCAF + nz(SCEQFV) - nz(SCHTMRES),hold,SC = HTM + AFS + equity securities less HTM allowance,031,3392,1.0,1.0,0.0,0.0,True
+S01,SC,SCHA + SCAF + nz(SCEQFV) - nz(SCHTMRES),hold,SC = HTM + AFS + equity securities less HTM allowance,041,76210,1.0,1.0,0.0,0.0,True
+S01,SC,SCHA + SCAF + nz(SCEQFV) - nz(SCHTMRES),hold,SC = HTM + AFS + equity securities less HTM allowance,051,138761,1.0,1.0,0.0,0.0,True
+S02,SC,SCHA + SCAF,fail,Equity securities and the HTM allowance are part of SC since 2018,031,3392,1.0,0.6583136792452831,-0.00015388386667678766,0.016643328153039795,True
+S02,SC,SCHA + SCAF,fail,Equity securities and the HTM allowance are part of SC since 2018,041,76210,1.0,0.8804750032804094,-1.2259421901748954e-05,0.01426385256353999,True
+S02,SC,SCHA + SCAF,fail,Equity securities and the HTM allowance are part of SC since 2018,051,138761,1.0,0.8799878928517378,-4.015293715470688e-05,0.018959207852398526,True
+S03,SCUS,SCUST + SCAGE,hold,Treasury and agency,031,3392,1.0,1.0,0.0,0.0,True
+S03,SCUS,SCUST + SCAGE,hold,Treasury and agency,041,76210,1.0,1.0,0.0,0.0,True
+S03,SCUS,SCUST + SCAGE,hold,Treasury and agency,051,138761,1.0,1.0,0.0,0.0,True
+C01,CHBAL,CHBALI + CHBALNI,hold,Cash splits into interest-bearing and not,031,3392,1.0,1.0,0.0,0.0,True
+C01,CHBAL,CHBALI + CHBALNI,hold,Cash splits into interest-bearing and not,041,76210,1.0,1.0,0.0,0.0,True
+C01,CHBAL,CHBALI + CHBALNI,hold,Cash splits into interest-bearing and not,051,138761,1.0,1.0,0.0,0.0,True
+D01,DEP,DEPDOM + nz(DEPFOR),hold,DEPFOR blank means zero (no foreign offices),031,3392,1.0,1.0,0.0,0.0,True
+D01,DEP,DEPDOM + nz(DEPFOR),hold,DEPFOR blank means zero (no foreign offices),041,76210,1.0,1.0,0.0,0.0,True
+D01,DEP,DEPDOM + nz(DEPFOR),hold,DEPFOR blank means zero (no foreign offices),051,138761,1.0,1.0,0.0,0.0,True
+D02,DEPDOM,DEPNIDOM + DEPIDOM,hold,Domestic deposits split by interest-bearing,031,3392,1.0,1.0,-4.312854169894844e-08,4.338352135043114e-08,True
+D02,DEPDOM,DEPNIDOM + DEPIDOM,hold,Domestic deposits split by interest-bearing,041,76210,1.0,1.0,-3.66580926186111e-06,2.360447466487924e-06,True
+D02,DEPDOM,DEPNIDOM + DEPIDOM,hold,Domestic deposits split by interest-bearing,051,138761,1.0,1.0,-3.916395928862915e-06,3.06091600589416e-06,True
+D03,DEPDOM,TRN + NTR,hold,Domestic deposits split by transaction type,031,3392,1.0,1.0,-1.358527158244472e-07,2.714395203783628e-07,True
+D03,DEPDOM,TRN + NTR,hold,Domestic deposits split by transaction type,041,76210,1.0,1.0,-6.056340028651429e-06,6.541183481572993e-06,True
+D03,DEPDOM,TRN + NTR,hold,Domestic deposits split by transaction type,051,138761,1.0,1.0,-1.1758785054212267e-05,1.2213621122751959e-05,True
+D04,NTR,NTRSMMDA + NTRSOTH + NTRTIME,hold,Nontransaction = MMDA + other savings + time,031,3392,1.0,1.0,-7.893245550511157e-07,1.1891420882981789e-06,True
+D04,NTR,NTRSMMDA + NTRSOTH + NTRTIME,hold,Nontransaction = MMDA + other savings + time,041,76210,1.0,1.0,-1.6490621147854573e-05,1.8998791778744647e-05,True
+D04,NTR,NTRSMMDA + NTRSOTH + NTRTIME,hold,Nontransaction = MMDA + other savings + time,051,138761,1.0,1.0,-2.1995427250447104e-05,2.3506182437628618e-05,True
+D05,NTRTIME,NTRCDSMJ + NTRTMLGJ,hold,Time deposits split at the insurance limit,031,3392,1.0,1.0,0.0,0.0,True
+D05,NTRTIME,NTRCDSMJ + NTRTMLGJ,hold,Time deposits split at the insurance limit,041,76210,1.0,1.0,0.0,0.0,True
+D05,NTRTIME,NTRCDSMJ + NTRTMLGJ,hold,Time deposits split at the insurance limit,051,138761,1.0,1.0,0.0,0.0,True
+D06,NTRTIME,NTRTMMED + NTRTMLGJ,fail,NTRTMMED is NOT all time deposits of $250k or less despite its label,031,3392,1.0,0.1559551886792453,0.0,0.4267090229529135,True
+D06,NTRTIME,NTRTMMED + NTRTMLGJ,fail,NTRTMMED is NOT all time deposits of $250k or less despite its label,041,76210,1.0,0.028303372260858155,0.0,0.32234521849394204,True
+D06,NTRTIME,NTRTMMED + NTRTMLGJ,fail,NTRTMMED is NOT all time deposits of $250k or less despite its label,051,138761,1.0,0.018679600175841915,0.0,0.28990340532842146,True
+F01,LIAB,DEP + FREPP + nz(TRADEL) + OTHBOR + SUBND + OL,hold,Complete list of liability blocks; fixes what f_other contains,031,3392,1.0,1.0,0.0,0.0,True
+F01,LIAB,DEP + FREPP + nz(TRADEL) + OTHBOR + SUBND + OL,hold,Complete list of liability blocks; fixes what f_other contains,041,76210,1.0,1.0,0.0,0.0,True
+F01,LIAB,DEP + FREPP + nz(TRADEL) + OTHBOR + SUBND + OL,hold,Complete list of liability blocks; fixes what f_other contains,051,138761,1.0,1.0,0.0,0.0,True
+F02,LIABEQ,LIAB + EQTOT,hold,Total equity incl. noncontrolling interests closes the balance sheet,031,3392,1.0,1.0,0.0,0.0,True
+F02,LIABEQ,LIAB + EQTOT,hold,Total equity incl. noncontrolling interests closes the balance sheet,041,76210,1.0,1.0,0.0,0.0,True
+F02,LIABEQ,LIAB + EQTOT,hold,Total equity incl. noncontrolling interests closes the balance sheet,051,138761,1.0,1.0,0.0,0.0,True
+F03,LIABEQ,LIAB + EQ,fail,EQ excludes noncontrolling interests,031,3392,1.0,0.9410377358490566,0.0,0.0036309511022868416,True
+F03,LIABEQ,LIAB + EQ,fail,EQ excludes noncontrolling interests,041,76210,1.0,0.9903293531032673,0.0,0.00038505012775802026,True
+F03,LIABEQ,LIAB + EQ,fail,EQ excludes noncontrolling interests,051,138761,1.0,0.9966128811409546,0.0,0.0,True
+F04,EQTOT,EQ + EQCONSUB,hold,Equity plus noncontrolling interests,031,3392,1.0,1.0,0.0,0.0,True
+F04,EQTOT,EQ + EQCONSUB,hold,Equity plus noncontrolling interests,041,76210,1.0,1.0,0.0,0.0,True
+F04,EQTOT,EQ + EQCONSUB,hold,Equity plus noncontrolling interests,051,138761,1.0,1.0,0.0,0.0,True
+R01,NIM,INTINC - EINTEXP,hold,NIM is dollars of net interest income,031,3392,1.0,1.0,0.0,0.0,True
+R01,NIM,INTINC - EINTEXP,hold,NIM is dollars of net interest income,041,76210,1.0,1.0,0.0,0.0,True
+R01,NIM,INTINC - EINTEXP,hold,NIM is dollars of net interest income,051,138761,1.0,1.0,0.0,0.0,True
+R02,NONII,IFIDUC + ISERCHG + nz(IGLTRAD) + IINVFEE + nz(IVENCAP) + ISERFEE + nz(ISECZ) + IINSCOM + NETGNSLN + NETGNSRE + NETGNAST + IOTNII,hold,Complete list of noninterest income; where trading/venture/securitization are blank (051) they sit inside IOTNII,031,3392,1.0,1.0,0.0,0.0,True
+R02,NONII,IFIDUC + ISERCHG + nz(IGLTRAD) + IINVFEE + nz(IVENCAP) + ISERFEE + nz(ISECZ) + IINSCOM + NETGNSLN + NETGNSRE + NETGNAST + IOTNII,hold,Complete list of noninterest income; where trading/venture/securitization are blank (051) they sit inside IOTNII,041,76210,1.0,1.0,0.0,0.0,True
+R02,NONII,IFIDUC + ISERCHG + nz(IGLTRAD) + IINVFEE + nz(IVENCAP) + ISERFEE + nz(ISECZ) + IINSCOM + NETGNSLN + NETGNSRE + NETGNAST + IOTNII,hold,Complete list of noninterest income; where trading/venture/securitization are blank (051) they sit inside IOTNII,051,138761,1.0,1.0,0.0,0.0,True
+R03,NONII,IFIDUC + ISERCHG + IGLTRAD + IINVFEE + IVENCAP + ISERFEE + ISECZ + IINSCOM + NETGNSLN + NETGNSRE + NETGNAST + IOTNII,hold,Same with strict blanks: evaluable only where every item is collected,031,3392,1.0,1.0,0.0,0.0,True
+R03,NONII,IFIDUC + ISERCHG + IGLTRAD + IINVFEE + IVENCAP + ISERFEE + ISECZ + IINSCOM + NETGNSLN + NETGNSRE + NETGNAST + IOTNII,hold,Same with strict blanks: evaluable only where every item is collected,041,76210,1.0,1.0,0.0,0.0,True
+R03,NONII,IFIDUC + ISERCHG + IGLTRAD + IINVFEE + IVENCAP + ISERFEE + ISECZ + IINSCOM + NETGNSLN + NETGNSRE + NETGNAST + IOTNII,hold,Same with strict blanks: evaluable only where every item is collected,051,138761,0.0,,,,True
+R04,IINVFEE,IINVBNK + ISECBROK,hold,Combined investment line = investment banking + securities brokerage,031,3392,1.0,1.0,0.0,0.0,True
+R04,IINVFEE,IINVBNK + ISECBROK,hold,Combined investment line = investment banking + securities brokerage,041,76210,1.0,1.0,0.0,0.0,True
+R04,IINVFEE,IINVBNK + ISECBROK,hold,Combined investment line = investment banking + securities brokerage,051,138761,0.13085088749720744,1.0,0.0,0.0,True
+R06,IINVFEE,IINVBNK + ISECBROK + IFEEANU,fail,Annuity sales fees are NOT in the investment line,031,3392,1.0,0.7172759433962265,-0.000370141725427949,0.0,True
+R06,IINVFEE,IINVBNK + ISECBROK + IFEEANU,fail,Annuity sales fees are NOT in the investment line,041,76210,1.0,0.8205616060884399,-0.00044670075970047664,0.0,True
+R06,IINVFEE,IINVBNK + ISECBROK + IFEEANU,fail,Annuity sales fees are NOT in the investment line,051,138761,0.13085088749720744,0.9273558407225864,-0.000357064149313723,0.0,True
+R05,IINSCOM,IINSUND + IINSOTH + IFEEANU,hold,Insurance total = underwriting + other insurance + annuity sales fees,031,3392,1.0,1.0,0.0,0.0,True
+R05,IINSCOM,IINSUND + IINSOTH + IFEEANU,hold,Insurance total = underwriting + other insurance + annuity sales fees,041,76210,1.0,1.0,0.0,0.0,True
+R05,IINSCOM,IINSUND + IINSOTH + IFEEANU,hold,Insurance total = underwriting + other insurance + annuity sales fees,051,138761,0.13085088749720744,1.0,0.0,0.0,True
+I01,LNSERV,MSRECE + MSRNRECE,fail,LNSERV is not the 1-4 family serviced-for-others total,031,3392,1.0,0.3741155660377358,-0.7271214490892166,2.0890225238179725,True
+I01,LNSERV,MSRECE + MSRNRECE,fail,LNSERV is not the 1-4 family serviced-for-others total,041,76210,1.0,0.5691772733237108,-1.4297049035312992,0.3787580062198575,True
+I01,LNSERV,MSRECE + MSRNRECE,fail,LNSERV is not the 1-4 family serviced-for-others total,051,138761,0.0,,,,True
+I02,DEPUNINS,DEPUNA,fail,Equal wherever DEPUNA is filed ($1B and up); below that DEPUNA is zero and DEPUNINS is FDIC's estimate,031,3392,1.0,0.8932783018867925,0.0,0.4875605171467498,True
+I02,DEPUNINS,DEPUNA,fail,Equal wherever DEPUNA is filed ($1B and up); below that DEPUNA is zero and DEPUNINS is FDIC's estimate,041,76210,1.0,0.33544154310457946,0.0,0.48393238407112915,True
+I02,DEPUNINS,DEPUNA,fail,Equal wherever DEPUNA is filed ($1B and up); below that DEPUNA is zero and DEPUNINS is FDIC's estimate,051,138761,0.7370730969076326,0.09724571506790383,0.0,0.5209756213987675,True
