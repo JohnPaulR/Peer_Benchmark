@@ -2,7 +2,21 @@
 
 Every change to `business_model_map.csv` gets a new `VARSET_ID` (set in `common.py`) and an entry here.
 
-## v1 — 2026-12-15 — draft, awaiting Stage 0 approval
+## v1 — 2026-12-15 — approved at the Stage 0 gate, with amendments
+
+Amendments decided by JP at the gate (the draft was never run downstream, so the ID stays v1):
+
+- Asset mix is divided by gross assets. Denominators are now rows in the mapping file: `a_total` =
+  `ASSET + LNATRES + UNINC`, `f_total` = `ASSET`, `r_total` = `NIM + NONII`.
+- New column `agg`, the averaging rule per line: `mean4`, `ttm`, `december`, `last`. This column is
+  not in the build instructions' list; it keeps the averaging rules out of code.
+- `i_fid_assets` uses the December value in the window (`agg` = `december`).
+- `i_serviced` is `ASTSERV / ASSET` on every form.
+- New flag `i_uninsured_reported` records whether `i_uninsured` is reported or FDIC's estimate.
+- Revenue definitions of `r_fid`, `r_mtg` and `r_ins` confirmed as drafted.
+- Specialty classes (labels only) are defined in `config/specialty_classes.csv`.
+
+As drafted:
 
 First mapping of the build-instructions variable set (three compositions, nine indicators) to FDIC RIS
 fields. Source: RIS bulk CSV, 2016Q1–2026Q3, forms 031, 041 and 051.
@@ -18,7 +32,8 @@ Differences from the indicative sources in the build instructions, each backed b
 - `r_fid` is fiduciary income plus the combined investment banking and brokerage line.
 - `r_ins` includes annuity sales fees, which RIS folds into the insurance total.
 - `i_uninsured` uses `DEPUNINS`, because the reported figure is zero below $1 billion in assets.
-- `i_securitized` and `i_serviced` use different fields by form; `i_serviced` has no 051 source yet.
+- `i_securitized` uses different fields by form. (`i_serviced` did too in the draft; see the
+  amendments above.)
 - `a_res_unsplit` and `a_con_unsplit` are added as roll-up targets. They are zero in every row of
   2016Q1–2026Q3 because both families always split fully.
 - On the 031, `a_fin_inst` switches from `LNNDEPD` to `LNNDEPC` at 2024Q4, when the consolidated

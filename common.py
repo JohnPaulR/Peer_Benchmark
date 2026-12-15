@@ -6,6 +6,7 @@ Configuration that every stage shares sits in the constants below.
 from __future__ import annotations
 
 import ast
+import html
 import io
 import logging
 import re
@@ -27,8 +28,11 @@ CONFIG = ROOT / "config"
 DOCS = ROOT / "docs"
 DATA_RAW = ROOT / "data" / "raw" / "ris"          # CSV zips, never committed
 DATA_LABELS = ROOT / "data" / "raw" / "labels"    # label sources, never committed
+DATA_FFIEC = ROOT / "data" / "raw" / "ffiec"     # FFIEC bulk Call Report zips, never committed
 DATA_INTERIM = ROOT / "data" / "interim"
 MAP_FILE = CONFIG / "business_model_map.csv"
+CLASS_FILE = CONFIG / "specialty_classes.csv"
+PANEL_FILE = DATA_INTERIM / "ris_panel.parquet"
 
 RIS_CSV_URL = "https://www.fdic.gov/foia/ris/risdata/csv/"
 RIS_SAS_URL = "https://www.fdic.gov/foia/ris/risdata/sas/"
@@ -37,14 +41,34 @@ RIS_SAS_LABEL_ZIP = "ris2403-ris2609-sas.zip"                        # labels on
 API_DICT_URL = "https://api.fdic.gov/banks/docs/risview_properties.yaml"
 API_AFR_URL = "https://api.fdic.gov/banks/docs/All%20Financial%20Reports.xlsx"
 API_FIN_URL = "https://api.fdic.gov/banks/financials"
+FFIEC_URL = "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx"
+# Call Report items RIS does not carry, by schedule. RC-O item 10: banker's bank certification
+# (K656), banker's bank deduction (K657) and deduction limit (K658).
+FFIEC_ITEMS = {"RCO": ["K656", "K657", "K658"]}
 
 RIS_FILES = ["FTS", "CDI", "RAT", "STRU"]      # MERG is not needed
 FILE_PRIORITY = {f: i for i, f in enumerate(RIS_FILES)}
 FORMS = ["031", "041", "051"]                  # form 002 (insured branches) is excluded
 MAP_COLUMNS = ["line_id", "block", "family", "form", "valid_from", "valid_to",
-               "formula", "rollup_to", "confidence", "note"]
-BLOCK_TOTAL = {"asset": "ASSET", "funding": "ASSET", "revenue": "NIM + NONII"}
+               "formula", "rollup_to", "agg", "confidence", "note"]
+COMPOSITION_BLOCKS = ["asset", "funding", "revenue"]
+VALUE_BLOCKS = ["indicator", "flag"]           # single values, not shares of a total
+# Line IDs with a fixed role. Their formulas (the denominators) live in the mapping file.
+BLOCK_TOTAL_ID = {"asset": "a_total", "funding": "f_total", "revenue": "r_total"}
 BLOCK_RESIDUAL = {"asset": "a_other", "funding": "f_other", "revenue": "r_other"}
+# Averaging rules a mapping row may name in `agg`:
+#   mean4     mean of the last four quarter-end values
+#   ttm       trailing four quarters of year-to-date income, floored at zero, as shares
+#   december  the value at the December quarter-end inside the four-quarter window
+#   last      the value at the as-of quarter
+AGG_RULES = {"mean4", "ttm", "december", "last"}
+TEXT_FIELDS = {"CALLFORM", "SPECGRP", "MUTUAL", "SUBCHAPS", "BKCLASS", "TRUSTPWR", "ACTIVE", "NAMEFULL",
+               "STALP", "CB", "TRACT", "TREXER", "TRPOWER", "DEPUNIF", "REPDTE"}
+
+# Break detection (coverage report): a jump between adjacent quarters in a line's industry share.
+BREAK_REL = 0.15               # quarter-on-quarter change in industry share that flags a break
+BREAK_Z = 5.0                  # ... and robust z-score of that change
+BREAK_REPORTERS = 0.05         # change in share of banks reporting non-zero
 
 # Size classes by total assets ($000). Starting value; five classes as in the review panel.
 SIZE_EDGES = [0, 100_000, 1_000_000, 10_000_000, 100_000_000, np.inf]
@@ -73,6 +97,19 @@ def quarter_to_tag(q: str) -> str:
 
 def quarter_index(q: str) -> int:
     return int(q[:4]) * 4 + int(q[5]) - 1
+
+
+def index_to_quarter(i: int) -> str:
+    return f"{i // 4}Q{i % 4 + 1}"
+
+
+def quarter_shift(q: str, n: int) -> str:
+    return index_to_quarter(quarter_index(q) + n)
+
+
+def quarter_end(q: str) -> str:
+    """'2026Q3' -> '09/30/2026', the form FFIEC uses."""
+    return {"1": "03/31", "2": "06/30", "3": "09/30", "4": "12/31"}[q[5]] + "/" + q[:4]
 
 
 # --------------------------------------------------------------------------- download
@@ -185,7 +222,8 @@ def size_class(assets: pd.Series) -> pd.Series:
 _NAME = re.compile(r"\b[A-Z][A-Z0-9_]*\b")
 _FUNCS = {"nz", "where"}
 _BIN = {ast.Add: np.add, ast.Sub: np.subtract, ast.Mult: np.multiply, ast.Div: np.divide}
-_CMP = {ast.GtE: np.greater_equal, ast.Gt: np.greater, ast.LtE: np.less_equal, ast.Lt: np.less}
+_CMP = {ast.GtE: np.greater_equal, ast.Gt: np.greater, ast.LtE: np.less_equal, ast.Lt: np.less,
+        ast.Eq: np.equal}
 
 
 def formula_fields(formula: str) -> list[str]:
@@ -196,13 +234,18 @@ def formula_fields(formula: str) -> list[str]:
 
 
 def eval_formula(df: pd.DataFrame, formula: str, allow_nz: bool = False) -> pd.Series:
-    """Evaluate arithmetic over RIS columns with strict missing-value handling.
+    """Evaluate arithmetic over columns with strict missing-value handling.
 
     Missing propagates: if any input is blank the result is blank. Supported: + - * /,
-    parentheses, numbers, comparisons, where(cond, a, b), NA, and nz(x) (blank -> 0).
-    nz() is refused unless allow_nz is set; the mapping file may not use it, so a blank
-    can never become a zero by accident. Structural zeros are written as form-specific rows.
+    parentheses, numbers, comparisons (> >= < <= ==), & and |, where(cond, a, b), NA, and
+    nz(x) (blank -> 0). A comparison on a blank is blank, not false. & and | follow
+    three-valued logic (false & blank is false; true | blank is true). nz() is refused unless
+    allow_nz is set; the mapping file may not use it, so a blank can never become a zero by
+    accident. Structural zeros are written as form-specific rows.
     """
+    def ser(x):
+        return x if isinstance(x, pd.Series) else pd.Series(float(x), index=df.index)
+
     def ev(node):
         if isinstance(node, ast.Expression):
             return ev(node.body)
@@ -216,19 +259,29 @@ def eval_formula(df: pd.DataFrame, formula: str, allow_nz: bool = False) -> pd.S
             return df[node.id].astype(float)
         if isinstance(node, ast.BinOp) and type(node.op) in _BIN:
             return _BIN[type(node.op)](ev(node.left), ev(node.right))
+        if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.BitAnd, ast.BitOr)):
+            a, b = ser(ev(node.left)), ser(ev(node.right))
+            unknown = a.isna() | b.isna()
+            if isinstance(node.op, ast.BitAnd):
+                decided = (a == 0) | (b == 0)                 # false wins over blank
+                out = ((a != 0) & (b != 0)).astype(float).mask(decided, 0.0)
+            else:
+                decided = (a.notna() & (a != 0)) | (b.notna() & (b != 0))   # true wins over blank
+                out = decided.astype(float)
+            return out.mask(unknown & ~decided)
         if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
             return -ev(node.operand)
         if isinstance(node, ast.Compare) and len(node.ops) == 1 and type(node.ops[0]) in _CMP:
-            return _CMP[type(node.ops[0])](ev(node.left), ev(node.comparators[0]))
+            a, b = ser(ev(node.left)), ser(ev(node.comparators[0]))
+            return pd.Series(_CMP[type(node.ops[0])](a, b), index=df.index).astype(float).mask(a.isna() | b.isna())
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in _FUNCS:
             args = [ev(a) for a in node.args]
             if node.func.id == "nz":
                 if not allow_nz:
                     raise ValueError(f"nz() is not allowed here: {formula!r}")
                 return args[0].fillna(0.0) if isinstance(args[0], pd.Series) else args[0]
-            cond, a, b = args
-            out = pd.Series(np.where(cond, a, b), index=df.index, dtype=float)
-            return out
+            cond, a, b = ser(args[0]), ser(args[1]), ser(args[2])
+            return pd.Series(np.where(cond == 1, a, b), index=df.index, dtype=float).mask(cond.isna())
         raise ValueError(f"unsupported expression in formula {formula!r}")
 
     res = ev(ast.parse(formula.strip(), mode="eval"))
@@ -244,6 +297,10 @@ def load_map(path: Path = MAP_FILE) -> pd.DataFrame:
     if missing:
         raise ValueError(f"mapping file lacks columns {missing}")
     m["form"] = m["form"].str.zfill(3)
+    totals = m["line_id"].isin(BLOCK_TOTAL_ID.values())
+    bad = m[~totals & ~m["agg"].isin(AGG_RULES)]
+    if len(bad):
+        raise ValueError(f"mapping rows without a valid agg rule: {sorted(set(bad['line_id']))}")
     return m[MAP_COLUMNS]
 
 
@@ -260,31 +317,35 @@ def map_rows_for(m: pd.DataFrame, form: str, quarter: str) -> pd.DataFrame:
 
 
 def build_lines(panel: pd.DataFrame, m: pd.DataFrame) -> pd.DataFrame:
-    """Evaluate the mapping. Returns long rows: cert, quarter, line_id, block, family,
-    amount, total, status.
+    """Evaluate the mapping at each quarter-end. Returns long rows: cert, quarter, line_id,
+    block, family, agg, rollup_to, amount, total, status, form.
 
-    status is 'reported' (a value, non-zero), 'zero' (a reported zero), 'rolled_up'
-    (cannot be built; the amount sits in rollup_to and is NOT set to zero) or 'residual'.
-    A '*_unsplit' line holds its family total in `formula`; its amount is that total less
-    the family lines that could be built. Each block's residual line is the block total
-    less every other line.
+    status is 'reported' (a value, non-zero), 'zero' (a reported zero), 'rolled_up' (cannot be
+    built; the amount sits in rollup_to and is NOT set to zero), 'residual', or 'missing' (an
+    indicator or flag with no value). A '*_unsplit' line holds its family total in `formula`;
+    its amount is that total less the family lines that could be built. Each block's total
+    comes from its '*_total' row; its residual line is that total less every other line.
+    Revenue amounts are year-to-date, as reported.
     """
     out = []
     for (form, quarter), g in panel.groupby(["form", "quarter"], sort=True):
         rows = map_rows_for(m, form, quarter)
         if rows.empty:
             continue
-        base = g[["cert", "quarter"]].reset_index(drop=True)
         gi = g.reset_index(drop=True)
-        for block, total_formula in BLOCK_TOTAL.items():
+        base = gi[["cert", "quarter"]]
+        for block in COMPOSITION_BLOCKS:
             br = rows[rows["block"] == block]
-            if block == "indicator" or br.empty:
+            if br.empty:
                 continue
-            total = eval_formula(gi, total_formula)
-            resid_id = BLOCK_RESIDUAL[block]
+            total_id, resid_id = BLOCK_TOTAL_ID[block], BLOCK_RESIDUAL[block]
+            byid = {r.line_id: r for r in br.itertuples()}
+            if total_id not in byid or resid_id not in byid:
+                raise ValueError(f"form {form} {quarter}: block {block} needs rows {total_id} and {resid_id}")
+            total = eval_formula(gi, byid[total_id].formula)
             built, unsplit_rows = {}, []
             for r in br.itertuples():
-                if r.line_id == resid_id:
+                if r.line_id in (total_id, resid_id):
                     continue
                 if r.line_id.endswith("_unsplit"):
                     unsplit_rows.append(r)
@@ -299,21 +360,373 @@ def build_lines(panel: pd.DataFrame, m: pd.DataFrame) -> pd.DataFrame:
                 parts = fam_built.get(r.family, [])
                 built[r.line_id] = (r, fam_total - sum(parts) if parts else fam_total)
             used = sum(a.fillna(0.0) for _, a in built.values()) if built else 0.0
-            frames = []
             for lid, (r, amt) in built.items():
                 status = np.where(amt.isna(), "rolled_up", np.where(amt == 0, "zero", "reported"))
-                frames.append(base.assign(line_id=lid, block=block, family=r.family,
-                                          amount=amt.values, total=total.values, status=status))
-            frames.append(base.assign(line_id=resid_id, block=block, family="Other" if block == "asset" else "",
-                                      amount=(total - used).values, total=total.values, status="residual"))
-            out.extend(frames)
-        ir = rows[rows["block"] == "indicator"]
-        for r in ir.itertuples():
+                out.append(base.assign(line_id=lid, block=block, family=r.family, agg=r.agg, rollup_to=r.rollup_to,
+                                       amount=amt.values, total=total.values, status=status))
+            rr = byid[resid_id]
+            out.append(base.assign(line_id=resid_id, block=block, family=rr.family, agg=rr.agg, rollup_to="",
+                                   amount=(total - used).values, total=total.values, status="residual"))
+        for r in rows[rows["block"].isin(VALUE_BLOCKS)].itertuples():
             amt = eval_formula(gi, r.formula) if r.formula else pd.Series(np.nan, index=gi.index)
             amt = amt.replace([np.inf, -np.inf], np.nan)
-            status = np.where(amt.isna(), "rolled_up", np.where(amt == 0, "zero", "reported"))
-            out.append(base.assign(line_id=r.line_id, block="indicator", family="",
+            status = np.where(amt.isna(), "missing", np.where(amt == 0, "zero", "reported"))
+            out.append(base.assign(line_id=r.line_id, block=r.block, family="", agg=r.agg, rollup_to="",
                                    amount=amt.values, total=np.nan, status=status))
     lines = pd.concat(out, ignore_index=True)
     lines["form"] = lines.merge(panel[["cert", "quarter", "form"]], on=["cert", "quarter"], how="left")["form"].values
     return lines
+
+
+# --------------------------------------------------------------------------- panel
+def needed_fields() -> set[str]:
+    """RIS fields every stage needs: Stage 0 candidates, identity inputs, the mapping file and
+    the specialty-class rules. One set, so every stage shares one cached panel."""
+    read = lambda name: pd.read_csv(CONFIG / name, dtype=str, keep_default_na=False)
+    fields = set(read("stage0_candidates.csv")["field"]) | {"REPDTE"}
+    ident = read("stage0_identities.csv")
+    for col in ["lhs", "rhs"]:
+        fields |= {f for s in ident[col] for f in formula_fields(s)}
+    fields |= {f for s in load_map()["formula"] for f in formula_fields(s)}
+    ffiec = {i for items in FFIEC_ITEMS.values() for i in items}
+    for s in load_classes()["rule"]:
+        fields |= {f.removesuffix("_TTM") for f in formula_fields(s)} - ffiec
+    return fields
+
+
+def get_ris():
+    for z in RIS_ZIPS:
+        download(RIS_CSV_URL + z, DATA_RAW / z)
+
+
+def build_panel(members: pd.DataFrame, fields: set[str]) -> pd.DataFrame:
+    """One row per bank and quarter with the fields asked for. Blank stays missing."""
+    if PANEL_FILE.exists():
+        p = pd.read_parquet(PANEL_FILE)
+        if fields <= set(p.columns) and set(p["quarter"]) == set(members["quarter"]):
+            log(f"panel: reused {PANEL_FILE.name}, {len(p)} rows")
+            return p
+    parts = []
+    for q, g in members.groupby("quarter"):
+        dfq, have = None, set()
+        for r in g.sort_values("file", key=lambda s: s.map(FILE_PRIORITY)).itertuples():
+            cols = [x for x in read_header(r.zip, r.member) if x in fields and x not in have]
+            d = read_member(r.zip, r.member, usecols=["CERT"] + cols)
+            d["cert"] = d.pop("CERT").astype(int)            # STRU pads CERT with zeros
+            if d["cert"].duplicated().any():
+                raise ValueError(f"duplicate CERT in {r.member}")
+            have |= set(cols)
+            dfq = d if dfq is None else dfq.merge(d, on="cert", how="left")
+        dfq["quarter"] = q
+        parts.append(dfq)
+        log(f"panel {q}: {len(dfq)} rows")
+    p = pd.concat(parts, ignore_index=True)
+    absent = fields - set(p.columns)
+    if absent:
+        raise ValueError(f"fields not in RIS: {sorted(absent)}")
+    unparsed, num = {}, {}
+    for col in [x for x in p.columns if x not in TEXT_FIELDS | {"cert", "quarter"}]:
+        num[col] = to_num(p[col])
+        bad = int((num[col].isna() & p[col].notna()).sum())
+        if bad:
+            unparsed[col] = bad
+    p = pd.concat([p[[x for x in p.columns if x not in num]], pd.DataFrame(num)], axis=1)
+    if unparsed:
+        raise ValueError(f"non-blank values that are not numbers: {unparsed}")
+    p["form"] = p["CALLFORM"].str[-3:]
+    DATA_INTERIM.mkdir(parents=True, exist_ok=True)
+    p.to_parquet(PANEL_FILE, index=False)
+    log(f"panel: wrote {len(p)} rows x {p.shape[1]} cols")
+    return p
+
+
+def universe(p: pd.DataFrame) -> pd.DataFrame:
+    """Banks in scope: Call Report forms 031, 041 and 051 with positive assets. Form 002
+    (insured branches of foreign banks) is excluded."""
+    n0 = len(p)
+    forms = p["form"].value_counts(dropna=False).to_dict()
+    p = p[p["form"].isin(FORMS)]
+    n1 = len(p)
+    p = p[p["ASSET"] > 0].copy()
+    log(f"universe: {n0} rows; forms {forms}; kept {n1} on forms {FORMS}; {len(p)} with assets > 0")
+    if p.duplicated(["cert", "quarter"]).any():
+        raise ValueError("panel is not unique on cert x quarter")
+    p["year"] = p["quarter"].str[:4]
+    p["cal_q"] = p["quarter"].str[-2:]
+    p["size_class"] = size_class(p["ASSET"])
+    return p
+
+
+def quarterly_flows(d: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
+    """Year-to-date amounts -> quarterly flows, bank by bank.
+
+    `d` has cert, quarter and the year-to-date columns. Q1 is its own flow. Any other quarter is
+    this quarter less the previous one, and is blank when the bank's previous quarter is absent.
+    Returns the frame sorted by cert and quarter with the columns replaced by flows.
+    """
+    d = d.sort_values(["cert", "quarter"]).reset_index(drop=True)
+    qi = d["quarter"].map(quarter_index)
+    consecutive = (d["cert"] == d["cert"].shift(1)) & (qi - qi.shift(1) == 1)
+    is_q1 = d["quarter"].str.endswith("Q1")
+    ytd = d[cols].to_numpy(dtype=float)
+    prev = np.vstack([np.full((1, len(cols)), np.nan), ytd[:-1]])
+    flow = np.where(consecutive.to_numpy()[:, None], ytd - prev, np.nan)
+    d[cols] = np.where(is_q1.to_numpy()[:, None], ytd, flow)
+    return d
+
+
+# --------------------------------------------------------------------------- FFIEC bulk
+def fetch_ffiec_bulk(quarter: str, tries: int = 4) -> Path:
+    """Download one quarter of the FFIEC bulk Call Report data (all schedules, tab-delimited).
+
+    The site has no direct file link; the download is a form post.
+    """
+    dest = DATA_FFIEC / f"ffiec_call_{quarter}.zip"
+    if dest.exists() and zipfile.is_zipfile(dest):
+        return dest
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    pre = "ctl00$MainContentHolder$"
+    hidden = lambda h: {k: html.unescape(v) for k, v in
+                        re.findall(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"', h)}
+    for attempt in range(tries):
+        try:
+            s = requests.Session()
+            s.headers["User-Agent"] = "Mozilla/5.0"
+            page = s.get(FFIEC_URL, timeout=60)
+            page.raise_for_status()
+            form = hidden(page.text) | {"__EVENTTARGET": pre + "ListBox1", pre + "ListBox1": "ReportingSeriesSinglePeriod",
+                                        pre + "FormatType": "TSVRadioButton"}
+            page = s.post(FFIEC_URL, data=form, timeout=60)
+            page.raise_for_status()
+            dates = dict((label.strip(), value) for value, label in
+                         re.findall(r'<option[^>]*value="(\d+)"[^>]*>(\d\d/\d\d/\d{4})', page.text))
+            if quarter_end(quarter) not in dates:
+                raise RuntimeError(f"FFIEC bulk data has no period {quarter_end(quarter)}")
+            form = hidden(page.text) | {pre + "ListBox1": "ReportingSeriesSinglePeriod",
+                                        pre + "DatesDropDownList": dates[quarter_end(quarter)],
+                                        pre + "FormatType": "TSVRadioButton", pre + "TabStrip1$Download_0": "Download"}
+            r = s.post(FFIEC_URL, data=form, timeout=600)
+            r.raise_for_status()
+            if not zipfile.is_zipfile(io.BytesIO(r.content)):
+                raise requests.RequestException("response is not a zip file")
+            dest.write_bytes(r.content)
+            log(f"downloaded {dest.name}: {len(r.content) / 1e6:.1f} MB")
+            return dest
+        except requests.RequestException as e:
+            log(f"FFIEC download retry {attempt + 1} for {quarter}: {e}")
+            time.sleep(2 ** (attempt + 1))
+    raise RuntimeError(f"could not download FFIEC bulk data for {quarter}")
+
+
+def read_ffiec(quarter: str, schedule: str, items: list[str]) -> pd.DataFrame:
+    """Call Report items for one quarter, keyed on FDIC certificate.
+
+    Each item is read from its consolidated (RCFD) column where filed, else its domestic (RCON)
+    column. true/false answers become 1/0. A bank that left the item blank stays blank.
+    """
+    def tsv(z, name, **kw):
+        d = pd.read_csv(z.open(name), sep="\t", dtype=str, encoding="latin-1", quoting=3, **kw)
+        return d.rename(columns=lambda x: x.strip('"'))
+
+    with zipfile.ZipFile(fetch_ffiec_bulk(quarter)) as z:
+        names = z.namelist()
+        por = tsv(z, next(n for n in names if "Bulk POR" in n))
+        out = pd.DataFrame({"IDRSSD": por["IDRSSD"], "cert": pd.to_numeric(por["FDIC Certificate Number"]),
+                            "ffiec_name": por["Financial Institution Name"]})
+        found = {}
+        for n in [n for n in names if f"Schedule {schedule} " in n]:
+            d = tsv(z, n, skiprows=[1])           # the second row holds item descriptions
+            for item in items:
+                for prefix in ["RCFD", "RCON"]:
+                    if prefix + item in d.columns:
+                        found.setdefault(item, {})[prefix] = d.set_index("IDRSSD")[prefix + item]
+    for item in items:
+        if item not in found:
+            raise KeyError(f"item {item} is not on Schedule {schedule} for {quarter}")
+        cols = [found[item][p].reindex(out["IDRSSD"]).reset_index(drop=True) for p in ["RCFD", "RCON"] if p in found[item]]
+        v = cols[0] if len(cols) == 1 else cols[0].where(cols[0].notna(), cols[1])
+        v = v.replace({"true": "1", "false": "0", "CONF": np.nan})     # CONF = confidential, not published
+        num = pd.to_numeric(v, errors="coerce")
+        if (num.isna() & v.notna()).any():
+            raise ValueError(f"{item} {quarter}: values that are neither numbers nor true/false")
+        out[item] = num
+    out = out.dropna(subset=["cert"]).astype({"cert": int})
+    if out["cert"].duplicated().any():
+        raise ValueError(f"FFIEC {quarter}: duplicate certificate numbers")
+    log(f"ffiec {quarter} schedule {schedule}: {len(out)} filers")
+    return out
+
+
+# --------------------------------------------------------------------------- specialty classes
+def load_classes(path: Path = CLASS_FILE) -> pd.DataFrame:
+    """Existing specialty classes. Labels for checking the logic; never an input to matching."""
+    k = pd.read_csv(path, dtype=str, keep_default_na=False)
+    missing = [c for c in ["class_id", "rule", "source", "note"] if c not in k.columns]
+    if missing or k["class_id"].duplicated().any():
+        raise ValueError(f"specialty class file: missing columns {missing} or duplicate class_id")
+    return k
+
+
+# --------------------------------------------------------------------------- breaks
+def robust_z(x: pd.Series) -> pd.Series:
+    mad = (x - x.median()).abs().median()
+    return (x - x.median()) / (1.4826 * mad) if mad > 0 else pd.Series(np.nan, index=x.index)
+
+
+def ytd_to_quarterly(s: pd.Series) -> pd.Series:
+    """Industry year-to-date totals by quarter -> quarterly flows (Q1 is its own flow)."""
+    prev = s.shift(1)
+    return pd.Series(np.where(s.index.str.endswith("Q1"), s, s - prev), index=s.index)
+
+
+def industry_series(amounts: pd.DataFrame, denom: pd.Series, ytd_names: set) -> pd.DataFrame:
+    """Industry share and reporter share by quarter. `amounts` is long: name, quarter, amount.
+
+    Income items are year-to-date, so they are turned into quarterly flows first, and their
+    reporter share (which builds up through the year) is left out of the break test.
+    """
+    rows = []
+    for name, g in amounts.groupby("name"):
+        agg = g.groupby("quarter")["amount"].sum(min_count=1).sort_index()
+        rep = (g["amount"].fillna(0) != 0).groupby(g["quarter"]).mean().reindex(agg.index)
+        if name in ytd_names:
+            agg, rep = ytd_to_quarterly(agg), rep * np.nan
+        rows.append(pd.DataFrame({"name": name, "quarter": agg.index, "agg_share": (agg / denom.reindex(agg.index)).values,
+                                  "reporter_share": rep.values}))
+    return pd.concat(rows, ignore_index=True)
+
+
+def check_breaks(series: pd.DataFrame, notes: dict | None = None) -> pd.DataFrame:
+    """Jumps between adjacent quarters in a line's industry share or reporter count.
+
+    `series` has columns name, quarter, agg_share, reporter_share.
+    """
+    notes, rows = notes or {}, []
+    for name, g in series.groupby("name"):
+        g = g.sort_values("quarter")
+        rel = np.log(g["agg_share"].where(g["agg_share"] > 0)).diff()
+        z = robust_z(rel.dropna()).reindex(g.index)
+        drep = g["reporter_share"].diff()
+        flag = ((rel.abs() > BREAK_REL) & (z.abs() > BREAK_Z)) | (drep.abs() > BREAK_REPORTERS)
+        for i in g.index[flag.fillna(False)]:
+            rows.append({"name": name, "quarter": g.at[i, "quarter"], "change_in_industry_share": np.expm1(rel[i]),
+                         "robust_z": z[i], "change_in_reporter_share": drep[i], "note": notes.get(name, "")})
+    return pd.DataFrame(rows, columns=["name", "quarter", "change_in_industry_share", "robust_z",
+                                       "change_in_reporter_share", "note"])
+
+
+# --------------------------------------------------------------------------- reports
+def md_table(df: pd.DataFrame, floatfmt="{:.3f}") -> str:
+    if df.empty:
+        return "_none_\n"
+    d = df.copy()
+    for col in d.columns:
+        if pd.api.types.is_float_dtype(d[col]):
+            d[col] = d[col].map(lambda v: "" if pd.isna(v) else floatfmt.format(v))
+    d = d.astype(str).replace({"nan": "", "<NA>": ""})
+    lines = ["| " + " | ".join(d.columns) + " |", "|" + "---|" * len(d.columns)]
+    lines += ["| " + " | ".join(row) + " |" for row in d.values]
+    return "\n".join(lines) + "\n"
+
+
+# --------------------------------------------------------------------------- profiles
+def build_profiles(lines: pd.DataFrame, quarters: list[str], window: int = 4) -> pd.DataFrame:
+    """Average quarter-end lines into one profile per bank and profile quarter.
+
+    `lines` comes from build_lines and must cover each profile quarter, the `window` - 1
+    quarters before it and, for revenue, one quarter more. A bank gets a profile for a quarter
+    when it files in that quarter. Each line is averaged by its `agg` rule (see AGG_RULES).
+
+    Returns one row per bank, quarter and line: cert, quarter, line_id, block, family, agg, form,
+    value, amount, total, status, n_quarters, floored. `value` is the share of the block total
+    for a composition line and the indicator's own value otherwise. For 'ttm' lines `amount` and
+    `total` are trailing-four-quarter sums before flooring; otherwise they are the as-of
+    quarter's. status adds 'short_history' (fewer than `window` quarterly flows, so no revenue
+    mix) to the statuses of build_lines. A line that cannot be built keeps a blank value.
+
+    A composition line counts as built only if it can be built in every quarter the bank has in
+    the window. Otherwise it is rolled up for the whole window, and what it held in the quarters
+    where it was built moves to its rollup_to line, so the shares of a block still sum to 1.
+    """
+    keys = ["cert", "line_id"]
+    cols = ["cert", "quarter", "line_id", "block", "family", "agg", "form", "value", "amount", "total",
+            "status", "n_quarters", "floored"]
+    L = lines.copy()
+    L["value"] = np.where(L["block"].isin(VALUE_BLOCKS), L["amount"], L["amount"] / L["total"])
+
+    R = L[L["agg"] == "ttm"].sort_values(keys + ["quarter"]).reset_index(drop=True)
+    if len(R):
+        if not R["block"].isin(COMPOSITION_BLOCKS).all():
+            raise ValueError("agg rule 'ttm' applies to composition lines only")
+        qi = R["quarter"].map(quarter_index)
+        same = (R["cert"] == R["cert"].shift()) & (R["line_id"] == R["line_id"].shift()) & (qi - qi.shift() == 1)
+        q1 = R["quarter"].str.endswith("Q1")
+        for col in ["amount", "total"]:
+            R["flow_" + col] = np.where(q1, R[col], np.where(same, R[col] - R[col].shift(), np.nan))
+
+    out = []
+    for t in quarters:
+        win = [quarter_shift(t, -k) for k in range(window)]
+        asof = L[L["quarter"] == t]
+        banks = asof["cert"].unique()
+        W = L[L["quarter"].isin(win) & L["cert"].isin(banks)]
+
+        # mean of the quarter-end values in the window
+        M = W[W["agg"] == "mean4"].copy()
+        partial = M[M["status"] == "rolled_up"].drop_duplicates(keys)[keys].assign(partial=True)
+        if len(partial):
+            M = M.merge(partial, on=keys, how="left")
+            moved = M[M["partial"].notna() & M["value"].notna()]
+            add = moved.groupby(["cert", "rollup_to", "quarter"])["value"].sum()
+            M.loc[M["partial"].notna(), "value"] = np.nan
+            target = pd.MultiIndex.from_frame(M[["cert", "line_id", "quarter"]])
+            M["value"] = M["value"] + add.reindex(target).fillna(0.0).values
+        d = asof[asof["agg"] == "mean4"].drop(columns="value").merge(
+            M.groupby(keys)["value"].agg(mean="mean", n="count").reset_index(), on=keys, how="left")
+        if len(partial):
+            d = d.merge(partial, on=keys, how="left")
+            d.loc[d["partial"].notna(), "status"] = "rolled_up"
+        unbuilt = d["status"].isin(["rolled_up", "missing"])
+        d["value"] = d["mean"].mask(unbuilt)
+        d["n_quarters"] = d["n"].mask(unbuilt, 0)
+        d["status"] = np.where(unbuilt | (d["status"] == "residual"), d["status"],
+                               np.where(d["value"] == 0, "zero", "reported"))
+        out.append(d.assign(floored=False)[cols])
+
+        # the December value inside the window
+        dec = next(q for q in win if q.endswith("Q4"))
+        d = asof[asof["agg"] == "december"].drop(columns="value").merge(
+            L.loc[(L["quarter"] == dec) & (L["agg"] == "december"), keys + ["value"]], on=keys, how="left")
+        d["n_quarters"] = d["value"].notna().astype(int)
+        d["status"] = np.where(d["value"].isna(), "missing", np.where(d["value"] == 0, "zero", "reported"))
+        out.append(d.assign(floored=False)[cols])
+
+        # the as-of value
+        d = asof[asof["agg"] == "last"].copy()
+        d["n_quarters"] = d["value"].notna().astype(int)
+        out.append(d.assign(floored=False)[cols])
+
+        # trailing four quarters, floored at zero, as shares of the floored total
+        d = asof[asof["agg"] == "ttm"].drop(columns=["amount", "total", "value"])
+        if len(d):
+            rw = R[R["quarter"].isin(win) & R["cert"].isin(banks)]
+            s = rw.groupby(keys)[["flow_amount", "flow_total"]].sum(min_count=window)
+            n = rw.groupby(keys)["flow_total"].count().rename("n_quarters")
+            d = d.merge(s.join(n).reset_index(), on=keys, how="left").rename(
+                columns={"flow_amount": "amount", "flow_total": "total"})
+            resid = d["line_id"] == d["block"].map(BLOCK_RESIDUAL)
+            built = d[~resid].groupby(["cert", "block"])["amount"].sum()
+            idx = pd.MultiIndex.from_frame(d.loc[resid, ["cert", "block"]])
+            d.loc[resid, "amount"] = d.loc[resid, "total"].values - built.reindex(idx).fillna(0.0).values
+            short = d["total"].isna()
+            d.loc[short, "amount"] = np.nan
+            floor = d["amount"].clip(lower=0)
+            den = floor.groupby([d["cert"], d["block"]]).transform("sum")
+            d["value"] = (floor / den).where(den > 0)
+            d["floored"] = d["amount"] < 0
+            d["status"] = np.where(short, "short_history", np.where(d["amount"].isna(), "rolled_up", np.where(
+                resid, "residual", np.where(d["amount"] == 0, "zero", "reported"))))
+            out.append(d[cols])
+    prof = pd.concat(out, ignore_index=True)
+    prof["n_quarters"] = prof["n_quarters"].fillna(0).astype(int)
+    return prof.sort_values(["quarter", "cert", "line_id"]).reset_index(drop=True)

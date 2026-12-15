@@ -2,9 +2,40 @@
 
 As of 2026Q3 · variable set v1 · gate report for JP
 
-**Status: stopped at the Stage 0 gate.** The mapping file is drafted and every field in it has been
-tested. Nothing downstream (profiles, matching) has been built. Five decisions are needed from you
-before Stage 1; they are in [section 5](#5-decisions-needed).
+**Status: approved by JP on 15 December 2026, with the amendments below.** Sections 1 to 7 are the
+report as written for the gate and describe the draft mapping. Stage 1 results are in
+`docs/stage1_coverage.md`.
+
+## Decisions, 15 December 2026
+
+| # | Question | Decision | Change made |
+|---|---|---|---|
+| 1 | Loan-loss allowance in the asset mix | Divide by gross assets | New row `a_total` = `ASSET + LNATRES + UNINC`. `a_other` is now never negative. Synchrony's card share is 73.2% (79.5% on total assets). |
+| 2 | Trust assets | Use the December value | `i_fid_assets` has averaging rule `december`. Banks with fiduciary assets in the 2026Q3 profile: 991, against 394 on the as-of quarter alone. |
+| 3 | Loans serviced | `ASTSERV` on every form | `i_serviced` = `ASTSERV / ASSET`. No indicator is uncollected on the 051 any more. |
+| 3 | Uninsured deposits | `DEPUNINS`, basis recorded | New flag `i_uninsured_reported` (1 = reported on RC-O, 0 = FDIC estimate). |
+| 4 | Three revenue definitions | Confirmed as drafted | Notes updated; no formula change. |
+| 5 | Insured branches of foreign banks (form 002) | Excluded | No change; they are dropped when the universe is built (17 filers in 2026Q3). |
+| 5 | Bankers' banks | Schedule RC-O item 10 = yes, and a non-zero deduction in 10.a or 10.b | New file `config/specialty_classes.csv`. Source is the FFIEC bulk Call Report data, because RIS does not carry item 10. |
+| 5 | Trust banks | Trust powers exercised and fiduciary income at least 40% of revenue | Same file. 82 banks in 2026Q3. |
+
+Two structural changes to the mapping file follow from these:
+
+- The three denominators are now rows in the file (`a_total`, `f_total`, `r_total`), not constants
+  in code.
+- A new column `agg` holds each line's averaging rule: `mean4`, `ttm`, `december` or `last`.
+
+After the amendments the mapping has 51 lines (the 50 drafted plus the basis flag): 34 high
+confidence, 17 medium, none low.
+
+**Bankers' bank finding.** In 2026Q3, 15 banks answer yes to item 10. Eleven report a deduction and
+are bankers' banks by name; they form the class. Four answer yes with a zero deduction and look
+like ordinary community banks: Adams State Bank, G. W. Jones Exchange Bank, Heritage Bank Minnesota
+and Milford Building and Loan Association. Pacific Coast Bankers' Bank answers no, so it is outside
+the class. RIS fields `AVBBKDED` and `AVBBKDLM` equal items 10.a and 10.b for all 15.
+
+`outputs/2026Q3_v1/stage0/evidence.md` has been regenerated on the amended mapping, so its closure
+and line tables are on the gross-assets basis and differ from the draft figures quoted below.
 
 ## 1. Summary
 

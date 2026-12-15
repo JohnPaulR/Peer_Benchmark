@@ -178,3 +178,5 @@ EEFFR,,outcome,Efficiency ratio (RAT)
 IBEFTAX,,outcome,Income before taxes
 NONIX,,outcome,Noninterest expense
 NETINC,,outcome,Net income
+AVBBKDED,,label,"Banker's bank deduction, RC-O 10.a (cross-check for the bankers' bank class)"
+AVBBKDLM,,label,"Banker's bank deduction limit, RC-O 10.b (cross-check for the bankers' bank class)"

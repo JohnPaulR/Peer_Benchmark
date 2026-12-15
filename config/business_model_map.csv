@@ -1,154 +1,166 @@
-line_id,block,family,form,valid_from,valid_to,formula,rollup_to,confidence,note
-a_res_closed,asset,Residential,031,2016Q1,,LNRERSFM + LNRERSF2,a_res_unsplit,high,RC-C 1.c.2. First plus junior liens.
-a_res_closed,asset,Residential,041,2016Q1,,LNRERSFM + LNRERSF2,a_res_unsplit,high,RC-C 1.c.2. First plus junior liens.
-a_res_closed,asset,Residential,051,2017Q1,,LNRERSFM + LNRERSF2,a_res_unsplit,high,RC-C 1.c.2. First plus junior liens.
-a_res_heloc,asset,Residential,031,2016Q1,,LNRELOC,a_res_unsplit,high,RC-C 1.c.1.
-a_res_heloc,asset,Residential,041,2016Q1,,LNRELOC,a_res_unsplit,high,RC-C 1.c.1.
-a_res_heloc,asset,Residential,051,2017Q1,,LNRELOC,a_res_unsplit,high,RC-C 1.c.1.
-a_res_unsplit,asset,Residential,031,2016Q1,,LNRERES,a_other,high,Family total. Amount = total less built lines; zero whenever the family splits (identity L07 holds for 100% of rows).
-a_res_unsplit,asset,Residential,041,2016Q1,,LNRERES,a_other,high,Family total. Amount = total less built lines; zero whenever the family splits (identity L07 holds for 100% of rows).
-a_res_unsplit,asset,Residential,051,2017Q1,,LNRERES,a_other,high,Family total. Amount = total less built lines; zero whenever the family splits (identity L07 holds for 100% of rows).
-a_cre_multi,asset,Commercial real estate,031,2016Q1,,LNREMULT,a_other,high,RC-C 1.d.
-a_cre_multi,asset,Commercial real estate,041,2016Q1,,LNREMULT,a_other,high,RC-C 1.d.
-a_cre_multi,asset,Commercial real estate,051,2017Q1,,LNREMULT,a_other,high,RC-C 1.d.
-a_cre_constr,asset,Commercial real estate,031,2016Q1,,LNRECONS,a_other,high,RC-C 1.a. Sum of 1-4 family and other construction.
-a_cre_constr,asset,Commercial real estate,041,2016Q1,,LNRECONS,a_other,high,RC-C 1.a. Sum of 1-4 family and other construction.
-a_cre_constr,asset,Commercial real estate,051,2017Q1,,LNRECONS,a_other,high,RC-C 1.a. Sum of 1-4 family and other construction.
-a_cre_nonown,asset,Commercial real estate,031,2016Q1,,LNRENROT,a_other,high,RC-C 1.e.2.
-a_cre_nonown,asset,Commercial real estate,041,2016Q1,,LNRENROT,a_other,high,RC-C 1.e.2.
-a_cre_nonown,asset,Commercial real estate,051,2017Q1,,LNRENROT,a_other,high,RC-C 1.e.2.
-a_bus_ci,asset,Business,031,2016Q1,,LNCI,a_other,high,RC-C 4.
-a_bus_ci,asset,Business,041,2016Q1,,LNCI,a_other,high,RC-C 4.
-a_bus_ci,asset,Business,051,2017Q1,,LNCI,a_other,high,RC-C 4.
-a_bus_ownocc,asset,Business,031,2016Q1,,LNRENROW,a_other,high,RC-C 1.e.1.
-a_bus_ownocc,asset,Business,041,2016Q1,,LNRENROW,a_other,high,RC-C 1.e.1.
-a_bus_ownocc,asset,Business,051,2017Q1,,LNRENROW,a_other,high,RC-C 1.e.1.
-a_ag_land,asset,Agriculture,031,2016Q1,,LNREAG,a_other,high,RC-C 1.b.
-a_ag_land,asset,Agriculture,041,2016Q1,,LNREAG,a_other,high,RC-C 1.b.
-a_ag_land,asset,Agriculture,051,2017Q1,,LNREAG,a_other,high,RC-C 1.b.
-a_ag_prod,asset,Agriculture,031,2016Q1,,LNAG,a_other,high,RC-C 3.
-a_ag_prod,asset,Agriculture,041,2016Q1,,LNAG,a_other,high,RC-C 3.
-a_ag_prod,asset,Agriculture,051,2017Q1,,LNAG,a_other,high,RC-C 3.
-a_con_card,asset,Consumer,031,2016Q1,,LNCRCD,a_con_unsplit,high,RC-C 6.a.
-a_con_card,asset,Consumer,041,2016Q1,,LNCRCD,a_con_unsplit,high,RC-C 6.a.
-a_con_card,asset,Consumer,051,2017Q1,,LNCRCD,a_con_unsplit,high,RC-C 6.a.
-a_con_auto,asset,Consumer,031,2016Q1,,LNAUTO,a_con_unsplit,high,RC-C 6.c.
-a_con_auto,asset,Consumer,041,2016Q1,,LNAUTO,a_con_unsplit,high,RC-C 6.c.
-a_con_auto,asset,Consumer,051,2017Q1,,LNAUTO,a_con_unsplit,high,RC-C 6.c.
-a_con_other,asset,Consumer,031,2016Q1,,LNCONRP + LNCONOTH,a_con_unsplit,high,RC-C 6.b + 6.d.
-a_con_other,asset,Consumer,041,2016Q1,,LNCONRP + LNCONOTH,a_con_unsplit,high,RC-C 6.b + 6.d.
-a_con_other,asset,Consumer,051,2017Q1,,LNCONRP + LNCONOTH,a_con_unsplit,high,RC-C 6.b + 6.d.
-a_con_unsplit,asset,Consumer,031,2016Q1,,LNCON,a_other,high,Family total. Amount = total less built lines; zero whenever the family splits (identity L10 holds for 100% of rows).
-a_con_unsplit,asset,Consumer,041,2016Q1,,LNCON,a_other,high,Family total. Amount = total less built lines; zero whenever the family splits (identity L10 holds for 100% of rows).
-a_con_unsplit,asset,Consumer,051,2017Q1,,LNCON,a_other,high,Family total. Amount = total less built lines; zero whenever the family splits (identity L10 holds for 100% of rows).
-a_fin_inst,asset,Financial and other lending,041,2016Q1,,LNDEP + LNNDEPD,a_other,high,RC-C 2 + 9.a.
-a_fin_inst,asset,Financial and other lending,051,2017Q1,,LNDEP + LNNDEPD,a_other,high,RC-C 2 + 9.a.
-a_fin_inst,asset,Financial and other lending,031,2016Q1,2024Q3,LNDEP + LNNDEPD,a_other,medium,"RC-C 2 + 9.a. LNNDEPD is domestic offices only; the consolidated field LNNDEPC is blank before 2024Q4, so foreign-office loans to nondepository FIs sit in a_fin_other until then."
-a_fin_inst,asset,Financial and other lending,031,2024Q4,,LNDEP + LNNDEPC,a_other,medium,RC-C 2 + 9.a consolidated. LNNDEPC starts 2024Q4: expect a step for 031 filers with foreign-office lending.
-a_fin_lease,asset,Financial and other lending,031,2016Q1,,LS,a_other,high,RC-C 10.
-a_fin_lease,asset,Financial and other lending,041,2016Q1,,LS,a_other,high,RC-C 10.
-a_fin_lease,asset,Financial and other lending,051,2017Q1,,LS,a_other,high,RC-C 10.
-a_fin_other,asset,Financial and other lending,041,2016Q1,,LNMUNI + LNOTHER - LNNDEPD,a_other,medium,RC-C 8 + 9.b. Derived: LNOTHER holds 9.a and 9.b together. Loans to foreign governments (RC-C 7) are blank on this form = structural zero (identity L03).
-a_fin_other,asset,Financial and other lending,051,2017Q1,,LNMUNI + LNOTHER - LNNDEPD,a_other,medium,RC-C 8 + 9.b. Derived: LNOTHER holds 9.a and 9.b together. Loans to foreign governments (RC-C 7) are blank on this form = structural zero (identity L03).
-a_fin_other,asset,Financial and other lending,031,2016Q1,2024Q3,LNFG + LNMUNI + LNOTHER - LNNDEPD,a_other,medium,RC-C 7 + 8 + 9.b. Derived; includes foreign-office 9.a before 2024Q4.
-a_fin_other,asset,Financial and other lending,031,2024Q4,,LNFG + LNMUNI + LNOTHER - LNNDEPC,a_other,medium,RC-C 7 + 8 + 9.b. Derived.
-a_sec_mbs,asset,Securities,031,2016Q1,,SCMTGBK,a_other,medium,RC-B 4. FDIC-derived total from the CDI file (HTM at amortized cost + AFS at fair value).
-a_sec_mbs,asset,Securities,041,2016Q1,,SCMTGBK,a_other,medium,RC-B 4. FDIC-derived total from the CDI file (HTM at amortized cost + AFS at fair value).
-a_sec_mbs,asset,Securities,051,2017Q1,,SCMTGBK,a_other,medium,RC-B 4. FDIC-derived total from the CDI file (HTM at amortized cost + AFS at fair value).
-a_sec_muni,asset,Securities,031,2016Q1,,SCMUNI,a_other,high,RC-B 3.
-a_sec_muni,asset,Securities,041,2016Q1,,SCMUNI,a_other,high,RC-B 3.
-a_sec_muni,asset,Securities,051,2017Q1,,SCMUNI,a_other,high,RC-B 3.
-a_sec_other,asset,Securities,031,2016Q1,,SC - SCMTGBK - SCMUNI,a_other,medium,"Derived. SC already includes equity securities with readily determinable fair value (RC 2.c) and is net of the HTM allowance (identity S01), so SCEQFV must not be added."
-a_sec_other,asset,Securities,041,2016Q1,,SC - SCMTGBK - SCMUNI,a_other,medium,"Derived. SC already includes equity securities with readily determinable fair value (RC 2.c) and is net of the HTM allowance (identity S01), so SCEQFV must not be added."
-a_sec_other,asset,Securities,051,2017Q1,,SC - SCMTGBK - SCMUNI,a_other,medium,"Derived. SC already includes equity securities with readily determinable fair value (RC 2.c) and is net of the HTM allowance (identity S01), so SCEQFV must not be added."
-a_liq,asset,Liquidity,031,2016Q1,,CHBAL + FREPO,a_other,high,RC 1 + RC 3.
-a_liq,asset,Liquidity,041,2016Q1,,CHBAL + FREPO,a_other,high,RC 1 + RC 3.
-a_liq,asset,Liquidity,051,2017Q1,,CHBAL + FREPO,a_other,high,RC 1 + RC 3.
-a_trade,asset,Trading,031,2016Q1,,TRADE,a_other,high,RC 5. A reported zero for most banks.
-a_trade,asset,Trading,041,2016Q1,,TRADE,a_other,high,RC 5. A reported zero for most banks.
-a_trade,asset,Trading,051,2017Q1,,TRADE,a_other,high,RC 5. A reported zero for most banks.
-a_other,asset,Other,041,2016Q1,,,,medium,"Residual. By identity A02 = premises + OREO + investments in subsidiaries and real estate ventures + intangibles + other assets, less the loan allowance and unearned income. Loan lines are gross, so this goes negative where the allowance is large (card banks). Needs a decision at the gate."
-a_other,asset,Other,051,2017Q1,,,,medium,"Residual. By identity A02 = premises + OREO + investments in subsidiaries and real estate ventures + intangibles + other assets, less the loan allowance and unearned income. Loan lines are gross, so this goes negative where the allowance is large (card banks). Needs a decision at the gate."
-a_other,asset,Other,031,2016Q1,,,,medium,"Residual as for 041/051, plus real estate loans in foreign offices (LNREFOR), which have no line detail (identity L05)."
-f_nib,funding,,031,2016Q1,,DEPNIDOM,f_other,high,RC 13.a(1).
-f_nib,funding,,041,2016Q1,,DEPNIDOM,f_other,high,RC 13.a(1).
-f_nib,funding,,051,2017Q1,,DEPNIDOM,f_other,high,RC 13.a(1).
-f_ib_nonmat,funding,,031,2016Q1,,DEPIDOM - NTRTIME,f_other,medium,Derived: interest-bearing domestic deposits less all time deposits. Assumes time deposits are interest-bearing.
-f_ib_nonmat,funding,,041,2016Q1,,DEPIDOM - NTRTIME,f_other,medium,Derived: interest-bearing domestic deposits less all time deposits. Assumes time deposits are interest-bearing.
-f_ib_nonmat,funding,,051,2017Q1,,DEPIDOM - NTRTIME,f_other,medium,Derived: interest-bearing domestic deposits less all time deposits. Assumes time deposits are interest-bearing.
-f_time_small,funding,,031,2016Q1,,NTRCDSMJ,f_other,high,"RC-E time deposits of $250,000 or less. Not NTRTMMED, which fails identity D06 despite its label."
-f_time_small,funding,,041,2016Q1,,NTRCDSMJ,f_other,high,"RC-E time deposits of $250,000 or less. Not NTRTMMED, which fails identity D06 despite its label."
-f_time_small,funding,,051,2017Q1,,NTRCDSMJ,f_other,high,"RC-E time deposits of $250,000 or less. Not NTRTMMED, which fails identity D06 despite its label."
-f_time_large,funding,,031,2016Q1,,NTRTMLGJ,f_other,high,"RC-E time deposits above $250,000."
-f_time_large,funding,,041,2016Q1,,NTRTMLGJ,f_other,high,"RC-E time deposits above $250,000."
-f_time_large,funding,,051,2017Q1,,NTRTMLGJ,f_other,high,"RC-E time deposits above $250,000."
-f_foreign,funding,,041,2016Q1,,0,f_other,high,Structural zero: no foreign offices on this form. DEPFOR is blank and DEP = DEPDOM for 100% of rows (identity D01).
-f_foreign,funding,,051,2017Q1,,0,f_other,high,Structural zero: no foreign offices on this form. DEPFOR is blank and DEP = DEPDOM for 100% of rows (identity D01).
-f_foreign,funding,,031,2016Q1,,DEPFOR,f_other,high,RC 13.b.
-f_repo,funding,,031,2016Q1,,FREPP,f_other,high,RC 14.
-f_repo,funding,,041,2016Q1,,FREPP,f_other,high,RC 14.
-f_repo,funding,,051,2017Q1,,FREPP,f_other,high,RC 14.
-f_borrow,funding,,031,2016Q1,,OTHBOR,f_other,high,RC 16. Includes FHLB advances.
-f_borrow,funding,,041,2016Q1,,OTHBOR,f_other,high,RC 16. Includes FHLB advances.
-f_borrow,funding,,051,2017Q1,,OTHBOR,f_other,high,RC 16. Includes FHLB advances.
-f_subdebt,funding,,031,2016Q1,,SUBND,f_other,high,RC 19.
-f_subdebt,funding,,041,2016Q1,,SUBND,f_other,high,RC 19.
-f_subdebt,funding,,051,2017Q1,,SUBND,f_other,high,RC 19.
-f_equity,funding,,031,2016Q1,,EQTOT,,high,RC 28. Total equity including noncontrolling interests (identity F02).
-f_equity,funding,,041,2016Q1,,EQTOT,,high,RC 28. Total equity including noncontrolling interests (identity F02).
-f_equity,funding,,051,2017Q1,,EQTOT,,high,RC 28. Total equity including noncontrolling interests (identity F02).
-f_other,funding,,031,2016Q1,,,,high,Residual. By identity F01 = trading liabilities + other liabilities.
-f_other,funding,,041,2016Q1,,,,high,Residual. By identity F01 = trading liabilities + other liabilities.
-f_other,funding,,051,2017Q1,,,,high,Residual. By identity F01 = trading liabilities + other liabilities.
-r_nii,revenue,,031,2016Q1,,NIM,r_other,high,RI 3. NIM is dollars of net interest income (identity R01).
-r_nii,revenue,,041,2016Q1,,NIM,r_other,high,RI 3. NIM is dollars of net interest income (identity R01).
-r_nii,revenue,,051,2017Q1,,NIM,r_other,high,RI 3. NIM is dollars of net interest income (identity R01).
-r_svc,revenue,,031,2016Q1,,ISERCHG,r_other,high,RI 5.b.
-r_svc,revenue,,041,2016Q1,,ISERCHG,r_other,high,RI 5.b.
-r_svc,revenue,,051,2017Q1,,ISERCHG,r_other,high,RI 5.b.
-r_fid,revenue,,031,2016Q1,,IFIDUC + IINVFEE,r_other,medium,RI 5.a + 5.d(1)-(2). IINVFEE = investment banking and advisory + securities brokerage (identity R04); the two cannot be split on the 051. Open question: brokerage is grouped with fiduciary here.
-r_fid,revenue,,041,2016Q1,,IFIDUC + IINVFEE,r_other,medium,RI 5.a + 5.d(1)-(2). IINVFEE = investment banking and advisory + securities brokerage (identity R04); the two cannot be split on the 051. Open question: brokerage is grouped with fiduciary here.
-r_fid,revenue,,051,2017Q1,,IFIDUC + IINVFEE,r_other,medium,RI 5.a + 5.d(1)-(2). IINVFEE = investment banking and advisory + securities brokerage (identity R04); the two cannot be split on the 051. Open question: brokerage is grouped with fiduciary here.
-r_mtg,revenue,,031,2016Q1,,ISERFEE + NETGNSLN,r_other,medium,"RI 5.f + 5.i. Covers all servicing fees and all loan sales, not only mortgage."
-r_mtg,revenue,,041,2016Q1,,ISERFEE + NETGNSLN,r_other,medium,"RI 5.f + 5.i. Covers all servicing fees and all loan sales, not only mortgage."
-r_mtg,revenue,,051,2017Q1,,ISERFEE + NETGNSLN,r_other,medium,"RI 5.f + 5.i. Covers all servicing fees and all loan sales, not only mortgage."
-r_trade,revenue,,031,2016Q1,,IGLTRAD,r_other,high,RI 5.c.
-r_trade,revenue,,041,2016Q1,,IGLTRAD,r_other,high,RI 5.c.
-r_trade,revenue,,051,2017Q1,,,r_other,medium,"Not collected on the 051; the amount is inside other noninterest income (identity R02). Rolled up, not zero."
-r_ins,revenue,,031,2016Q1,,IINSCOM,r_other,medium,RI 5.d(3)-(5). RIS total = insurance underwriting + other insurance commissions + annuity sales fees (identity R05); annuity sales cannot be taken out on the 051.
-r_ins,revenue,,041,2016Q1,,IINSCOM,r_other,medium,RI 5.d(3)-(5). RIS total = insurance underwriting + other insurance commissions + annuity sales fees (identity R05); annuity sales cannot be taken out on the 051.
-r_ins,revenue,,051,2017Q1,,IINSCOM,r_other,medium,RI 5.d(3)-(5). RIS total = insurance underwriting + other insurance commissions + annuity sales fees (identity R05); annuity sales cannot be taken out on the 051.
-r_secz,revenue,,031,2016Q1,,ISECZ,r_other,high,RI 5.g.
-r_secz,revenue,,041,2016Q1,,ISECZ,r_other,high,RI 5.g.
-r_secz,revenue,,051,2017Q1,,,r_other,medium,"Not collected on the 051 after 2018Q1; the amount is inside other noninterest income (identity R02). Rolled up, not zero."
-r_other,revenue,,031,2016Q1,,,,high,Residual. By identity R02 = venture capital + gains on OREO and other assets + other noninterest income.
-r_other,revenue,,041,2016Q1,,,,high,Residual. By identity R02 = venture capital + gains on OREO and other assets + other noninterest income.
-r_other,revenue,,051,2017Q1,,,,high,Residual. By identity R02 = venture capital + gains on OREO and other assets + other noninterest income.
-i_fid_assets,indicator,,031,2016Q1,,(TTMA + TTNMA + TCSNMA) / ASSET,,low,"RC-T fiduciary plus custody assets. Small trust departments report only in December; Stage 1 must carry the December value forward, not average it with false zeros."
-i_fid_assets,indicator,,041,2016Q1,,(TTMA + TTNMA + TCSNMA) / ASSET,,low,"RC-T fiduciary plus custody assets. Small trust departments report only in December; Stage 1 must carry the December value forward, not average it with false zeros."
-i_fid_assets,indicator,,051,2017Q1,,(TTMA + TTNMA + TCSNMA) / ASSET,,low,"RC-T fiduciary plus custody assets. Small trust departments report only in December; Stage 1 must carry the December value forward, not average it with false zeros."
-i_card_lines,indicator,,031,2016Q1,,UCCRCD / ASSET,,high,RC-L 1.b.
-i_card_lines,indicator,,041,2016Q1,,UCCRCD / ASSET,,high,RC-L 1.b.
-i_card_lines,indicator,,051,2017Q1,,UCCRCD / ASSET,,high,RC-L 1.b.
-i_securitized,indicator,,031,2016Q1,,(SZLNRES + SZLNHEL + SZLNCRCD + SZLAUTO + SZLNCON + SZLNCI + SZLNOTH) / ASSET,,medium,"RC-S 1, seven columns."
-i_securitized,indicator,,041,2018Q2,,(SZLNRES + SZLNOTH) / ASSET,,medium,RC-S 1. The 041 collects only 1-4 family and all other since 2018.
-i_securitized,indicator,,041,2016Q1,2018Q1,(SZLNRES + SZLNHEL + SZLNCRCD + SZLAUTO + SZLNCON + SZLNCI + SZLNOTH) / ASSET,,medium,"RC-S 1, seven columns (041 before 2018Q2)."
-i_securitized,indicator,,051,2017Q1,,SZLNTL / ASSET,,medium,Schedule SU single item on the 051.
-i_hfs,indicator,,031,2016Q1,,LNLSSALE / ASSET,,high,RC 4.a.
-i_hfs,indicator,,041,2016Q1,,LNLSSALE / ASSET,,high,RC 4.a.
-i_hfs,indicator,,051,2017Q1,,LNLSSALE / ASSET,,high,RC 4.a.
-i_serviced,indicator,,031,2016Q1,,(MSRECE + MSRNRECE) / ASSET,,medium,RC-S memo 2.a + 2.b: 1-4 family serviced for others.
-i_serviced,indicator,,041,2016Q1,,(MSRECE + MSRNRECE) / ASSET,,medium,RC-S memo 2.a + 2.b: 1-4 family serviced for others.
-i_serviced,indicator,,051,2017Q1,,,,low,Not collected on the 051. ASTSERV (all assets serviced for others) is filled on every form and is the candidate replacement; needs JP's decision.
-i_brokered,indicator,,031,2016Q1,,BRO / DEP,,high,RC-E memo 1.b.
-i_brokered,indicator,,041,2016Q1,,BRO / DEP,,high,RC-E memo 1.b.
-i_brokered,indicator,,051,2017Q1,,BRO / DEP,,high,RC-E memo 1.b.
-i_uninsured,indicator,,031,2016Q1,,DEPUNINS / DEP,,medium,"CDI field: equals the reported RC-O figure (DEPUNA) wherever that is filed, and is FDIC's estimate for banks under $1 billion, where DEPUNA is zero because of a reporting threshold, not a true zero. Mixed basis across the $1 billion line."
-i_uninsured,indicator,,041,2016Q1,,DEPUNINS / DEP,,medium,"CDI field: equals the reported RC-O figure (DEPUNA) wherever that is filed, and is FDIC's estimate for banks under $1 billion, where DEPUNA is zero because of a reporting threshold, not a true zero. Mixed basis across the $1 billion line."
-i_uninsured,indicator,,051,2017Q1,,DEPUNINS / DEP,,medium,"CDI field: equals the reported RC-O figure (DEPUNA) wherever that is filed, and is FDIC's estimate for banks under $1 billion, where DEPUNA is zero because of a reporting threshold, not a true zero. Mixed basis across the $1 billion line."
-i_dep_per_office,indicator,,031,2016Q1,,DEPDOM / OFFDOM,,medium,"Offices from the RIS structure file, not Summary of Deposits."
-i_dep_per_office,indicator,,041,2016Q1,,DEPDOM / OFFDOM,,medium,"Offices from the RIS structure file, not Summary of Deposits."
-i_dep_per_office,indicator,,051,2017Q1,,DEPDOM / OFFDOM,,medium,"Offices from the RIS structure file, not Summary of Deposits."
-i_offices,indicator,,031,2016Q1,,OFFDOM,,medium,"Offices from the RIS structure file, not Summary of Deposits."
-i_offices,indicator,,041,2016Q1,,OFFDOM,,medium,"Offices from the RIS structure file, not Summary of Deposits."
-i_offices,indicator,,051,2017Q1,,OFFDOM,,medium,"Offices from the RIS structure file, not Summary of Deposits."
+line_id,block,family,form,valid_from,valid_to,formula,rollup_to,agg,confidence,note
+a_total,asset,,031,2016Q1,,ASSET + LNATRES + UNINC,,,high,"Denominator of the asset mix: gross assets = total assets + loan-loss allowance + unearned income. Loan lines are gross, so this makes every asset share lie between 0 and 1 (JP, 15 Dec 2026). Identities L01, L02."
+a_total,asset,,041,2016Q1,,ASSET + LNATRES + UNINC,,,high,"Denominator of the asset mix: gross assets = total assets + loan-loss allowance + unearned income. Loan lines are gross, so this makes every asset share lie between 0 and 1 (JP, 15 Dec 2026). Identities L01, L02."
+a_total,asset,,051,2017Q1,,ASSET + LNATRES + UNINC,,,high,"Denominator of the asset mix: gross assets = total assets + loan-loss allowance + unearned income. Loan lines are gross, so this makes every asset share lie between 0 and 1 (JP, 15 Dec 2026). Identities L01, L02."
+a_res_closed,asset,Residential,031,2016Q1,,LNRERSFM + LNRERSF2,a_res_unsplit,mean4,high,RC-C 1.c.2. First plus junior liens.
+a_res_closed,asset,Residential,041,2016Q1,,LNRERSFM + LNRERSF2,a_res_unsplit,mean4,high,RC-C 1.c.2. First plus junior liens.
+a_res_closed,asset,Residential,051,2017Q1,,LNRERSFM + LNRERSF2,a_res_unsplit,mean4,high,RC-C 1.c.2. First plus junior liens.
+a_res_heloc,asset,Residential,031,2016Q1,,LNRELOC,a_res_unsplit,mean4,high,RC-C 1.c.1.
+a_res_heloc,asset,Residential,041,2016Q1,,LNRELOC,a_res_unsplit,mean4,high,RC-C 1.c.1.
+a_res_heloc,asset,Residential,051,2017Q1,,LNRELOC,a_res_unsplit,mean4,high,RC-C 1.c.1.
+a_res_unsplit,asset,Residential,031,2016Q1,,LNRERES,a_other,mean4,high,Family total. Amount = total less built lines; zero whenever the family splits (identity L07 holds for 100% of rows).
+a_res_unsplit,asset,Residential,041,2016Q1,,LNRERES,a_other,mean4,high,Family total. Amount = total less built lines; zero whenever the family splits (identity L07 holds for 100% of rows).
+a_res_unsplit,asset,Residential,051,2017Q1,,LNRERES,a_other,mean4,high,Family total. Amount = total less built lines; zero whenever the family splits (identity L07 holds for 100% of rows).
+a_cre_multi,asset,Commercial real estate,031,2016Q1,,LNREMULT,a_other,mean4,high,RC-C 1.d.
+a_cre_multi,asset,Commercial real estate,041,2016Q1,,LNREMULT,a_other,mean4,high,RC-C 1.d.
+a_cre_multi,asset,Commercial real estate,051,2017Q1,,LNREMULT,a_other,mean4,high,RC-C 1.d.
+a_cre_constr,asset,Commercial real estate,031,2016Q1,,LNRECONS,a_other,mean4,high,RC-C 1.a. Sum of 1-4 family and other construction.
+a_cre_constr,asset,Commercial real estate,041,2016Q1,,LNRECONS,a_other,mean4,high,RC-C 1.a. Sum of 1-4 family and other construction.
+a_cre_constr,asset,Commercial real estate,051,2017Q1,,LNRECONS,a_other,mean4,high,RC-C 1.a. Sum of 1-4 family and other construction.
+a_cre_nonown,asset,Commercial real estate,031,2016Q1,,LNRENROT,a_other,mean4,high,RC-C 1.e.2.
+a_cre_nonown,asset,Commercial real estate,041,2016Q1,,LNRENROT,a_other,mean4,high,RC-C 1.e.2.
+a_cre_nonown,asset,Commercial real estate,051,2017Q1,,LNRENROT,a_other,mean4,high,RC-C 1.e.2.
+a_bus_ci,asset,Business,031,2016Q1,,LNCI,a_other,mean4,high,RC-C 4.
+a_bus_ci,asset,Business,041,2016Q1,,LNCI,a_other,mean4,high,RC-C 4.
+a_bus_ci,asset,Business,051,2017Q1,,LNCI,a_other,mean4,high,RC-C 4.
+a_bus_ownocc,asset,Business,031,2016Q1,,LNRENROW,a_other,mean4,high,RC-C 1.e.1.
+a_bus_ownocc,asset,Business,041,2016Q1,,LNRENROW,a_other,mean4,high,RC-C 1.e.1.
+a_bus_ownocc,asset,Business,051,2017Q1,,LNRENROW,a_other,mean4,high,RC-C 1.e.1.
+a_ag_land,asset,Agriculture,031,2016Q1,,LNREAG,a_other,mean4,high,RC-C 1.b.
+a_ag_land,asset,Agriculture,041,2016Q1,,LNREAG,a_other,mean4,high,RC-C 1.b.
+a_ag_land,asset,Agriculture,051,2017Q1,,LNREAG,a_other,mean4,high,RC-C 1.b.
+a_ag_prod,asset,Agriculture,031,2016Q1,,LNAG,a_other,mean4,high,RC-C 3.
+a_ag_prod,asset,Agriculture,041,2016Q1,,LNAG,a_other,mean4,high,RC-C 3.
+a_ag_prod,asset,Agriculture,051,2017Q1,,LNAG,a_other,mean4,high,RC-C 3.
+a_con_card,asset,Consumer,031,2016Q1,,LNCRCD,a_con_unsplit,mean4,high,RC-C 6.a.
+a_con_card,asset,Consumer,041,2016Q1,,LNCRCD,a_con_unsplit,mean4,high,RC-C 6.a.
+a_con_card,asset,Consumer,051,2017Q1,,LNCRCD,a_con_unsplit,mean4,high,RC-C 6.a.
+a_con_auto,asset,Consumer,031,2016Q1,,LNAUTO,a_con_unsplit,mean4,high,RC-C 6.c.
+a_con_auto,asset,Consumer,041,2016Q1,,LNAUTO,a_con_unsplit,mean4,high,RC-C 6.c.
+a_con_auto,asset,Consumer,051,2017Q1,,LNAUTO,a_con_unsplit,mean4,high,RC-C 6.c.
+a_con_other,asset,Consumer,031,2016Q1,,LNCONRP + LNCONOTH,a_con_unsplit,mean4,high,RC-C 6.b + 6.d.
+a_con_other,asset,Consumer,041,2016Q1,,LNCONRP + LNCONOTH,a_con_unsplit,mean4,high,RC-C 6.b + 6.d.
+a_con_other,asset,Consumer,051,2017Q1,,LNCONRP + LNCONOTH,a_con_unsplit,mean4,high,RC-C 6.b + 6.d.
+a_con_unsplit,asset,Consumer,031,2016Q1,,LNCON,a_other,mean4,high,Family total. Amount = total less built lines; zero whenever the family splits (identity L10 holds for 100% of rows).
+a_con_unsplit,asset,Consumer,041,2016Q1,,LNCON,a_other,mean4,high,Family total. Amount = total less built lines; zero whenever the family splits (identity L10 holds for 100% of rows).
+a_con_unsplit,asset,Consumer,051,2017Q1,,LNCON,a_other,mean4,high,Family total. Amount = total less built lines; zero whenever the family splits (identity L10 holds for 100% of rows).
+a_fin_inst,asset,Financial and other lending,041,2016Q1,,LNDEP + LNNDEPD,a_other,mean4,high,RC-C 2 + 9.a.
+a_fin_inst,asset,Financial and other lending,051,2017Q1,,LNDEP + LNNDEPD,a_other,mean4,high,RC-C 2 + 9.a.
+a_fin_inst,asset,Financial and other lending,031,2016Q1,2024Q3,LNDEP + LNNDEPD,a_other,mean4,medium,"RC-C 2 + 9.a. LNNDEPD is domestic offices only; the consolidated field LNNDEPC is blank before 2024Q4, so foreign-office loans to nondepository FIs sit in a_fin_other until then."
+a_fin_inst,asset,Financial and other lending,031,2024Q4,,LNDEP + LNNDEPC,a_other,mean4,medium,RC-C 2 + 9.a consolidated. LNNDEPC starts 2024Q4: expect a step for 031 filers with foreign-office lending.
+a_fin_lease,asset,Financial and other lending,031,2016Q1,,LS,a_other,mean4,high,RC-C 10.
+a_fin_lease,asset,Financial and other lending,041,2016Q1,,LS,a_other,mean4,high,RC-C 10.
+a_fin_lease,asset,Financial and other lending,051,2017Q1,,LS,a_other,mean4,high,RC-C 10.
+a_fin_other,asset,Financial and other lending,041,2016Q1,,LNMUNI + LNOTHER - LNNDEPD,a_other,mean4,medium,RC-C 8 + 9.b. Derived: LNOTHER holds 9.a and 9.b together. Loans to foreign governments (RC-C 7) are blank on this form = structural zero (identity L03).
+a_fin_other,asset,Financial and other lending,051,2017Q1,,LNMUNI + LNOTHER - LNNDEPD,a_other,mean4,medium,RC-C 8 + 9.b. Derived: LNOTHER holds 9.a and 9.b together. Loans to foreign governments (RC-C 7) are blank on this form = structural zero (identity L03).
+a_fin_other,asset,Financial and other lending,031,2016Q1,2024Q3,LNFG + LNMUNI + LNOTHER - LNNDEPD,a_other,mean4,medium,RC-C 7 + 8 + 9.b. Derived; includes foreign-office 9.a before 2024Q4.
+a_fin_other,asset,Financial and other lending,031,2024Q4,,LNFG + LNMUNI + LNOTHER - LNNDEPC,a_other,mean4,medium,RC-C 7 + 8 + 9.b. Derived.
+a_sec_mbs,asset,Securities,031,2016Q1,,SCMTGBK,a_other,mean4,medium,RC-B 4. FDIC-derived total from the CDI file (HTM at amortized cost + AFS at fair value).
+a_sec_mbs,asset,Securities,041,2016Q1,,SCMTGBK,a_other,mean4,medium,RC-B 4. FDIC-derived total from the CDI file (HTM at amortized cost + AFS at fair value).
+a_sec_mbs,asset,Securities,051,2017Q1,,SCMTGBK,a_other,mean4,medium,RC-B 4. FDIC-derived total from the CDI file (HTM at amortized cost + AFS at fair value).
+a_sec_muni,asset,Securities,031,2016Q1,,SCMUNI,a_other,mean4,high,RC-B 3.
+a_sec_muni,asset,Securities,041,2016Q1,,SCMUNI,a_other,mean4,high,RC-B 3.
+a_sec_muni,asset,Securities,051,2017Q1,,SCMUNI,a_other,mean4,high,RC-B 3.
+a_sec_other,asset,Securities,031,2016Q1,,SC - SCMTGBK - SCMUNI,a_other,mean4,medium,"Derived. SC already includes equity securities with readily determinable fair value (RC 2.c) and is net of the HTM allowance (identity S01), so SCEQFV must not be added."
+a_sec_other,asset,Securities,041,2016Q1,,SC - SCMTGBK - SCMUNI,a_other,mean4,medium,"Derived. SC already includes equity securities with readily determinable fair value (RC 2.c) and is net of the HTM allowance (identity S01), so SCEQFV must not be added."
+a_sec_other,asset,Securities,051,2017Q1,,SC - SCMTGBK - SCMUNI,a_other,mean4,medium,"Derived. SC already includes equity securities with readily determinable fair value (RC 2.c) and is net of the HTM allowance (identity S01), so SCEQFV must not be added."
+a_liq,asset,Liquidity,031,2016Q1,,CHBAL + FREPO,a_other,mean4,high,RC 1 + RC 3.
+a_liq,asset,Liquidity,041,2016Q1,,CHBAL + FREPO,a_other,mean4,high,RC 1 + RC 3.
+a_liq,asset,Liquidity,051,2017Q1,,CHBAL + FREPO,a_other,mean4,high,RC 1 + RC 3.
+a_trade,asset,Trading,031,2016Q1,,TRADE,a_other,mean4,high,RC 5. A reported zero for most banks.
+a_trade,asset,Trading,041,2016Q1,,TRADE,a_other,mean4,high,RC 5. A reported zero for most banks.
+a_trade,asset,Trading,051,2017Q1,,TRADE,a_other,mean4,high,RC 5. A reported zero for most banks.
+a_other,asset,Other,041,2016Q1,,,,mean4,high,Residual of gross assets. By identity A02 = premises + OREO + investments in subsidiaries and real estate ventures + intangibles + other assets. Never negative.
+a_other,asset,Other,051,2017Q1,,,,mean4,high,Residual of gross assets. By identity A02 = premises + OREO + investments in subsidiaries and real estate ventures + intangibles + other assets. Never negative.
+a_other,asset,Other,031,2016Q1,,,,mean4,medium,"Residual of gross assets: premises + OREO + investments in subsidiaries and real estate ventures + intangibles + other assets, plus real estate loans in foreign offices (LNREFOR), which have no line detail (identity L05)."
+f_total,funding,,031,2016Q1,,ASSET,,,high,Denominator of the funding mix: total assets = total liabilities and equity (identity A01).
+f_total,funding,,041,2016Q1,,ASSET,,,high,Denominator of the funding mix: total assets = total liabilities and equity (identity A01).
+f_total,funding,,051,2017Q1,,ASSET,,,high,Denominator of the funding mix: total assets = total liabilities and equity (identity A01).
+f_nib,funding,,031,2016Q1,,DEPNIDOM,f_other,mean4,high,RC 13.a(1).
+f_nib,funding,,041,2016Q1,,DEPNIDOM,f_other,mean4,high,RC 13.a(1).
+f_nib,funding,,051,2017Q1,,DEPNIDOM,f_other,mean4,high,RC 13.a(1).
+f_ib_nonmat,funding,,031,2016Q1,,DEPIDOM - NTRTIME,f_other,mean4,medium,Derived: interest-bearing domestic deposits less all time deposits. Assumes time deposits are interest-bearing.
+f_ib_nonmat,funding,,041,2016Q1,,DEPIDOM - NTRTIME,f_other,mean4,medium,Derived: interest-bearing domestic deposits less all time deposits. Assumes time deposits are interest-bearing.
+f_ib_nonmat,funding,,051,2017Q1,,DEPIDOM - NTRTIME,f_other,mean4,medium,Derived: interest-bearing domestic deposits less all time deposits. Assumes time deposits are interest-bearing.
+f_time_small,funding,,031,2016Q1,,NTRCDSMJ,f_other,mean4,high,"RC-E time deposits of $250,000 or less. Not NTRTMMED, which fails identity D06 despite its label."
+f_time_small,funding,,041,2016Q1,,NTRCDSMJ,f_other,mean4,high,"RC-E time deposits of $250,000 or less. Not NTRTMMED, which fails identity D06 despite its label."
+f_time_small,funding,,051,2017Q1,,NTRCDSMJ,f_other,mean4,high,"RC-E time deposits of $250,000 or less. Not NTRTMMED, which fails identity D06 despite its label."
+f_time_large,funding,,031,2016Q1,,NTRTMLGJ,f_other,mean4,high,"RC-E time deposits above $250,000."
+f_time_large,funding,,041,2016Q1,,NTRTMLGJ,f_other,mean4,high,"RC-E time deposits above $250,000."
+f_time_large,funding,,051,2017Q1,,NTRTMLGJ,f_other,mean4,high,"RC-E time deposits above $250,000."
+f_foreign,funding,,041,2016Q1,,0,f_other,mean4,high,Structural zero: no foreign offices on this form. DEPFOR is blank and DEP = DEPDOM for 100% of rows (identity D01).
+f_foreign,funding,,051,2017Q1,,0,f_other,mean4,high,Structural zero: no foreign offices on this form. DEPFOR is blank and DEP = DEPDOM for 100% of rows (identity D01).
+f_foreign,funding,,031,2016Q1,,DEPFOR,f_other,mean4,high,RC 13.b.
+f_repo,funding,,031,2016Q1,,FREPP,f_other,mean4,high,RC 14.
+f_repo,funding,,041,2016Q1,,FREPP,f_other,mean4,high,RC 14.
+f_repo,funding,,051,2017Q1,,FREPP,f_other,mean4,high,RC 14.
+f_borrow,funding,,031,2016Q1,,OTHBOR,f_other,mean4,high,RC 16. Includes FHLB advances.
+f_borrow,funding,,041,2016Q1,,OTHBOR,f_other,mean4,high,RC 16. Includes FHLB advances.
+f_borrow,funding,,051,2017Q1,,OTHBOR,f_other,mean4,high,RC 16. Includes FHLB advances.
+f_subdebt,funding,,031,2016Q1,,SUBND,f_other,mean4,high,RC 19.
+f_subdebt,funding,,041,2016Q1,,SUBND,f_other,mean4,high,RC 19.
+f_subdebt,funding,,051,2017Q1,,SUBND,f_other,mean4,high,RC 19.
+f_equity,funding,,031,2016Q1,,EQTOT,,mean4,high,RC 28. Total equity including noncontrolling interests (identity F02).
+f_equity,funding,,041,2016Q1,,EQTOT,,mean4,high,RC 28. Total equity including noncontrolling interests (identity F02).
+f_equity,funding,,051,2017Q1,,EQTOT,,mean4,high,RC 28. Total equity including noncontrolling interests (identity F02).
+f_other,funding,,031,2016Q1,,,,mean4,high,Residual. By identity F01 = trading liabilities + other liabilities.
+f_other,funding,,041,2016Q1,,,,mean4,high,Residual. By identity F01 = trading liabilities + other liabilities.
+f_other,funding,,051,2017Q1,,,,mean4,high,Residual. By identity F01 = trading liabilities + other liabilities.
+r_total,revenue,,031,2016Q1,,NIM + NONII,,,high,"Denominator of the revenue mix: net interest income + noninterest income, year to date."
+r_total,revenue,,041,2016Q1,,NIM + NONII,,,high,"Denominator of the revenue mix: net interest income + noninterest income, year to date."
+r_total,revenue,,051,2017Q1,,NIM + NONII,,,high,"Denominator of the revenue mix: net interest income + noninterest income, year to date."
+r_nii,revenue,,031,2016Q1,,NIM,r_other,ttm,high,RI 3. NIM is dollars of net interest income (identity R01).
+r_nii,revenue,,041,2016Q1,,NIM,r_other,ttm,high,RI 3. NIM is dollars of net interest income (identity R01).
+r_nii,revenue,,051,2017Q1,,NIM,r_other,ttm,high,RI 3. NIM is dollars of net interest income (identity R01).
+r_svc,revenue,,031,2016Q1,,ISERCHG,r_other,ttm,high,RI 5.b.
+r_svc,revenue,,041,2016Q1,,ISERCHG,r_other,ttm,high,RI 5.b.
+r_svc,revenue,,051,2017Q1,,ISERCHG,r_other,ttm,high,RI 5.b.
+r_fid,revenue,,031,2016Q1,,IFIDUC + IINVFEE,r_other,ttm,medium,"RI 5.a + 5.d(1)-(2). IINVFEE = investment banking and advisory + securities brokerage (identity R04); the two cannot be split on the 051. Brokerage grouped with fiduciary: confirmed (JP, 15 Dec 2026)."
+r_fid,revenue,,041,2016Q1,,IFIDUC + IINVFEE,r_other,ttm,medium,"RI 5.a + 5.d(1)-(2). IINVFEE = investment banking and advisory + securities brokerage (identity R04); the two cannot be split on the 051. Brokerage grouped with fiduciary: confirmed (JP, 15 Dec 2026)."
+r_fid,revenue,,051,2017Q1,,IFIDUC + IINVFEE,r_other,ttm,medium,"RI 5.a + 5.d(1)-(2). IINVFEE = investment banking and advisory + securities brokerage (identity R04); the two cannot be split on the 051. Brokerage grouped with fiduciary: confirmed (JP, 15 Dec 2026)."
+r_mtg,revenue,,031,2016Q1,,ISERFEE + NETGNSLN,r_other,ttm,medium,"RI 5.f + 5.i. Covers all servicing fees and all loan sales, not only mortgage: confirmed (JP, 15 Dec 2026)."
+r_mtg,revenue,,041,2016Q1,,ISERFEE + NETGNSLN,r_other,ttm,medium,"RI 5.f + 5.i. Covers all servicing fees and all loan sales, not only mortgage: confirmed (JP, 15 Dec 2026)."
+r_mtg,revenue,,051,2017Q1,,ISERFEE + NETGNSLN,r_other,ttm,medium,"RI 5.f + 5.i. Covers all servicing fees and all loan sales, not only mortgage: confirmed (JP, 15 Dec 2026)."
+r_trade,revenue,,031,2016Q1,,IGLTRAD,r_other,ttm,high,RI 5.c.
+r_trade,revenue,,041,2016Q1,,IGLTRAD,r_other,ttm,high,RI 5.c.
+r_trade,revenue,,051,2017Q1,,,r_other,ttm,medium,"Not collected on the 051; the amount is inside other noninterest income (identity R02). Rolled up, not zero."
+r_ins,revenue,,031,2016Q1,,IINSCOM,r_other,ttm,medium,"RI 5.d(3)-(5). RIS total = insurance underwriting + other insurance commissions + annuity sales fees (identity R05). Annuity fees stay here: confirmed (JP, 15 Dec 2026)."
+r_ins,revenue,,041,2016Q1,,IINSCOM,r_other,ttm,medium,"RI 5.d(3)-(5). RIS total = insurance underwriting + other insurance commissions + annuity sales fees (identity R05). Annuity fees stay here: confirmed (JP, 15 Dec 2026)."
+r_ins,revenue,,051,2017Q1,,IINSCOM,r_other,ttm,medium,"RI 5.d(3)-(5). RIS total = insurance underwriting + other insurance commissions + annuity sales fees (identity R05). Annuity fees stay here: confirmed (JP, 15 Dec 2026)."
+r_secz,revenue,,031,2016Q1,,ISECZ,r_other,ttm,high,RI 5.g.
+r_secz,revenue,,041,2016Q1,,ISECZ,r_other,ttm,high,RI 5.g.
+r_secz,revenue,,051,2017Q1,,,r_other,ttm,medium,"Not collected on the 051 after 2018Q1; the amount is inside other noninterest income (identity R02). Rolled up, not zero."
+r_other,revenue,,031,2016Q1,,,,ttm,high,Residual. By identity R02 = venture capital + gains on OREO and other assets + other noninterest income.
+r_other,revenue,,041,2016Q1,,,,ttm,high,Residual. By identity R02 = venture capital + gains on OREO and other assets + other noninterest income.
+r_other,revenue,,051,2017Q1,,,,ttm,high,Residual. By identity R02 = venture capital + gains on OREO and other assets + other noninterest income.
+i_fid_assets,indicator,,031,2016Q1,,(TTMA + TTNMA + TCSNMA) / ASSET,,december,medium,"RC-T fiduciary plus custody assets. Small trust departments report only in December, so the December value in the window is used, not a four-quarter mean (JP, 15 Dec 2026)."
+i_fid_assets,indicator,,041,2016Q1,,(TTMA + TTNMA + TCSNMA) / ASSET,,december,medium,"RC-T fiduciary plus custody assets. Small trust departments report only in December, so the December value in the window is used, not a four-quarter mean (JP, 15 Dec 2026)."
+i_fid_assets,indicator,,051,2017Q1,,(TTMA + TTNMA + TCSNMA) / ASSET,,december,medium,"RC-T fiduciary plus custody assets. Small trust departments report only in December, so the December value in the window is used, not a four-quarter mean (JP, 15 Dec 2026)."
+i_card_lines,indicator,,031,2016Q1,,UCCRCD / ASSET,,mean4,high,RC-L 1.b.
+i_card_lines,indicator,,041,2016Q1,,UCCRCD / ASSET,,mean4,high,RC-L 1.b.
+i_card_lines,indicator,,051,2017Q1,,UCCRCD / ASSET,,mean4,high,RC-L 1.b.
+i_securitized,indicator,,031,2016Q1,,(SZLNRES + SZLNHEL + SZLNCRCD + SZLAUTO + SZLNCON + SZLNCI + SZLNOTH) / ASSET,,mean4,medium,"RC-S 1, seven columns."
+i_securitized,indicator,,041,2018Q2,,(SZLNRES + SZLNOTH) / ASSET,,mean4,medium,RC-S 1. The 041 collects only 1-4 family and all other since 2018.
+i_securitized,indicator,,041,2016Q1,2018Q1,(SZLNRES + SZLNHEL + SZLNCRCD + SZLAUTO + SZLNCON + SZLNCI + SZLNOTH) / ASSET,,mean4,medium,"RC-S 1, seven columns (041 before 2018Q2)."
+i_securitized,indicator,,051,2017Q1,,SZLNTL / ASSET,,mean4,medium,Schedule SU single item on the 051.
+i_hfs,indicator,,031,2016Q1,,LNLSSALE / ASSET,,mean4,high,RC 4.a.
+i_hfs,indicator,,041,2016Q1,,LNLSSALE / ASSET,,mean4,high,RC 4.a.
+i_hfs,indicator,,051,2017Q1,,LNLSSALE / ASSET,,mean4,high,RC 4.a.
+i_serviced,indicator,,031,2016Q1,,ASTSERV / ASSET,,mean4,medium,"All assets serviced for others, the only servicing figure on every form (JP, 15 Dec 2026). Wider than 1-4 family: never below MSRECE + MSRNRECE, equal to it in 72% of 031/041 rows."
+i_serviced,indicator,,041,2016Q1,,ASTSERV / ASSET,,mean4,medium,"All assets serviced for others, the only servicing figure on every form (JP, 15 Dec 2026). Wider than 1-4 family: never below MSRECE + MSRNRECE, equal to it in 72% of 031/041 rows."
+i_serviced,indicator,,051,2017Q1,,ASTSERV / ASSET,,mean4,medium,"All assets serviced for others, the only servicing figure on every form (JP, 15 Dec 2026). Wider than 1-4 family: never below MSRECE + MSRNRECE, equal to it in 72% of 031/041 rows."
+i_brokered,indicator,,031,2016Q1,,BRO / DEP,,mean4,high,RC-E memo 1.b.
+i_brokered,indicator,,041,2016Q1,,BRO / DEP,,mean4,high,RC-E memo 1.b.
+i_brokered,indicator,,051,2017Q1,,BRO / DEP,,mean4,high,RC-E memo 1.b.
+i_uninsured,indicator,,031,2016Q1,,DEPUNINS / DEP,,mean4,medium,"CDI field: equals the reported RC-O figure (DEPUNA) wherever that is filed, and is FDIC's estimate for banks under $1 billion, where DEPUNA is zero because of a reporting threshold. Accepted with the basis recorded per bank in i_uninsured_reported (JP, 15 Dec 2026)."
+i_uninsured,indicator,,041,2016Q1,,DEPUNINS / DEP,,mean4,medium,"CDI field: equals the reported RC-O figure (DEPUNA) wherever that is filed, and is FDIC's estimate for banks under $1 billion, where DEPUNA is zero because of a reporting threshold. Accepted with the basis recorded per bank in i_uninsured_reported (JP, 15 Dec 2026)."
+i_uninsured,indicator,,051,2017Q1,,DEPUNINS / DEP,,mean4,medium,"CDI field: equals the reported RC-O figure (DEPUNA) wherever that is filed, and is FDIC's estimate for banks under $1 billion, where DEPUNA is zero because of a reporting threshold. Accepted with the basis recorded per bank in i_uninsured_reported (JP, 15 Dec 2026)."
+i_dep_per_office,indicator,,031,2016Q1,,DEPDOM / OFFDOM,,mean4,medium,"Offices from the RIS structure file, not Summary of Deposits."
+i_dep_per_office,indicator,,041,2016Q1,,DEPDOM / OFFDOM,,mean4,medium,"Offices from the RIS structure file, not Summary of Deposits."
+i_dep_per_office,indicator,,051,2017Q1,,DEPDOM / OFFDOM,,mean4,medium,"Offices from the RIS structure file, not Summary of Deposits."
+i_offices,indicator,,031,2016Q1,,OFFDOM,,mean4,medium,"Offices from the RIS structure file, not Summary of Deposits."
+i_offices,indicator,,041,2016Q1,,OFFDOM,,mean4,medium,"Offices from the RIS structure file, not Summary of Deposits."
+i_offices,indicator,,051,2017Q1,,OFFDOM,,mean4,medium,"Offices from the RIS structure file, not Summary of Deposits."
+i_uninsured_reported,flag,,031,2016Q1,,"where(DEPUNA > 0, 1, 0)",,last,high,"Basis of i_uninsured: 1 = the bank reported uninsured deposits on RC-O, 0 = FDIC estimate. A flag, not an indicator: no part in gates or balance tests."
+i_uninsured_reported,flag,,041,2016Q1,,"where(DEPUNA > 0, 1, 0)",,last,high,"Basis of i_uninsured: 1 = the bank reported uninsured deposits on RC-O, 0 = FDIC estimate. A flag, not an indicator: no part in gates or balance tests."
+i_uninsured_reported,flag,,051,2017Q1,,"where(DEPUNA > 0, 1, 0)",,last,high,"Basis of i_uninsured: 1 = the bank reported uninsured deposits on RC-O, 0 = FDIC estimate. A flag, not an indicator: no part in gates or balance tests."

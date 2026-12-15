@@ -2,7 +2,7 @@
 import runpy
 from pathlib import Path
 
-STAGES = ["00_discovery.py"]
+STAGES = ["00_discovery.py", "01_profile.py"]
 
 if __name__ == "__main__":
     for script in STAGES:

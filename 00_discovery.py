@@ -2,7 +2,7 @@
 
 Finds the RIS fields behind each business-model line, checks whether each is valid to
 use, and evaluates the draft mapping file. Writes evidence to outputs/<asof>_<varset>/stage0/.
-The gate report is docs/stage0_inventory.md. Stops there: no profile build, no matching.
+The gate report is docs/stage0_inventory.md.
 
 Run as-is: python 00_discovery.py
 """
@@ -25,25 +25,19 @@ THRESHOLD_CUTS = [100_000, 300_000, 1_000_000, 5_000_000, 10_000_000, 100_000_00
 THRESHOLD_JUMP = 0.30          # jump in share non-zero across a cutoff that flags a threshold
 THRESHOLD_BELOW = 0.10         # ... and almost nobody reports below the cutoff
 SEASONAL_RATIO = 0.60          # a calendar quarter with < 60% of the best quarter's reporters
-BREAK_REL = 0.15               # quarter-on-quarter change in industry share that flags a break
-BREAK_Z = 5.0                  # ... and robust z-score of that change
-BREAK_REPORTERS = 0.05         # change in share of banks reporting non-zero
 N_SPOTCHECK = 20
 SYNCHRONY = 27314
 SPECGRP_NAMES = {"1": "International", "2": "Agricultural", "3": "Credit card", "4": "Commercial lending",
                  "5": "Mortgage lending", "6": "Consumer lending", "7": "Other specialized <$1B",
                  "8": "All other <$1B", "9": "All other >$1B"}
-TEXT_FIELDS = {"CALLFORM", "SPECGRP", "MUTUAL", "SUBCHAPS", "BKCLASS", "TRUSTPWR", "ACTIVE", "NAMEFULL",
-               "STALP", "CB", "TRACT", "TREXER", "TRPOWER", "DEPUNIF", "REPDTE"}
+TEXT_FIELDS = c.TEXT_FIELDS
 
 OUT = c.out_dir("stage0")
-PANEL_FILE = c.DATA_INTERIM / "ris_panel.parquet"
 
 
 # --------------------------------------------------------------------------- 1. data
 def get_data():
-    for z in c.RIS_ZIPS:
-        c.download(c.RIS_CSV_URL + z, c.DATA_RAW / z)
+    c.get_ris()
     c.fetch_zip_members(c.RIS_SAS_URL + c.RIS_SAS_LABEL_ZIP,
                         [f"RIS{c.quarter_to_tag(LATEST)}/{f.lower()}{c.quarter_to_tag(LATEST)}.sas7bdat"
                          for f in c.RIS_FILES], c.DATA_LABELS)
@@ -86,60 +80,6 @@ def build_catalog(members: pd.DataFrame, labels: pd.DataFrame, cand: pd.DataFram
           f"{(cat['n_quarters'] < cat['n_quarters_available']).sum()} not present in every quarter; "
           f"{(cat['label'].fillna('') == '').sum()} without a label")
     return cat.sort_values(["file", "field"])
-
-
-def build_panel(members: pd.DataFrame, fields: set[str]) -> pd.DataFrame:
-    """One row per bank and quarter with the candidate fields. Blank stays missing."""
-    if PANEL_FILE.exists():
-        p = pd.read_parquet(PANEL_FILE)
-        if fields <= set(p.columns) and set(p["quarter"]) == set(members["quarter"]):
-            c.log(f"panel: reused {PANEL_FILE.name}, {len(p)} rows")
-            return p
-    parts = []
-    for q, g in members.groupby("quarter"):
-        dfq, have = None, set()
-        for r in g.sort_values("file", key=lambda s: s.map(c.FILE_PRIORITY)).itertuples():
-            cols = [x for x in c.read_header(r.zip, r.member) if x in fields and x not in have]
-            d = c.read_member(r.zip, r.member, usecols=["CERT"] + cols)
-            d["cert"] = d.pop("CERT").astype(int)            # STRU pads CERT with zeros
-            if d["cert"].duplicated().any():
-                raise ValueError(f"duplicate CERT in {r.member}")
-            have |= set(cols)
-            dfq = d if dfq is None else dfq.merge(d, on="cert", how="left")
-        dfq["quarter"] = q
-        parts.append(dfq)
-        c.log(f"panel {q}: {len(dfq)} rows")
-    p = pd.concat(parts, ignore_index=True)
-    unparsed = {}
-    num = {}
-    for col in [x for x in p.columns if x not in TEXT_FIELDS | {"cert", "quarter"}]:
-        num[col] = c.to_num(p[col])
-        bad = int((num[col].isna() & p[col].notna()).sum())
-        if bad:
-            unparsed[col] = bad
-    p = pd.concat([p[[x for x in p.columns if x not in num]], pd.DataFrame(num)], axis=1)
-    if unparsed:
-        raise ValueError(f"non-blank values that are not numbers: {unparsed}")
-    p["form"] = p["CALLFORM"].str[-3:]
-    c.DATA_INTERIM.mkdir(parents=True, exist_ok=True)
-    p.to_parquet(PANEL_FILE, index=False)
-    c.log(f"panel: wrote {len(p)} rows x {p.shape[1]} cols")
-    return p
-
-
-def universe(p: pd.DataFrame) -> pd.DataFrame:
-    n0 = len(p)
-    forms = p["form"].value_counts(dropna=False).to_dict()
-    p = p[p["form"].isin(c.FORMS)]
-    n1 = len(p)
-    p = p[p["ASSET"] > 0].copy()
-    c.log(f"universe: {n0} rows; forms {forms}; kept {n1} on forms {c.FORMS}; {len(p)} with assets > 0")
-    if p.duplicated(["cert", "quarter"]).any():
-        raise ValueError("panel is not unique on cert x quarter")
-    p["year"] = p["quarter"].str[:4]
-    p["cal_q"] = p["quarter"].str[-2:]
-    p["size_class"] = c.size_class(p["ASSET"])
-    return p
 
 
 # --------------------------------------------------------------------------- 2. field checks
@@ -246,71 +186,24 @@ def check_flows(p, flows):
     return pd.DataFrame(rows)
 
 
-def robust_z(x: pd.Series) -> pd.Series:
-    mad = (x - x.median()).abs().median()
-    return (x - x.median()) / (1.4826 * mad) if mad > 0 else pd.Series(np.nan, index=x.index)
-
-
-def check_breaks(series: pd.DataFrame, semantics_class: dict):
-    """Check 8: jumps between adjacent quarters in a line's industry share or reporter count.
-
-    `series` has columns name, quarter, agg_share, reporter_share.
-    """
-    rows = []
-    for name, g in series.groupby("name"):
-        g = g.sort_values("quarter")
-        rel = np.log(g["agg_share"].where(g["agg_share"] > 0)).diff()
-        z = robust_z(rel.dropna()).reindex(g.index)
-        drep = g["reporter_share"].diff()
-        flag = ((rel.abs() > BREAK_REL) & (z.abs() > BREAK_Z)) | (drep.abs() > BREAK_REPORTERS)
-        for i in g.index[flag.fillna(False)]:
-            rows.append({"name": name, "quarter": g.at[i, "quarter"], "change_in_industry_share": np.expm1(rel[i]),
-                         "robust_z": z[i], "change_in_reporter_share": drep[i],
-                         "note": semantics_class.get(name, "")})
-    return pd.DataFrame(rows, columns=["name", "quarter", "change_in_industry_share", "robust_z",
-                                       "change_in_reporter_share", "note"])
-
-
-def ytd_to_quarterly(s: pd.Series) -> pd.Series:
-    """Industry year-to-date totals by quarter -> quarterly flows (Q1 is its own flow)."""
-    prev = s.shift(1)
-    return pd.Series(np.where(s.index.str.endswith("Q1"), s, s - prev), index=s.index)
-
-
-def industry_series(amounts: pd.DataFrame, assets: pd.Series, ytd_names: set) -> pd.DataFrame:
-    """Industry share and reporter share by quarter. `amounts` is long: name, quarter, amount.
-
-    Income items are year-to-date, so they are turned into quarterly flows first, and their
-    reporter share (which builds up through the year) is left out of the break test.
-    """
-    rows = []
-    for name, g in amounts.groupby("name"):
-        agg = g.groupby("quarter")["amount"].sum(min_count=1).sort_index()
-        rep = (g["amount"].fillna(0) != 0).groupby(g["quarter"]).mean().reindex(agg.index)
-        if name in ytd_names:
-            agg, rep = ytd_to_quarterly(agg), rep * np.nan
-        rows.append(pd.DataFrame({"name": name, "quarter": agg.index, "agg_share": (agg / assets.reindex(agg.index)).values,
-                                  "reporter_share": rep.values}))
-    return pd.concat(rows, ignore_index=True)
-
-
 def residual_composition(p, cand):
-    """Check 6b: what the asset residual is made of, overall and where it is large or negative."""
+    """Check 6b: what the asset residual is made of, as a share of gross assets."""
     plus = [f for f in cand.loc[(cand["line_id"] == "a_other") & (cand["role"] == "component"), "field"]]
-    minus = [f for f in cand.loc[cand["role"] == "contra", "field"] if f in ("LNATRES", "UNINC")]
-    parts = p[plus + minus + ["LNREFOR"]].fillna(0.0).div(p["ASSET"], axis=0)
-    parts[minus] = -parts[minus]
-    resid = parts.sum(axis=1)
+    gross = p["ASSET"] + p["LNATRES"] + p["UNINC"]
+    parts = p[plus + ["LNREFOR"]].fillna(0.0).div(gross, axis=0)
+    parts["allowance_and_unearned_removed"] = (p["LNATRES"] + p["UNINC"]) / gross
+    resid = parts[plus + ["LNREFOR"]].sum(axis=1)
     rows = []
-    for label, mask in [("all rows", resid > -np.inf), ("residual > 25% of assets", resid > 0.25),
-                        ("residual < -0.5% of assets", resid < -CLOSURE_TOL)]:
+    for label, mask in [("all rows", resid > -np.inf), ("residual > 25% of gross assets", resid > 0.25)]:
         for form, g in parts[mask].groupby(p.loc[mask, "form"]):
             rows.append({"rows": label, "form": form, "n": len(g), **g.mean().to_dict()})
     latest = p["quarter"] == LATEST
-    worst = (p.loc[latest, ["cert", "NAMEFULL", "form", "ASSET"]]
-             .assign(residual=resid[latest], allowance=-parts.loc[latest, "LNATRES"],
-                     card_share=p.loc[latest, "LNCRCD"] / p.loc[latest, "ASSET"]).nsmallest(10, "residual"))
-    return pd.DataFrame(rows), worst
+    allow = (p.loc[latest, ["cert", "NAMEFULL", "form", "ASSET"]]
+             .assign(allowance_to_gross_assets=parts.loc[latest, "allowance_and_unearned_removed"],
+                     card_to_total_assets=p.loc[latest, "LNCRCD"] / p.loc[latest, "ASSET"],
+                     card_to_gross_assets=p.loc[latest, "LNCRCD"] / gross[latest])
+             .nlargest(10, "allowance_to_gross_assets"))
+    return pd.DataFrame(rows), allow
 
 
 # --------------------------------------------------------------------------- 3. mapping checks
@@ -328,10 +221,15 @@ def check_mapping(m, cat):
             problems.append(f"{r.line_id}/{r.form}: confidence {r.confidence!r}")
         if r.confidence != "high" and not r.note:
             problems.append(f"{r.line_id}/{r.form}: medium/low confidence without a note")
+        if r.block not in c.COMPOSITION_BLOCKS + c.VALUE_BLOCKS:
+            problems.append(f"{r.line_id}/{r.form}: block {r.block!r}")
     if problems:
         raise ValueError("mapping file problems:\n" + "\n".join(problems))
-    c.log(f"mapping: {len(m)} rows, {m['line_id'].nunique()} lines, "
-          f"confidence {m.drop_duplicates(['line_id', 'confidence'])['confidence'].value_counts().to_dict()}")
+    rank = {"high": 0, "medium": 1, "low": 2}
+    worst = m[~m["line_id"].isin(c.BLOCK_TOTAL_ID.values())].groupby("line_id")["confidence"].agg(
+        lambda s: max(s, key=rank.get))
+    c.log(f"mapping: {len(m)} rows, {len(worst)} lines plus {len(c.BLOCK_TOTAL_ID)} totals; "
+          f"lowest confidence per line {worst.value_counts().to_dict()}")
 
 
 def check_lines(lines):
@@ -339,14 +237,15 @@ def check_lines(lines):
     lines = lines.assign(year=lines["quarter"].str[:4], share=lines["amount"] / lines["total"])
     cov = (lines.groupby(["line_id", "block", "form", "year"])["status"]
            .value_counts(normalize=True).unstack(fill_value=0.0).reset_index())
-    for s in ["reported", "zero", "rolled_up", "residual"]:
+    statuses = ["reported", "zero", "rolled_up", "missing", "residual"]
+    for s in statuses:
         if s not in cov:
             cov[s] = 0.0
-    cov = cov.rename(columns={s: f"share_{s}" for s in ["reported", "zero", "rolled_up", "residual"]})
+    cov = cov.rename(columns={s: f"share_{s}" for s in statuses})
     n = lines.groupby(["line_id", "block", "form", "year"]).size().rename("n").reset_index()
     cov = cov.merge(n, on=["line_id", "block", "form", "year"])
 
-    comp = lines[lines["block"] != "indicator"]
+    comp = lines[lines["block"].isin(c.COMPOSITION_BLOCKS)]
     resid = comp[comp["status"] == "residual"]
     neg = comp[comp["status"] != "residual"].assign(neg=lambda d: d["share"] < -1e-9)
     closure = resid.groupby(["block", "form"]).agg(
@@ -362,7 +261,7 @@ def check_lines(lines):
 def check_power(lines, quarter):
     """Check 10: does each line separate banks? Cross-bank distribution in one quarter."""
     d = lines[(lines["quarter"] == quarter)].copy()
-    d["value"] = np.where(d["block"] == "indicator", d["amount"], d["amount"] / d["total"])
+    d["value"] = np.where(d["block"].isin(c.VALUE_BLOCKS), d["amount"], d["amount"] / d["total"])
     q = lambda x: (lambda s: s.quantile(x))
     dist = d.groupby(["block", "line_id"])["value"].agg(
         n="count", share_positive=lambda s: (s > 0).mean(), mean="mean", p50="median", p90=q(0.90),
@@ -376,12 +275,12 @@ def check_power(lines, quarter):
                                            median_top_share=("top_share", "median"),
                                            n_top_share_50pct=("top_share", lambda s: (s >= 0.5).sum())).reset_index()
 
-    wide = d[d["block"] != "indicator"].pivot_table(index="cert", columns="line_id", values="value")
+    wide = d[d["block"].isin(c.COMPOSITION_BLOCKS)].pivot_table(index="cert", columns="line_id", values="value")
     corr = wide.corr(method="spearman")
     corr.index.name, corr.columns.name = "line_a", "line_b"
     pairs = corr.where(np.triu(np.ones(corr.shape, bool), 1)).stack().rename("spearman").reset_index()
     pairs = pairs[pairs["spearman"].abs() >= 0.6].sort_values("spearman", key=abs, ascending=False)
-    return dist, famsum, top, pairs
+    return dist, famsum, pairs
 
 
 def check_known(p, lines, quarter):
@@ -392,6 +291,11 @@ def check_known(p, lines, quarter):
         rows.append({"check": "Synchrony LNCRCD / ASSET", "key": r.quarter, "value": r.LNCRCD / r.ASSET})
     rows.append({"check": "Synchrony LNCRCD / ASSET", "key": "mean of last 4 quarters",
                  "value": (s["LNCRCD"] / s["ASSET"]).mean()})
+    gross = s["ASSET"] + s["LNATRES"] + s["UNINC"]
+    for q, v in zip(s["quarter"], s["LNCRCD"] / gross):
+        rows.append({"check": "Synchrony LNCRCD / gross assets", "key": q, "value": v})
+    rows.append({"check": "Synchrony LNCRCD / gross assets", "key": "mean of last 4 quarters",
+                 "value": (s["LNCRCD"] / gross).mean()})
     d = lines[(lines["quarter"] == quarter) & (lines["block"] == "asset")].assign(share=lambda x: x["amount"] / x["total"])
     fam = d.groupby(["cert", "family"])["share"].sum().unstack(fill_value=0.0)
     card = d[d["line_id"] == "a_con_card"].set_index("cert")["share"].rename("credit_card_line")
@@ -434,19 +338,6 @@ def check_api(p, labels):
 
 
 # --------------------------------------------------------------------------- 4. report
-def md_table(df: pd.DataFrame, floatfmt="{:.3f}") -> str:
-    if df.empty:
-        return "_none_\n"
-    d = df.copy()
-    for col in d.columns:
-        if pd.api.types.is_float_dtype(d[col]):
-            d[col] = d[col].map(lambda v: "" if pd.isna(v) else floatfmt.format(v))
-    d = d.astype(str).replace({"nan": "", "<NA>": ""})
-    lines = ["| " + " | ".join(d.columns) + " |", "|" + "---|" * len(d.columns)]
-    lines += ["| " + " | ".join(row) + " |" for row in d.values]
-    return "\n".join(lines) + "\n"
-
-
 def write_evidence(parts: dict):
     out = [f"# Stage 0 evidence: {c.ASOF}, variable set {c.VARSET_ID}\n",
            "Generated by `00_discovery.py`. Do not edit by hand; the reviewed summary is "
@@ -468,15 +359,12 @@ def main():
     cat = build_catalog(members, labels, cand)
     cat.to_csv(OUT / "field_catalog.csv", index=False)
 
-    fields = set(cand["field"]) | {"REPDTE"}
-    for col in ["lhs", "rhs"]:
-        fields |= {f for s in ident[col] for f in c.formula_fields(s) if f != "nz"}
-    fields |= {f for s in m["formula"] for f in c.formula_fields(s) if f != "where"}
+    fields = c.needed_fields()
     missing = fields - set(cat["field"])
     if missing:
         raise ValueError(f"fields not in RIS: {sorted(missing)}")
     check_mapping(m, cat)
-    p = universe(build_panel(members, fields))
+    p = c.universe(c.build_panel(members, fields))
 
     # field-level checks
     fill = check_fill(p, cand)
@@ -493,9 +381,9 @@ def main():
     lines = c.build_lines(p, m)
     c.log(f"lines: {len(lines)} rows; status {lines['status'].value_counts().to_dict()}")
     cov, closure, neg = check_lines(lines)
-    rcomp, rworst = residual_composition(p, cand)
+    rcomp, rallow = residual_composition(p, cand)
     rcomp.to_csv(OUT / "asset_residual_composition.csv", index=False)
-    dist, famsum, top, pairs = check_power(lines, LATEST)
+    dist, famsum, pairs = check_power(lines, LATEST)
     known, spec = check_known(p, lines, LATEST)
     api = check_api(p, labels)
     cov.to_csv(OUT / "line_coverage.csv", index=False)
@@ -513,12 +401,12 @@ def main():
            if f in p.columns and f not in TEXT_FIELDS]
     tot = p.groupby("quarter")["ASSET"].sum()
     field_amounts = p.melt(id_vars="quarter", value_vars=num, var_name="name", value_name="amount")
-    line_amounts = lines.loc[lines["block"] != "indicator", ["line_id", "quarter", "amount"]].rename(columns={"line_id": "name"})
+    line_amounts = lines.loc[lines["block"].isin(c.COMPOSITION_BLOCKS), ["line_id", "quarter", "amount"]].rename(columns={"line_id": "name"})
     ytd_names = set(flows["ytd"]) | set(lines.loc[lines["block"] == "revenue", "line_id"])
-    series = industry_series(pd.concat([field_amounts, line_amounts], ignore_index=True), tot, ytd_names)
+    series = c.industry_series(pd.concat([field_amounts, line_amounts], ignore_index=True), tot, ytd_names)
     series.to_csv(OUT / "industry_series.csv", index=False)
     cls = sem.groupby("field")["class"].agg(lambda s: "/".join(sorted(set(s)))).to_dict()
-    brk = check_breaks(series, cls)
+    brk = c.check_breaks(series, cls)
     brk.to_csv(OUT / "breaks.csv", index=False)
 
     # evidence file
@@ -527,7 +415,8 @@ def main():
     lab1 = cat.drop_duplicates("field").set_index("field")["label"]
     w.insert(1, "ris_label", w["field"].map(lab1))
     latest_cov = cov[cov["year"] == LATEST[:4]].pivot_table(
-        index=["block", "line_id"], columns="form", values=["share_reported", "share_zero", "share_rolled_up"])
+        index=["block", "line_id"], columns="form",
+        values=["share_reported", "share_zero", "share_rolled_up", "share_missing"])
     latest_cov.columns = [f"{a.replace('share_', '')}_{b}" for a, b in latest_cov.columns]
     idw = idc.pivot_table(index=["id", "expect", "lhs", "rhs", "shows"], columns="form", values="pass_rate").reset_index()
     ev = idc.pivot_table(index="id", columns="form", values="share_evaluable")
@@ -535,27 +424,27 @@ def main():
     idw["as_expected"] = idw["id"].map(idc.groupby("id")["as_expected"].all())
     api_sum = api["status"].value_counts().rename_axis("status").reset_index(name="n")
     write_evidence({
-        "Universe": md_table(p.groupby(["year", "form"]).size().unstack(fill_value=0).reset_index()),
+        "Universe": c.md_table(p.groupby(["year", "form"]).size().unstack(fill_value=0).reset_index()),
         "Field semantics by form (window from " + WINDOW_START + ")":
             "Class: reported; blank (never filled on this form); partial; all_zero; seasonal "
-            "(not filled every calendar quarter); threshold (jump in reporting at an asset cutoff).\n\n" + md_table(w),
-        "Seasonal and threshold detail": md_table(
+            "(not filled every calendar quarter); threshold (jump in reporting at an asset cutoff).\n\n" + c.md_table(w),
+        "Seasonal and threshold detail": c.md_table(
             sem[sem["class"].isin(["seasonal", "threshold", "partial"])].drop(columns=["n"])),
-        "Accounting identities (pass rate by form)": md_table(idw),
-        "Year-to-date to quarterly flows": md_table(
+        "Accounting identities (pass rate by form)": c.md_table(idw),
+        "Year-to-date to quarterly flows": c.md_table(
             flw.pivot_table(index=["ytd", "qtr"], columns="form", values="match_rate").reset_index()),
-        "Line coverage, " + LATEST[:4]: md_table(latest_cov.reset_index()),
-        "Closure: residual line as share of block total": md_table(closure, "{:.4f}"),
-        "What the asset residual is made of (mean share of assets)": md_table(rcomp, "{:.4f}"),
-        "Most negative asset residuals, " + LATEST: md_table(rworst),
-        "Lines that go negative": md_table(neg, "{:.4f}"),
-        "Line distribution across banks, " + LATEST: md_table(dist),
-        "Top asset family preview, " + LATEST: md_table(famsum),
-        "Correlated lines (|Spearman| >= 0.6)": md_table(pairs),
-        "Known answers": md_table(known),
-        "FDIC specialty group vs asset families (median share of assets), " + LATEST: md_table(spec),
-        "FDIC API spot-check": md_table(api_sum) + "\n" + md_table(api[api["status"] != "match"]),
-        "Breaks": md_table(brk),
+        "Line coverage, " + LATEST[:4]: c.md_table(latest_cov.reset_index()),
+        "Closure: residual line as share of block total": c.md_table(closure, "{:.4f}"),
+        "What the asset residual is made of (mean share of gross assets)": c.md_table(rcomp, "{:.4f}"),
+        "Largest allowance plus unearned income, " + LATEST: c.md_table(rallow),
+        "Lines that go negative": c.md_table(neg, "{:.4f}"),
+        "Line distribution across banks, " + LATEST: c.md_table(dist),
+        "Top asset family preview, " + LATEST: c.md_table(famsum),
+        "Correlated lines (|Spearman| >= 0.6)": c.md_table(pairs),
+        "Known answers": c.md_table(known),
+        "FDIC specialty group vs asset families (median share of assets), " + LATEST: c.md_table(spec),
+        "FDIC API spot-check": c.md_table(api_sum) + "\n" + c.md_table(api[api["status"] != "match"]),
+        "Breaks": c.md_table(brk),
     })
     c.log(f"stage 0 outputs written to {OUT}")
 

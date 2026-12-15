@@ -1,0 +1,10 @@
+check,block,n,share_within_tol,max_gap
+quarter-end line amounts sum to the block total,asset,77338,1.0,0.0
+quarter-end line amounts sum to the block total,funding,77338,1.0,0.0
+quarter-end line amounts sum to the block total,revenue,77338,0.9999612092373736,0.0
+profile shares sum to 1,asset,30970,1.0,2.220446049250313e-16
+profile shares sum to 1,funding,30970,1.0,2.220446049250313e-16
+profile shares sum to 1,revenue,30905,1.0,2.220446049250313e-16
+residual equals BKPREM + ORE + INVSUB + INVSUORE + INTAN + OA + nz(LNREFOR),asset,77338,1.0,0.00011627906976744187
+residual equals nz(TRADEL) + OL,funding,77338,1.0,0.00010466820180029308
+gross loans less allowance and unearned income equal net loans,asset,218363,1.0,0.0

@@ -53,6 +53,25 @@ def test_formula_arithmetic_constants_and_unknown_field():
         c.eval_formula(frame(), "__import__('os')")
 
 
+def test_formula_comparisons_keep_blanks_blank():
+    df = frame()
+    assert c.eval_formula(df, "A > 5").tolist()[0] == 1 and np.isnan(c.eval_formula(df, "A > 5").iloc[1])
+    # where() on a blank condition is blank, not the 'else' value
+    out = c.eval_formula(df, "where(A > 5, 1, 0)")
+    assert out.iloc[0] == 1 and np.isnan(out.iloc[1]) and out.iloc[2] == 0
+    assert c.eval_formula(df, "B == 2").tolist() == [0, 1, 0]
+
+
+def test_formula_and_or_follow_three_valued_logic():
+    df = frame()
+    # A > 5 is [true, blank, false]; B >= 2 is [false, true, true]
+    assert c.eval_formula(df, "(A > 5) & (B >= 2)").iloc[0] == 0          # true & false
+    assert np.isnan(c.eval_formula(df, "(A > 5) & (B >= 2)").iloc[1])      # blank & true
+    assert c.eval_formula(df, "(A > 5) & (B >= 2)").iloc[2] == 0          # false & true
+    assert c.eval_formula(df, "(A > 5) | (B >= 2)").tolist() == [1, 1, 1]  # blank | true is true
+    assert c.eval_formula(df, "(A > 5) & (B > 5)").iloc[1] == 0           # blank & false is false
+
+
 def test_formula_fields():
     assert c.formula_fields("(TTMA + TTNMA) / ASSET") == ["TTMA", "TTNMA", "ASSET"]
     assert c.formula_fields("") == []
@@ -66,24 +85,28 @@ def test_quarter_helpers():
 # ----------------------------------------------------------------- line builder
 def tiny_map():
     rows = [
-        ("a_con_card", "asset", "Consumer", "041", "2016Q1", "", "CARD", "a_con_unsplit", "high", ""),
-        ("a_con_auto", "asset", "Consumer", "041", "2016Q1", "", "AUTO", "a_con_unsplit", "high", ""),
-        ("a_con_unsplit", "asset", "Consumer", "041", "2016Q1", "", "CON", "a_other", "high", ""),
-        ("a_liq", "asset", "Liquidity", "041", "2016Q1", "", "CASH", "a_other", "high", ""),
-        ("a_other", "asset", "Other", "041", "2016Q1", "", "", "", "high", ""),
-        ("r_nii", "revenue", "", "041", "2016Q1", "", "NIM", "r_other", "high", ""),
-        ("r_trade", "revenue", "", "041", "2016Q1", "", "", "r_other", "medium", "not collected"),
-        ("r_other", "revenue", "", "041", "2016Q1", "", "", "", "high", ""),
-        ("i_x", "indicator", "", "041", "2016Q1", "", "CASH / ASSET", "", "high", ""),
+        ("a_total", "asset", "", "041", "2016Q1", "", "ASSET + ALLOW", "", "", "high", ""),
+        ("a_con_card", "asset", "Consumer", "041", "2016Q1", "", "CARD", "a_con_unsplit", "mean4", "high", ""),
+        ("a_con_auto", "asset", "Consumer", "041", "2016Q1", "", "AUTO", "a_con_unsplit", "mean4", "high", ""),
+        ("a_con_unsplit", "asset", "Consumer", "041", "2016Q1", "", "CON", "a_other", "mean4", "high", ""),
+        ("a_liq", "asset", "Liquidity", "041", "2016Q1", "", "CASH", "a_other", "mean4", "high", ""),
+        ("a_other", "asset", "Other", "041", "2016Q1", "", "", "", "mean4", "high", ""),
+        ("r_total", "revenue", "", "041", "2016Q1", "", "NIM + NONII", "", "", "high", ""),
+        ("r_nii", "revenue", "", "041", "2016Q1", "", "NIM", "r_other", "ttm", "high", ""),
+        ("r_trade", "revenue", "", "041", "2016Q1", "", "", "r_other", "ttm", "medium", "not collected"),
+        ("r_other", "revenue", "", "041", "2016Q1", "", "", "", "ttm", "high", ""),
+        ("i_x", "indicator", "", "041", "2016Q1", "", "CASH / ASSET", "", "mean4", "high", ""),
+        ("i_dec", "indicator", "", "041", "2016Q1", "", "FID / ASSET", "", "december", "high", ""),
+        ("i_flag", "flag", "", "041", "2016Q1", "", "where(CASH > 0, 1, 0)", "", "last", "high", ""),
     ]
     return pd.DataFrame(rows, columns=c.MAP_COLUMNS)
 
 
 def tiny_panel():
     return pd.DataFrame({
-        "cert": [1, 2], "quarter": ["2026Q3", "2026Q3"], "form": ["041", "041"], "ASSET": [100.0, 100.0],
-        "CARD": [30.0, 20.0], "AUTO": [10.0, np.nan], "CON": [40.0, 50.0], "CASH": [20.0, 0.0],
-        "NIM": [8.0, 9.0], "NONII": [2.0, 1.0]})
+        "cert": [1, 2], "quarter": ["2026Q3", "2026Q3"], "form": ["041", "041"], "ASSET": [95.0, 100.0],
+        "ALLOW": [5.0, 0.0], "CARD": [30.0, 20.0], "AUTO": [10.0, np.nan], "CON": [40.0, 50.0],
+        "CASH": [20.0, 0.0], "FID": [50.0, np.nan], "NIM": [8.0, 9.0], "NONII": [2.0, 1.0]})
 
 
 def test_build_lines_rollup_unsplit_residual():
@@ -95,13 +118,23 @@ def test_build_lines_rollup_unsplit_residual():
     assert lines.loc[(2, "a_con_auto"), "status"] == "rolled_up" and np.isnan(lines.loc[(2, "a_con_auto"), "amount"])
     assert lines.loc[(2, "a_con_unsplit"), "amount"] == 30
     assert lines.loc[(2, "a_liq"), "status"] == "zero"
-    # every block adds up to its total
+    # every block adds up to its total, and the total comes from the mapping file's total row
     asset = lines[lines["block"] == "asset"].groupby("cert")["amount"].sum()
     assert asset.tolist() == [100, 100]
+    assert lines.loc[(1, "a_con_card"), "total"] == 100          # 95 of assets + 5 of allowance
     # a line with no formula on this form is rolled up into the residual
     assert lines.loc[(1, "r_trade"), "status"] == "rolled_up"
     assert lines.loc[(1, "r_other"), "amount"] == 2
-    assert lines.loc[(1, "i_x"), "amount"] == pytest.approx(0.2)
+    assert lines.loc[(1, "i_x"), "amount"] == pytest.approx(20 / 95)
+    # an indicator without a value is missing, never zero
+    assert lines.loc[(2, "i_dec"), "status"] == "missing" and np.isnan(lines.loc[(2, "i_dec"), "amount"])
+    assert lines.loc[(2, "i_flag"), "amount"] == 0 and lines.loc[(2, "i_flag"), "status"] == "zero"
+
+
+def test_build_lines_needs_a_total_row():
+    m = tiny_map()
+    with pytest.raises(ValueError):
+        c.build_lines(tiny_panel(), m[m["line_id"] != "a_total"])
 
 
 def test_overlapping_map_rows_rejected():
@@ -123,12 +156,16 @@ def test_map_has_every_spec_line_for_every_form_and_evaluation_quarter():
 
 def test_map_rows_are_well_formed():
     m = c.load_map()
-    assert set(m["block"]) == {"asset", "funding", "revenue", "indicator"}
+    assert set(m["block"]) == {"asset", "funding", "revenue", "indicator", "flag"}
+    totals = m["line_id"].isin(c.BLOCK_TOTAL_ID.values())
+    assert (m.loc[totals, "formula"] != "").all() and (m.loc[totals, "agg"] == "").all()
+    assert set(m.loc[~totals, "agg"]) <= c.AGG_RULES
+    assert set(m.loc[m["block"] == "revenue", "agg"]) - {""} == {"ttm"}
     assert set(m["confidence"]) <= {"high", "medium", "low"}
     assert (m.loc[m["confidence"] != "high", "note"] != "").all(), "medium/low rows need a reason"
     assert not m["formula"].str.contains("nz(", regex=False).any(), "blank may not be coerced to zero"
     built = m[(m["formula"] == "") & ~m["line_id"].isin(c.BLOCK_RESIDUAL.values())]
-    assert ((built["rollup_to"] != "") | (built["block"] == "indicator")).all(), "unbuilt lines need rollup_to"
+    assert ((built["rollup_to"] != "") | built["block"].isin(c.VALUE_BLOCKS)).all(), "unbuilt lines need rollup_to"
     assert set(m.loc[m["rollup_to"] != "", "rollup_to"]) <= set(m["line_id"])
 
 
@@ -137,6 +174,10 @@ def test_map_formulas_use_only_real_ris_fields():
     known = set(pd.read_csv(OUT / "field_catalog.csv", usecols=["field"])["field"])
     m = c.load_map()
     used = {f for s in m["formula"] for f in c.formula_fields(s)}
+    assert used <= known, used - known
+    # class rules may also use FFIEC items and trailing-four-quarter sums of RIS fields
+    ffiec = {i for items in c.FFIEC_ITEMS.values() for i in items}
+    used = {f.removesuffix("_TTM") for s in c.load_classes()["rule"] for f in c.formula_fields(s)} - ffiec
     assert used <= known, used - known
 
 
@@ -153,11 +194,13 @@ def test_blocks_add_up_and_synchrony_is_a_card_bank():
     p = pd.read_parquet(PANEL)
     p = p[p["form"].isin(c.FORMS) & (p["quarter"] == c.ASOF)]
     lines = c.build_lines(p, c.load_map())
-    comp = lines[lines["block"] != "indicator"]
+    comp = lines[lines["block"].isin(c.COMPOSITION_BLOCKS)]
     tot = comp.groupby(["cert", "block"]).agg(s=("amount", "sum"), t=("total", "first"))
     assert ((tot["s"] - tot["t"]).abs() <= 1).all()
+    # the asset mix is on gross assets, so no asset residual is negative
+    assert (lines.loc[lines["line_id"] == "a_other", "amount"] >= -1).all()
     card = lines[(lines["cert"] == 27314) & (lines["line_id"] == "a_con_card")].iloc[0]
-    assert 0.75 < card["amount"] / card["total"] < 0.85
+    assert 0.70 < card["amount"] / card["total"] < 0.78
 
 
 @needs_outputs
