@@ -1,14 +1,21 @@
 # Stage 2: main lines and specialists
 
-As of 2026Q3 · variable set v1 · gate report for JP
+As of 2026Q3 · variable set v2 · gate report for JP
 
 **Status: stopped at the Stage 2 gate.** Rules 1 to 3 are built and every bank has its main
 families, specialist flag, dominant line and fee-based flag for all seven profile quarters. No
 overlap scores and no matching have been built. The list to review is
-`outputs/2026Q3_v1/stage2/specialists_2026Q3.csv` (694 banks). Three decisions are in
+`outputs/2026Q3_v2/stage2/specialists_2026Q3.csv` (694 banks). Three decisions are in
 [section 6](#6-decisions-needed).
 
-The full tables are in `outputs/2026Q3_v1/stage2/summary.md`, which is regenerated on every run.
+**Variable set v2 (16 December 2026).** Stages 0 to 2 were re-run on v2
+(`config/varset_changelog.md`). Every main family, specialist flag, dominant line and fee-based
+flag is the same as under v1. Two small differences: the fee share of three fee-based bank-quarters
+moves by under 0.3 points, and one bank (Cedar Rapids Bank and Trust) leaves the other-income
+review list, because its negative securitization income now nets against other income (40.1% to
+39.7%).
+
+The full tables are in `outputs/2026Q3_v2/stage2/summary.md`, which is regenerated on every run.
 This page is the reviewed summary. All parameters are at their starting values; none was tuned.
 
 ## 1. Summary
@@ -50,7 +57,7 @@ as revenue already was. No composition share is negative now. The record is in
 
 A bank that is both an asset specialist and fee-based is treated as fee-based (70 banks, decision 2).
 
-**Files**, in `outputs/2026Q3_v1/stage2/`:
+**Files**, in `outputs/2026Q3_v2/stage2/`:
 
 | File | Content |
 |---|---|
@@ -224,11 +231,11 @@ a Consumer specialist with cards dominant in every quarter; every trust-class ba
 
 ## 5. Cases for review
 
-Each list is a CSV in `outputs/2026Q3_v1/stage2/`, shown in `summary.md`.
+Each list is a CSV in `outputs/2026Q3_v2/stage2/`, shown in `summary.md`.
 
 | List | Banks | What it shows |
 |---|---|---|
-| `review_other_income.csv` | 47 | Other income at least 40% of revenue, no fee line. Not flagged fee-based, as you decided. |
+| `review_other_income.csv` | 46 | Other income at least 40% of revenue, no fee line. Not flagged fee-based, as you decided. |
 | `review_specialist_and_fee_based.csv` | 70 | Both flags; gated on the revenue line only. |
 | `review_specialist_with_several_families.csv` | 326 | Specialists gated on two or three families. |
 | `review_low_coverage.csv` | 235 | Main families cover less than 60%. |
@@ -238,7 +245,7 @@ Each list is a CSV in `outputs/2026Q3_v1/stage2/`, shown in `summary.md`.
 
 Points worth a look:
 
-- **Other income.** The 47 include American Express National Bank (64% other income; it is a
+- **Other income.** The 46 include American Express National Bank (64% other income; it is a
   Consumer specialist anyway), Toyota Financial Savings Bank (84%), Green Dot Bank (86%), Cenlar
   (95%, a mortgage servicer in the mortgage group) and a group of fintech-partner banks (Coastal
   Community, Lead, Sutton, Thread, FinWise, Hatch). Their business model is in a line the rules
@@ -305,8 +312,8 @@ section 3 is the first thing to check.
 | `02_main_lines.py` | Stage 2 script |
 | `common.py` | Now also `PARAMS`, `family_shares`, `main_lines`, `gate_requirements`, `gate_features`, `gate_matrix` |
 | `config/specialty_classes.csv` | New column `expected_main` |
-| `outputs/2026Q3_v1/stage2/summary.md` | Full tables; CSVs beside it |
-| `outputs/2026Q3_v1/stage2/specialists_2026Q3.csv` | The list to review |
+| `outputs/2026Q3_v2/stage2/summary.md` | Full tables; CSVs beside it |
+| `outputs/2026Q3_v2/stage2/specialists_2026Q3.csv` | The list to review |
 | `tests/test_stage2.py` | 21 tests |
 
 `python run_all.py` runs Stages 0 to 2 in about two minutes. `pytest` runs the 54 tests.

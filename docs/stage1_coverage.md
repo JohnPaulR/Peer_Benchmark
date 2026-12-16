@@ -5,6 +5,11 @@ As of 2026Q3 · variable set v1 · gate report for JP
 **Status: approved by JP on 15 December 2026, with the four decisions below.** Stage 2 follows in
 `docs/stage2_specialists.md`.
 
+**Variable set v2 (16 December 2026).** This report was written on v1 and is kept as the record of
+the gate. v2 merges `f_subdebt` into `f_borrow`, folds `r_secz` into `r_other`, drops `i_offices` and
+adds `i_unused_commit`; see `config/varset_changelog.md`. The current tables are regenerated in
+`outputs/2026Q3_v2/stage1/`; the v1 tables this page cites stay in `outputs/2026Q3_v1/stage1/`.
+
 ## Decisions, 15 December 2026
 
 | # | Question | Decision | Change made |

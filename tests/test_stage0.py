@@ -14,17 +14,18 @@ PANEL = c.DATA_INTERIM / "ris_panel.parquet"
 needs_outputs = pytest.mark.skipif(not (OUT / "field_catalog.csv").exists(), reason="run 00_discovery.py first")
 needs_panel = pytest.mark.skipif(not PANEL.exists(), reason="run 00_discovery.py first")
 
-# Lines required by the build instructions (variable set v1).
+# Lines of variable set v2: the build-instructions list, less the lines merged or dropped and plus
+# the indicator added in config/varset_changelog.md.
 SPEC_LINES = {
     "asset": ["a_res_closed", "a_res_heloc", "a_cre_multi", "a_cre_constr", "a_cre_nonown", "a_bus_ci",
               "a_bus_ownocc", "a_ag_land", "a_ag_prod", "a_con_card", "a_con_auto", "a_con_other",
               "a_fin_inst", "a_fin_lease", "a_fin_other", "a_sec_mbs", "a_sec_muni", "a_sec_other",
               "a_liq", "a_trade", "a_other"],
     "funding": ["f_nib", "f_ib_nonmat", "f_time_small", "f_time_large", "f_foreign", "f_repo", "f_borrow",
-                "f_subdebt", "f_equity", "f_other"],
-    "revenue": ["r_nii", "r_svc", "r_fid", "r_mtg", "r_trade", "r_ins", "r_secz", "r_other"],
+                "f_equity", "f_other"],
+    "revenue": ["r_nii", "r_svc", "r_fid", "r_mtg", "r_trade", "r_ins", "r_other"],
     "indicator": ["i_fid_assets", "i_card_lines", "i_securitized", "i_hfs", "i_serviced", "i_brokered",
-                  "i_uninsured", "i_dep_per_office", "i_offices"],
+                  "i_uninsured", "i_dep_per_office", "i_unused_commit"],
 }
 
 
@@ -99,7 +100,7 @@ def tiny_map():
         ("i_dec", "indicator", "", "041", "2016Q1", "", "FID / ASSET", "", "december", "high", ""),
         ("i_flag", "flag", "", "041", "2016Q1", "", "where(CASH > 0, 1, 0)", "", "last", "high", ""),
     ]
-    return pd.DataFrame(rows, columns=c.MAP_COLUMNS)
+    return pd.DataFrame(rows, columns=c.MAP_COLUMNS[:11]).assign(label="", scale="")
 
 
 def tiny_panel():
@@ -211,3 +212,22 @@ def test_reported_evidence_is_consistent():
     assert (api["status"] == "match").all()
     cat = pd.read_csv(OUT / "field_catalog.csv")
     assert (cat["label"].fillna("") != "").all()
+
+
+# ----------------------------------------------------------------- labels and scales (v2)
+def test_log_scale_is_log1p_and_blank_stays_blank():
+    s = pd.Series([0.0, 1.0, np.nan, 285.0])
+    out = c.on_scale(s, "log")
+    assert out.iloc[0] == 0 and np.isclose(out.iloc[1], np.log(2)) and np.isnan(out.iloc[2])
+    assert np.isclose(out.iloc[3], np.log(286)) and c.on_scale(s, "").equals(s)
+    with pytest.raises(ValueError):
+        c.on_scale(s, "sqrt")
+
+
+def test_every_line_has_one_label_and_the_wide_ratios_are_on_a_log_scale():
+    m = c.load_map()
+    labels, scales = c.line_labels(m), c.line_scales(m)
+    assert (labels != "").all() and labels["r_mtg"] == "Loan sales and servicing"
+    assert set(scales[scales == "log"].index) == {"i_fid_assets", "i_card_lines", "i_serviced",
+                                                  "i_dep_per_office", "i_unused_commit"}
+    assert (scales[~scales.index.str.startswith("i_")] == "").all()      # composition shares are never rescaled

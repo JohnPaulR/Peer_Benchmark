@@ -269,6 +269,10 @@ non-zero share by form, non-zero share by size class).
 
 ## 6. What I recommend
 
+**Status, 16 December 2026:** item 1 was approved and applied as variable set v2, with one change:
+`r_secz` is folded into `r_other`, not `r_mtg`, because that is where the 051 already puts it. v2
+also adds `i_unused_commit`. See `config/varset_changelog.md`. This report describes v1.
+
 1. **Before Stage 3** (variable set v2, with a changelog entry):
    - rename `r_mtg` to "loan sales and servicing";
    - merge `f_subdebt` into `f_borrow`, and `r_secz` into `r_mtg`;

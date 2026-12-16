@@ -2,6 +2,32 @@
 
 Every change to `business_model_map.csv` gets a new `VARSET_ID` (set in `common.py`) and an entry here.
 
+## v2 — 2026-12-16 — approved by JP after the variable review
+
+Changes from v1, each from `docs/variable_review.md` (the review was written on v1):
+
+- `f_subdebt` is merged into `f_borrow` (`OTHBOR + SUBND`). On its own it was non-zero for 1.3% of
+  banks. The funding mix now has nine lines.
+- `r_secz` is removed and its amount falls into the residual `r_other`. It was positive for 2.3% of
+  the banks that report it and is not collected on the 051, where it already sat in `r_other`. One
+  fewer line now differs between forms; `r_trade` is the only revenue line left that the 051 lacks.
+- `i_offices` is dropped. A count of offices is a size measure (rank correlation 0.74 with assets).
+  `i_dep_per_office` keeps the branch-intensity signal.
+- New indicator `i_unused_commit` = `(UC - UCCRCD) / ASSET`: unused commitments other than card
+  lines. `UC` is the RC-L item 1 total and holds the card lines (new identity U01). The fields are
+  filled on every form. The indicators are still nine.
+- `r_mtg` keeps its ID and formula. Its report name is "Loan sales and servicing": it covers all
+  loan types and is not a mortgage-banking measure.
+- New column `label`: the report name of each line, so reports take names from the mapping file.
+- New column `scale`: blank, or `log` for a variable that is compared as log(1 + x) because its
+  values run to many times assets: `i_fid_assets`, `i_card_lines`, `i_serviced`,
+  `i_dep_per_office`, `i_unused_commit`. `common.on_scale` applies it. Nothing uses it before
+  Stage 3.
+
+Not changed: every asset line, the Rule 1 to 3 parameters, the averaging rules. No specialist or
+fee-based flag depends on a changed line, so the Stage 2 flags are the same as under v1 (checked;
+see `docs/stage2_specialists.md`).
+
 ## v1 — 2026-12-15 — approved at the Stage 0 gate, with amendments
 
 Amendments decided by JP at the gate (the draft was never run downstream, so the ID stays v1):

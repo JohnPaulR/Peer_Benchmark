@@ -121,6 +121,9 @@ with one.)
 
 ## 5. Where the form does matter: comparable lines
 
+**Status, 16 December 2026:** variable set v2 folds `r_secz` into `r_other` on every form, so
+`r_trade` is the only revenue line left that differs. The table below describes v1.
+
 The form changes what is reported, so a few lines do not mean the same thing on every form:
 
 | Line | Difference by form | Effect today | Suggested handling at Stage 3 |

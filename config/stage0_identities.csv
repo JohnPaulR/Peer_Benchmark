@@ -35,3 +35,4 @@ R06,IINVFEE,IINVBNK + ISECBROK + IFEEANU,fail,Annuity sales fees are NOT in the 
 R05,IINSCOM,IINSUND + IINSOTH + IFEEANU,hold,Insurance total = underwriting + other insurance + annuity sales fees
 I01,LNSERV,MSRECE + MSRNRECE,fail,LNSERV is not the 1-4 family serviced-for-others total
 I02,DEPUNINS,DEPUNA,fail,Equal wherever DEPUNA is filed ($1B and up); below that DEPUNA is zero and DEPUNINS is FDIC's estimate
+U01,UC,UCLOC + UCCRCD + UCCOMRE + nz(UCSC) + UCOTHER,hold,Total unused commitments = the five RC-L 1 lines; card lines are inside the total

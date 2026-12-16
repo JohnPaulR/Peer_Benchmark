@@ -39,7 +39,7 @@ BAND = c.PARAMS["BAND_STEPS"][0]         # the first size band of Rule 5 (0.5 to
 MIN_PEERS = c.PARAMS["MIN_PEERS"]
 AUC_RANGE = (1e5, 5e6)                   # $100M to $5B (thousands): where 041 and 051 both file
 # Lines collected on one form only are left out or merged, so the mix means the same on every form
-MERGE_INTO_OTHER = ["r_trade", "r_secz"]  # rolled up into r_other on the 051
+MERGE_INTO_OTHER = ["r_trade"]           # rolled up into r_other on the 051
 SIZE_BINS = [0, 1e5, 3e5, 1e6, 3e6, 5e6, 1e7, 1e8, np.inf]
 SIZE_BIN_LABELS = ["<100M", "100M-300M", "300M-1B", "1B-3B", "3B-5B", "5B-10B", "10B-100B", ">=100B"]
 

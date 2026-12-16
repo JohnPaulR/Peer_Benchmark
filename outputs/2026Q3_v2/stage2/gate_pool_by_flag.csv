@@ -1,0 +1,12 @@
+flagged_as,banks,p10,median,in_band_fewer_than_min,any_size_median,any_size_fewer_than_min
+specialist: Residential,206,24.5,141.0,10,569.5,0
+specialist: Securities,156,5.0,36.0,30,154.5,1
+fee-based: r_fid,85,4.0,15.0,21,80.0,0
+specialist: Commercial real estate,62,4.0,59.5,14,283.5,3
+specialist: Agriculture,55,11.000000000000002,63.0,6,194.0,1
+specialist: Liquidity,45,2.8000000000000007,21.0,15,87.0,2
+fee-based: r_mtg,32,2.3000000000000003,10.0,15,43.5,0
+specialist: Business,32,2.2,15.0,11,104.0,3
+specialist: Consumer,17,0.0,1.0,17,8.0,12
+fee-based: r_svc,2,2.0,2.0,2,7.0,2
+specialist: Financial and other lending,2,0.0,0.0,2,0.0,2

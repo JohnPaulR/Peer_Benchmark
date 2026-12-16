@@ -1,0 +1,24 @@
+top_family,dominant_line,specialists
+Agriculture,(none),31
+Agriculture,a_ag_land,6
+Agriculture,a_ag_prod,18
+Business,(none),10
+Business,a_bus_ci,19
+Business,a_bus_ownocc,3
+Commercial real estate,(none),20
+Commercial real estate,a_cre_constr,1
+Commercial real estate,a_cre_multi,14
+Commercial real estate,a_cre_nonown,27
+Consumer,a_con_auto,3
+Consumer,a_con_card,8
+Consumer,a_con_other,8
+Financial and other lending,a_fin_inst,1
+Financial and other lending,a_fin_other,1
+Liquidity,a_liq,71
+Residential,(none),1
+Residential,a_res_closed,214
+Securities,(none),64
+Securities,a_sec_mbs,45
+Securities,a_sec_muni,19
+Securities,a_sec_other,59
+Trading,a_trade,2

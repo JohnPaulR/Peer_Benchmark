@@ -222,7 +222,7 @@ def main():
     for block, title in blocks.items():
         lines = [x for x in order if var.set_index("line_id").loc[x, "block"] == block and x not in always_zero]
         figure(prof, bq, lines, f"{title}, by bank size, {QUARTER}", OUT / f"distribution_{block}.png",
-               log_y={"i_dep_per_office", "i_offices"})
+               log_y={"i_dep_per_office"})
     c.log(f"review outputs written to {OUT}")
 
 

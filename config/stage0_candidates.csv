@@ -85,7 +85,7 @@ FREPP,f_repo,primary,Fed funds purchased and repos
 OTHBOR,f_borrow,primary,Other borrowed money
 OTHBFHLB,f_borrow,component,FHLB advances
 OTHBOT,f_borrow,alt,Other borrowed money total
-SUBND,f_subdebt,primary,Subordinated notes and debentures
+SUBND,f_borrow,primary,Subordinated notes and debentures
 TRADEL,f_other,component,Trading liabilities
 OL,f_other,component,Other liabilities
 LIAB,,parent,Total liabilities
@@ -110,7 +110,7 @@ ITRADE,r_trade,trap,Interest income on trading assets (NOT trading revenue)
 IINSCOM,r_ins,primary,Insurance commissions and fees (total)
 IINSUND,r_ins,component,Insurance underwriting income
 IINSOTH,r_ins,component,Other insurance commissions and fees
-ISECZ,r_secz,primary,Net securitization income
+ISECZ,r_other,component,Net securitization income
 IVENCAP,r_other,component,Venture capital revenue
 NETGNSRE,r_other,component,Net gains on other real estate owned
 NETGNAST,r_other,component,Net gains on sales of other assets
@@ -127,7 +127,7 @@ ISERFEEQ,r_mtg,flow,Servicing fees - quarterly (CDI)
 NTGLLNQ,r_mtg,flow,Net gains on loan sales - quarterly (CDI)
 IGLTRDQ,r_trade,flow,Trading revenue - quarterly (CDI)
 IINSCOMQ,r_ins,flow,Insurance commissions - quarterly (CDI)
-ISECZQ,r_secz,flow,Securitization income - quarterly (CDI)
+ISECZQ,r_other,flow,Securitization income - quarterly (CDI)
 IOTNIIQ,r_other,flow,Other noninterest income - quarterly (CDI)
 TTMA,i_fid_assets,primary,Fiduciary accounts - managed assets
 TTNMA,i_fid_assets,primary,Fiduciary accounts - non-managed assets
@@ -138,6 +138,11 @@ TREXER,i_fid_assets,label,Trust powers exercised flag
 TRPOWER,i_fid_assets,label,Has trust powers flag
 TITOT,i_fid_assets,alt,Total gross fiduciary income (RC-T)
 UCCRCD,i_card_lines,primary,Unused credit card lines
+UC,i_unused_commit,primary,Unused commitments - total (RC-L 1)
+UCLOC,i_unused_commit,component,Unused commitments - home equity lines
+UCCOMRE,i_unused_commit,component,Unused commitments - commercial real estate
+UCSC,i_unused_commit,component,Unused commitments - securities underwriting (blank on the 051)
+UCOTHER,i_unused_commit,component,Unused commitments - all other
 SZLNRES,i_securitized,primary,Securitized with servicing retained - 1-4 family
 SZLNHEL,i_securitized,primary,Securitized - home equity
 SZLNCRCD,i_securitized,primary,Securitized - credit card
@@ -158,11 +163,11 @@ DEPINS,i_uninsured,alt,Estimated insured deposits (CDI derived)
 DEPLGAMT,i_uninsured,alt,Amount in deposit accounts above $250000
 DEPLGNUM,i_uninsured,alt,Number of deposit accounts above $250000
 DEPUNIF,i_uninsured,label,Estimated uninsured deposit flag
-OFFDOM,i_offices,primary,Domestic offices (STRU)
-OFFTOT,i_offices,alt,Total offices (STRU)
-OFFSOD,i_offices,alt,Summary of Deposits offices (STRU)
-OFFFOR,i_offices,alt,Foreign offices (STRU)
-NUMOFF,i_offices,alt,Number of offices consolidated (FTS)
+OFFDOM,i_dep_per_office,primary,Domestic offices (STRU)
+OFFTOT,i_dep_per_office,alt,Total offices (STRU)
+OFFSOD,i_dep_per_office,alt,Summary of Deposits offices (STRU)
+OFFFOR,i_dep_per_office,alt,Foreign offices (STRU)
+NUMOFF,i_dep_per_office,alt,Number of offices consolidated (FTS)
 CALLFORM,,label,Report form
 SPECGRP,,label,FDIC asset concentration hierarchy (existing specialty class)
 MUTUAL,,label,Ownership type

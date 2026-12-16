@@ -20,7 +20,7 @@ import requests
 
 # --------------------------------------------------------------------------- config
 ASOF = "2026Q3"            # latest quarter in RIS at build time
-VARSET_ID = "v1"           # names every output folder; bump on any mapping change
+VARSET_ID = "v2"           # names every output folder; bump on any mapping change
 SEED = 20261215
 
 ROOT = Path(__file__).resolve().parent
@@ -50,7 +50,8 @@ RIS_FILES = ["FTS", "CDI", "RAT", "STRU"]      # MERG is not needed
 FILE_PRIORITY = {f: i for i, f in enumerate(RIS_FILES)}
 FORMS = ["031", "041", "051"]                  # form 002 (insured branches) is excluded
 MAP_COLUMNS = ["line_id", "block", "family", "form", "valid_from", "valid_to",
-               "formula", "rollup_to", "agg", "confidence", "note"]
+               "formula", "rollup_to", "agg", "confidence", "note", "label", "scale"]
+SCALES = ["", "log"]                           # how a variable is compared: as it is, or as log(1 + x)
 COMPOSITION_BLOCKS = ["asset", "funding", "revenue"]
 VALUE_BLOCKS = ["indicator", "flag"]           # single values, not shares of a total
 # Line IDs with a fixed role. Their formulas (the denominators) live in the mapping file.
@@ -318,7 +319,33 @@ def load_map(path: Path = MAP_FILE) -> pd.DataFrame:
     bad = m[~totals & ~m["agg"].isin(AGG_RULES)]
     if len(bad):
         raise ValueError(f"mapping rows without a valid agg rule: {sorted(set(bad['line_id']))}")
+    bad = m[~m["scale"].isin(SCALES)]
+    if len(bad):
+        raise ValueError(f"mapping rows with an unknown scale: {sorted(set(bad['line_id']))}")
+    per_line = m.groupby("line_id")[["label", "scale"]].nunique()
+    if (per_line > 1).any().any() or (m["label"] == "").any():
+        raise ValueError("every line needs one label and one scale, the same on every form")
     return m[MAP_COLUMNS]
+
+
+def line_labels(m: pd.DataFrame | None = None) -> pd.Series:
+    """Report name of each line, from the mapping file."""
+    m = load_map() if m is None else m
+    return m.drop_duplicates("line_id").set_index("line_id")["label"]
+
+
+def line_scales(m: pd.DataFrame | None = None) -> pd.Series:
+    """Comparison scale of each line ('' or 'log'), from the mapping file."""
+    m = load_map() if m is None else m
+    return m.drop_duplicates("line_id").set_index("line_id")["scale"]
+
+
+def on_scale(values: pd.Series, scale: str) -> pd.Series:
+    """A variable on its comparison scale: unchanged, or log(1 + x) where the mapping says 'log'.
+    Ratios that run to hundreds of times assets are compared this way. Blank stays blank."""
+    if scale not in SCALES:
+        raise ValueError(f"unknown scale {scale!r}")
+    return np.log1p(values.clip(lower=0)) if scale == "log" else values
 
 
 def map_rows_for(m: pd.DataFrame, form: str, quarter: str) -> pd.DataFrame:

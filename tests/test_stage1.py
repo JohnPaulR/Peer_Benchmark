@@ -214,7 +214,7 @@ def test_no_missing_value_became_a_zero(prof, panel):
             assert pv.reindex([(x, r.line_id) for x in certs]).isna().all(), r.line_id
     assert checked > 0
     # lines not collected on the 051 are rolled up for every 051 filer, never zero
-    p51 = prof[(prof["quarter"] == c.ASOF) & (prof["form"] == "051") & prof["line_id"].isin(["r_trade", "r_secz"])]
+    p51 = prof[(prof["quarter"] == c.ASOF) & (prof["form"] == "051") & prof["line_id"].isin(["r_trade"])]
     assert (p51["status"].isin(["rolled_up", "short_history"])).all() and p51["value"].isna().all()
 
 

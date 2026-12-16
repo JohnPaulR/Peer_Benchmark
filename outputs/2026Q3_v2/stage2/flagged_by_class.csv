@@ -1,0 +1,12 @@
+flagged_as,banks,credit_card,agricultural,mortgage,commercial,consumer,bankers_bank,trust
+specialist: Residential,206,0,0,184,22,0,0,0
+specialist: Securities,156,0,46,22,10,0,0,0
+fee-based: r_fid,85,0,0,7,3,1,0,82
+specialist: Commercial real estate,62,0,0,0,62,0,0,0
+specialist: Agriculture,55,0,55,0,0,0,0,0
+specialist: Liquidity,45,0,8,0,3,1,0,0
+fee-based: r_mtg,32,1,2,7,17,0,0,0
+specialist: Business,32,0,0,0,32,0,0,0
+specialist: Consumer,17,7,0,0,1,9,0,0
+fee-based: r_svc,2,0,0,0,1,0,0,0
+specialist: Financial and other lending,2,0,0,0,0,0,0,0
