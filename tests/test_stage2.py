@@ -53,7 +53,8 @@ def profile(banks=BANKS):
         for line in REVENUE:
             v = np.nan if revenue is None else revenue.get(line, 0.0)
             rows.append((cert, Q, line, "revenue", "", v, "short_history" if revenue is None else "reported"))
-    return pd.DataFrame(rows, columns=["cert", "quarter", "line_id", "block", "family", "value", "status"])
+    p = pd.DataFrame(rows, columns=["cert", "quarter", "line_id", "block", "family", "value", "status"])
+    return p.assign(amount=p["value"] * 1000)                        # every bank: 1,000 of assets and of revenue
 
 
 def rules(banks=BANKS, params=c.PARAMS):
@@ -167,6 +168,45 @@ def test_fee_gate_replaces_the_family_gate():
 def test_every_bank_passes_its_own_gate():
     *_, gate = rules()
     assert np.diag(gate.to_numpy()).all()
+
+
+def negative_net_revenue(banks=BANKS, cert=8):
+    """Bank `cert` with net interest income of -5,000 over the year and 300 of fee income: the
+    floored shares say 45% fiduciary income, the bank has no revenue to speak of."""
+    p = profile(banks)
+    nii = (p["cert"] == cert) & (p["line_id"] == "r_nii")
+    p.loc[nii, ["amount", "value"]] = [-5000.0, 0.0]
+    fid = (p["cert"] == cert) & (p["line_id"] == "r_fid")
+    p.loc[fid, ["amount", "value"]] = [300.0, 1.0]
+    return p
+
+
+def test_fee_flag_is_unknown_when_net_revenue_is_not_positive():
+    p = negative_net_revenue()
+    main, fam = c.main_lines(p)
+    m = main.set_index("cert")
+    assert pd.isna(m.loc[8, "fee_based"]) and not m.loc[8, "has_revenue_mix"] and m.loc[8, "fee_line"] == ""
+    assert m.loc[3, "fee_based"] and m.loc[3, "has_revenue_mix"]                  # the others are untouched
+    # as a candidate, its floored fiduciary share does not pass the trust bank's revenue gate
+    gate = c.gate_matrix(c.gate_requirements(main, fam), c.gate_features(p, fam, Q), Q)
+    assert not gate.loc[3, 8] and gate.loc[3, 3]
+
+
+def test_small_negative_net_interest_income_keeps_the_fee_flag():
+    p = profile()
+    nii = (p["cert"] == 3) & (p["line_id"] == "r_nii")
+    p.loc[nii, ["amount", "value"]] = [-15.0, 0.0]                 # a trust company a few thousand below zero
+    m = c.main_lines(p)[0].set_index("cert")
+    assert m.loc[3, "fee_based"] and m.loc[3, "fee_line"] == "r_fid"
+
+
+def test_bank_with_nothing_to_match_on_is_passed_by_no_other_bank():
+    banks = dict(BANKS)
+    banks[10] = ({"a_other": 1.0}, {"r_nii": 0.95, "r_other": 0.05})   # all assets Other, no fee line
+    main, fam, req, gate = rules(banks)
+    assert main.loc[10, "n_main"] == 0 and not main.loc[10, "fee_based"]
+    assert not (req["cert"] == 10).any()
+    assert gate.loc[10].sum() == 1 and gate.loc[10, 10]            # only itself
 
 
 def test_changed_parameters_change_the_flags():

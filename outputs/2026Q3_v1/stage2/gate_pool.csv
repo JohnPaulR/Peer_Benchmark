@@ -1591,7 +1591,7 @@ cert,n_requirements,in_band,pass_gate_any_size,pass_gate_in_band,name,assets,siz
 11953,3,1409,1111,434,HIGHLANDS BANK,402696,100M-1B,diversified,Residential,,
 11971,2,315,1206,146,BAR HARBOR BANK & TRUST,4696188,1B-10B,diversified,Commercial real estate,,
 12010,2,79,1060,35,PROVIDENT BANK,25812040,10B-100B,diversified,Commercial real estate,,
-12013,1,795,5,0,UNION COUNTY SAVINGS BANK,1410943,1B-10B,fee_based,Securities,a_sec_other,r_svc
+12013,2,795,130,9,UNION COUNTY SAVINGS BANK,1410943,1B-10B,specialist,Securities,a_sec_other,
 12079,3,1263,1072,309,CITIZENS COMMUNITY BANK,215361,100M-1B,diversified,Securities,,
 12086,3,116,84,12,SAINTE MARIE STATE BANK,26389,<100M,diversified,Liquidity,,
 12087,3,1233,1123,324,SPRING VALLEY CITY BANK,203639,100M-1B,diversified,Securities,,
@@ -2206,7 +2206,7 @@ cert,n_requirements,in_band,pass_gate_any_size,pass_gate_in_band,name,assets,siz
 16402,3,804,1253,276,THE BENNINGTON STATE BANK,1381484,1B-10B,diversified,Securities,,
 16410,3,1314,877,186,ANDOVER STATE BANK,239971,100M-1B,diversified,Business,,
 16413,2,615,446,119,BANK OF STRONGHURST,84240,<100M,diversified,Securities,,
-16416,1,1415,6,2,"FSNB, NATIONAL ASSOCIATION",483282,100M-1B,fee_based,Securities,a_sec_muni,r_svc
+16416,1,1415,5,2,"FSNB, NATIONAL ASSOCIATION",483282,100M-1B,fee_based,Securities,a_sec_muni,r_svc
 16417,3,1143,1449,277,CITIZENS BANK & TRUST COMPANY,179923,100M-1B,diversified,Residential,,
 16418,2,753,1074,276,BANKSOUTH,1573499,1B-10B,diversified,Residential,,
 16436,2,1391,455,190,CENTERA BANK,311314,100M-1B,diversified,Securities,,
@@ -3515,7 +3515,7 @@ cert,n_requirements,in_band,pass_gate_any_size,pass_gate_in_band,name,assets,siz
 33009,3,1257,1358,501,COUNTY BANK,700869,100M-1B,diversified,Commercial real estate,,
 33010,3,1414,1371,518,FIRST PEOPLES BANK,484371,100M-1B,diversified,Commercial real estate,,
 33013,2,374,262,24,ASIAN PACIFIC NATIONAL BANK,56598,<100M,diversified,Business,,
-33026,1,1237,10,2,SURETY BANK,208208,100M-1B,fee_based,Liquidity,,r_svc
+33026,1,1237,9,2,SURETY BANK,208208,100M-1B,fee_based,Liquidity,,r_svc
 33103,3,1390,417,148,"GATEWAY BANK, F.S.B.",329059,100M-1B,specialist,Residential,a_res_closed,
 33111,2,542,1061,162,COLORADO FEDERAL SAVINGS BANK,2411206,1B-10B,diversified,Residential,,
 33119,3,639,1085,280,"HERITAGE BANK, INC.",1905908,1B-10B,diversified,Commercial real estate,,

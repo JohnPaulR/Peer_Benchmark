@@ -74,7 +74,6 @@ cert,name,state,assets,size_class,group,top_family,top_share,dominant_line,domin
 32961,"BLACKROCK INSTITUTIONAL TRUST COMPANY, NATIONAL ASSOCIATION",CA,4694534,1B-10B,fee_based,Securities,0.1366,,,r_fid,0.9867,Securities,0.1366,trust
 20015,BESSEMER TRUST COMPANY,NJ,2058330,1B-10B,fee_based,Securities,0.7171,a_sec_other,0.6979,r_fid,0.9113,Securities,0.7171,trust
 59276,ANCHORAGE DIGITAL BANK NATIONAL ASSOCIATION,SD,1984309,1B-10B,fee_based,Securities,0.9005,a_sec_other,0.9005,r_fid,0.6019,Securities,0.9005,trust
-12013,UNION COUNTY SAVINGS BANK,NJ,1410943,1B-10B,fee_based,Securities,0.6812,a_sec_other,0.6400,r_svc,0.7113,Securities,0.6812,
 33785,"STIFEL TRUST COMPANY, NATIONAL ASSOCIATION",MO,892168,100M-1B,fee_based,Securities,0.7966,,,r_fid,0.4290,Securities,0.7966,trust
 57295,AMG NATIONAL TRUST BANK,CO,713344,100M-1B,fee_based,Securities,0.3041,,,r_fid,0.6442,Securities|Liquidity|Commercial real estate,0.8038,commercial
 57093,NORTHWESTERN MUTUAL WEALTH MANAGEMENT,WI,616716,100M-1B,fee_based,Securities,0.9348,,,r_fid,0.9933,Securities,0.9348,trust
@@ -556,6 +555,7 @@ cert,name,state,assets,size_class,group,top_family,top_share,dominant_line,domin
 13397,BANK OF UTICA,NY,1520794,1B-10B,specialist,Securities,0.8491,a_sec_other,0.7735,,,Securities,0.8491,
 57710,GREENE COUNTY COMMERCIAL BANK,NY,1450692,1B-10B,specialist,Securities,0.8450,a_sec_muni,0.5180,,,Securities,0.8450,
 4190,AMERICAN HERITAGE BANK,OK,1440660,1B-10B,specialist,Securities,0.5227,,,,,Securities|Residential,0.6569,
+12013,UNION COUNTY SAVINGS BANK,NJ,1410943,1B-10B,specialist,Securities,0.6812,a_sec_other,0.6400,,,Securities,0.6812,
 9325,JONESBORO STATE BANK,LA,1278783,1B-10B,specialist,Securities,0.8798,,,,,Securities,0.8798,
 1874,BANK OF LABOR,KS,1109239,1B-10B,specialist,Securities,0.5117,,,,,Securities|Business,0.7191,commercial
 16810,FARMERS AND MERCHANTS BANK,NE,1023652,1B-10B,specialist,Securities,0.6445,,,,,Securities,0.6445,agricultural

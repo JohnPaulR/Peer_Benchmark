@@ -33,7 +33,7 @@ changes. The parameters are at their starting values and none was tuned. The ana
   matching), the categories add little beyond size: size plus category explains 8–9% of the
   variance in pre-tax ROA and 10–12% in the efficiency ratio, 4–6 points more than size alone. That
   is about what FDIC's groups achieve, somewhat less than data-driven clusters of the same number,
-  and far less than the full profile (35% and 40%). The categories
+  and far less than the full profile (34% and 40%). The categories
   should gate; the continuous score should rank.
 
 ## 2. The categories
@@ -44,7 +44,7 @@ Every bank gets one category in 2026Q3:
 |---|---|---|---|---|
 | Diversified | Diversified | 3,573 | $418M | Loans 68% of assets, securities 18%; net interest income 89% of revenue |
 | Specialist | Residential | 206 | $212M | Loans 78%; few non-interest-bearing deposits (8% of funding) |
-| Specialist | Securities | 155 | $191M | Securities 57%, loans 30% |
+| Specialist | Securities | 156 | $191M | Securities 57%, loans 29% |
 | Specialist | Commercial real estate | 62 | $700M | Loans 80% |
 | Specialist | Agriculture | 55 | $155M | Loans 77% |
 | Specialist | Liquidity | 45 | $72M | Cash 73%, loans 16%, equity 25% |
@@ -53,9 +53,9 @@ Every bank gets one category in 2026Q3:
 | Specialist | Financial and other lending | 2 | $16.2B | TriState Capital, Northpointe |
 | Fee-based | Fiduciary (`r_fid`) | 85 | $66M | No loans; equity 80% of assets; fiduciary income 94% of revenue |
 | Fee-based | Loan sales and servicing (`r_mtg`) | 32 | $587M | Loans 77%; this line 58% of revenue, net interest 34% |
-| Fee-based | Deposit service charges (`r_svc`) | 3 | $483M | Three banks; one is an artefact (Union County Savings Bank) |
+| Fee-based | Deposit service charges (`r_svc`) | 2 | $346M | Two banks: Surety Bank and FSNB |
 
-The 71 banks that are both asset specialists and fee-based are counted as fee-based. Source:
+The 70 banks that are both asset specialists and fee-based are counted as fee-based. Source:
 `validity_taxonomy.csv`, `validity_category_profiles.csv`.
 
 ## 3. Convergent validity: do the categories agree with existing classifications?
@@ -86,7 +86,7 @@ are compared with k-means and Gaussian-mixture clusters of the same number of gr
 
 | Labelling | Groups | Silhouette, rule labels | Silhouette, k-means | Adjusted Rand, rule vs k-means | NMI, rule vs k-means |
 |---|---|---|---|---|---|
-| Category (diversified as one group) | 12 | 0.01 | 0.15 | 0.05 | 0.25 |
+| Category (diversified as one group) | 12 | 0.00 | 0.15 | 0.05 | 0.25 |
 | Fine category (diversified split by top family) | 19 | 0.07 | 0.14 | 0.21 | 0.47 |
 | Top family only | 10 | 0.12 | 0.15 | 0.22 | 0.39 |
 
@@ -115,16 +115,16 @@ Cross-validated R², normal scores, fee-based banks left out (the robust case):
 | Model | Pre-tax ROA | Efficiency ratio |
 |---|---|---|
 | Size class only | 0.04 | 0.06 |
-| Size + group (diversified, specialist, fee-based) | 0.05 | 0.06 |
+| Size + group (diversified, specialist, fee-based) | 0.04 | 0.06 |
 | Size + category | 0.08 | 0.10 |
 | Size + fine category | 0.09 | 0.12 |
 | Size + FDIC group | 0.08 | 0.12 |
 | Size + k-means clusters, 12 | 0.11 | 0.15 |
-| Size + k-means clusters, 19 | 0.13 | 0.16 |
-| Gradient boosting on log assets + asset mix | 0.22 | 0.31 |
-| Gradient boosting on log assets + asset, funding and revenue mix | 0.35 | 0.40 |
+| Size + k-means clusters, 19 | 0.12 | 0.15 |
+| Gradient boosting on log assets + asset mix | 0.21 | 0.29 |
+| Gradient boosting on log assets + asset, funding and revenue mix | 0.34 | 0.40 |
 
-- With all banks and winsorized ROA, the category model reaches R² = 0.35. Almost all of that is
+- With all banks and winsorized ROA, the category model reaches R² = 0.36. Almost all of that is
   the fiduciary fee-based banks, whose median ROA is 9.6% (on a balance sheet that is mostly
   equity). Left out, or on the rank scale, it falls to 0.05–0.13. The robust figures above are the
   ones to quote.
@@ -132,7 +132,7 @@ Cross-validated R², normal scores, fee-based banks left out (the robust case):
   worse than clusters of the same size, and capture about a quarter of what the full profile can
   predict. Hard labels throw information away, which is the argument for using them only to gate,
   and for ranking peers by the continuous combined overlap, as the build instructions do.
-- Funding and revenue mix add a great deal to the asset mix (0.22 → 0.35 for ROA), which supports
+- Funding and revenue mix add a great deal to the asset mix (0.21 → 0.34 for ROA), which supports
   arms M3 and M4 over M1 and M2.
 
 **Spread of results within each category** (interquartile range relative to all banks; below 1
@@ -143,7 +143,7 @@ means more alike than banks in general):
 | Agriculture | 55 | 0.86 | 0.97 |
 | Residential | 206 | 0.86 | 1.13 |
 | Diversified | 3,573 | 0.90 | 0.90 |
-| Securities | 155 | 1.13 | 1.25 |
+| Securities | 156 | 1.13 | 1.27 |
 | Fee-based, `r_mtg` | 32 | 1.48 | 0.70 |
 | Consumer | 17 | 1.51 | 1.53 |
 | Commercial real estate | 62 | 1.57 | 1.45 |
@@ -199,7 +199,7 @@ revenue), because fee-based wins when a bank is both. (`validity_odd_cases.csv`)
 
 **What sits inside the weak categories:**
 
-- **Securities (155):** brokerage sweep banks (Charles Schwab Bank, Schwab Premier, Ameriprise,
+- **Securities (156):** brokerage sweep banks (Charles Schwab Bank, Schwab Premier, Ameriprise,
   Schwab Trust), card or custody banks whose business is elsewhere (TD Bank USA, Principal), and
   small rural banks with more deposits than loan demand (30% are in FDIC's agricultural group).
 - **Liquidity (45):** trust companies (Deutsche Bank Trust Company Americas, Wells Fargo Delaware
@@ -231,10 +231,12 @@ revenue), because fee-based wins when a bank is both. (`validity_odd_cases.csv`)
    that moves the most banks.
 5. **Flag new banks.** RIS carries the establishment date (`ESTYMD`). A bank under three years old
    should be flagged in the review pack, since its balance sheet reflects its age, not its model.
-6. **Fix the two code-review findings first:** the fee flag for banks with negative net interest
-   income, and the empty gate for a bank with no main family and no fee line.
+6. **Fix the two code-review findings first.** Done: a bank whose net revenue over the year is
+   zero or less now has no revenue mix (Union County Savings Bank moved from fee-based to Securities
+   specialist), and a bank with no main family and no fee line is passed by no other bank. The
+   figures in this report are from the run after the fixes.
 
-Points 2 to 5 change the rules or the evaluation plan, so they are your decision at a gate. Nothing
+Points 1 to 5 change the rules or the evaluation plan, so they are your decision at a gate. None
 has been changed.
 
 ## 9. Method notes
@@ -244,7 +246,9 @@ has been changed.
   mixture is diagonal.
 - Criterion models: ordinary least squares on dummy variables, and scikit-learn's
   HistGradientBoostingRegressor (300 iterations, learning rate 0.05) for the upper bound. The
-  revenue mix of the 16 banks without one is coded −1 in the boosting models only.
+  revenue mix of the 16 banks without income history is coded −1 in the boosting models only.
+- Cross-validated R² moves by up to about 0.02 between runs when the sample changes slightly (moving
+  one bank between categories reshuffles the folds), so differences smaller than that are noise.
 - κ is Cohen's kappa on the yes/no flags; the adjusted Rand index and normalized mutual information
   compare whole partitions.
 - Outcomes are FDIC's pre-tax ROA (`ROAPTX`) and efficiency ratio (`EEFFR`) for 2026Q3.

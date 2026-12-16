@@ -787,6 +787,19 @@ def family_shares(profiles: pd.DataFrame, params: dict = PARAMS) -> pd.DataFrame
     return f
 
 
+def revenue_mix_ok(profiles: pd.DataFrame) -> pd.Series:
+    """Whether each bank's revenue mix means anything, by bank and quarter.
+
+    It does when at least one revenue line has a value and net revenue over the four quarters
+    (net interest income plus noninterest income, the sum of the unfloored line amounts) is
+    above zero. When net interest income is so negative that net revenue is not, flooring it at
+    zero leaves the fee lines as all of revenue, which describes nothing about the bank.
+    """
+    rev = profiles[profiles["block"] == "revenue"]
+    g = rev.groupby(["cert", "quarter"])
+    return ((g["value"].count() > 0) & (g["amount"].sum(min_count=1) > 0)).rename("has_revenue_mix")
+
+
 def main_lines(profiles: pd.DataFrame, params: dict = PARAMS) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Rules 1 and 2. Returns (main, families).
 
@@ -798,7 +811,8 @@ def main_lines(profiles: pd.DataFrame, params: dict = PARAMS) -> tuple[pd.DataFr
     Specialist: top family at least SPECIALIST_SHARE of assets. Dominant line: one line at least
     LINE_DOMINANCE of that family, looked for only where the family has line detail; an unsplit
     line is never dominant. Fee-based: one revenue line other than net interest income and the
-    residual holds at least FEE_SHARE of revenue. Without a revenue mix the flag is unknown.
+    residual holds at least FEE_SHARE of revenue. Without a revenue mix that means anything (no
+    revenue lines, or net revenue of zero or less: see revenue_mix_ok) the flag is unknown.
     """
     key = ["cert", "quarter"]
     fam = family_shares(profiles, params)
@@ -830,7 +844,7 @@ def main_lines(profiles: pd.DataFrame, params: dict = PARAMS) -> tuple[pd.DataFr
 
     # fee-based: the largest revenue line other than net interest income and the residual
     rev = profiles[profiles["block"] == "revenue"]
-    has_mix = (rev.groupby(key)["value"].count() > 0).rename("has_revenue_mix").reset_index()
+    has_mix = revenue_mix_ok(profiles).reset_index()
     fee = rev[~rev["line_id"].isin([NET_INTEREST_LINE, BLOCK_RESIDUAL["revenue"]]) & rev["value"].notna()]
     fee = fee.sort_values(key + ["value", "line_id"], ascending=[True, True, False, True]).drop_duplicates(key)
     main = main.merge(has_mix, on=key, how="left").merge(
@@ -871,8 +885,12 @@ def gate_requirements(main: pd.DataFrame, families: pd.DataFrame, params: dict =
 
 def gate_features(profiles: pd.DataFrame, families: pd.DataFrame, quarter: str) -> pd.DataFrame:
     """What each bank holds, for testing a gate: one row per bank, one column per asset family
-    and per asset or revenue line. A line that is rolled up stays blank."""
+    and per asset or revenue line. A line that is rolled up stays blank, and so do all revenue
+    lines of a bank whose revenue mix means nothing (revenue_mix_ok)."""
     p = profiles[(profiles["quarter"] == quarter) & profiles["block"].isin(["asset", "revenue"])]
+    ok = revenue_mix_ok(p).rename("ok").reset_index()
+    p = p.merge(ok, on=["cert", "quarter"], how="left")
+    p["value"] = p["value"].where((p["block"] != "revenue") | p["ok"].fillna(False).astype(bool))
     lines = p.pivot(index="cert", columns="line_id", values="value")
     fams = families[families["quarter"] == quarter].pivot(index="cert", columns="family", values="share")
     return fams.join(lines, how="outer").sort_index()
@@ -884,12 +902,16 @@ def gate_matrix(req: pd.DataFrame, features: pd.DataFrame, quarter: str) -> pd.D
     Returns a boolean frame, targets in rows and candidates in columns, both in the order of
     `features`. A candidate passes when it holds at least the required share in every
     requirement of the target. A blank (rolled up or missing) never passes a requirement.
-    A target with no requirement is passed by every bank.
+    A target with no requirement (no main family and no fee line) has nothing to be matched on,
+    so no other bank passes its gate.
     """
     r = req[req["quarter"] == quarter]
     certs = features.index.to_numpy()
     pos = pd.Series(np.arange(len(certs)), index=certs)
     ok = np.ones((len(certs), len(certs)), dtype=bool)
+    no_gate = ~np.isin(certs, r["cert"].unique())
+    ok[no_gate] = False
+    ok[np.flatnonzero(no_gate), np.flatnonzero(no_gate)] = True     # a bank is still its own peer
     for k, g in r.groupby("key"):
         if k not in features.columns:
             raise KeyError(f"gate requirement on {k!r}, which no bank holds")

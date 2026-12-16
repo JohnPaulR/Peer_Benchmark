@@ -13,8 +13,8 @@ This page is the reviewed summary. All parameters are at their starting values; 
 
 ## 1. Summary
 
-- **694 of 4,267 banks are specialists in 2026Q3:** 574 asset specialists gated on their assets,
-  and 120 fee-based banks gated on a revenue line. The other 3,573 are diversified.
+- **694 of 4,267 banks are specialists in 2026Q3:** 575 asset specialists gated on their assets,
+  and 119 fee-based banks gated on a revenue line. The other 3,573 are diversified.
 - **Synchrony comes out as intended:** one main family (Consumer, 77.4% of gross assets), dominant
   line credit cards (73.2%). Nine banks pass its gate at any size, none inside the 0.5–1.5 size
   band.
@@ -48,7 +48,7 @@ as revenue already was. No composition share is negative now. The record is in
 | 3. Gate, fee-based bank | The candidate holds at least half the target's share of the main revenue line. Nothing else is tested (your decision). |
 | 3. Gate, any other bank | The candidate holds at least half the target's share in each main family, and in the dominant line if the target is a specialist with one. A candidate whose line is rolled up or missing fails that test. |
 
-A bank that is both an asset specialist and fee-based is treated as fee-based (71 banks, decision 2).
+A bank that is both an asset specialist and fee-based is treated as fee-based (70 banks, decision 2).
 
 **Files**, in `outputs/2026Q3_v1/stage2/`:
 
@@ -76,7 +76,7 @@ fee-based).
 For 235 banks the main families cover less than 60% of assets, because a fourth family is not
 allowed or the next one is under 10%. They include most of the largest banks.
 
-**Asset specialists by top family** (645, of which 71 are also fee-based):
+**Asset specialists by top family** (645, of which 70 are also fee-based):
 
 | Top family | Banks with it as top family | Specialists | With a dominant line | Most common dominant line |
 |---|---|---|---|---|
@@ -92,13 +92,13 @@ allowed or the next one is under 10%. They include most of the largest banks.
 
 519 specialists have a dominant line; 126 do not.
 
-**Fee-based banks** (120):
+**Fee-based banks** (119):
 
 | Revenue line | Banks | Also asset specialists | Median share of revenue |
 |---|---|---|---|
 | Fiduciary and brokerage (`r_fid`) | 85 | 58 | 94% |
 | Loan sales and servicing (`r_mtg`) | 32 | 11 | 58% |
-| Deposit service charges (`r_svc`) | 3 | 2 | 59% |
+| Deposit service charges (`r_svc`) | 2 | 1 | 56% |
 
 **By size class:**
 
@@ -144,8 +144,8 @@ implies (the expected line is in the new column `expected_main` of `config/speci
 | Group | Banks | Median, size band 0.5–1.5 | Fewer than 10 in the band | Median, any size | Fewer than 10 at any size |
 |---|---|---|---|---|---|
 | Diversified | 3,573 | 190 | 146 | 819 | 24 |
-| Asset specialist | 574 | 58 | 104 | 319 | 24 |
-| Fee-based | 120 | 13 | 39 | 80 | 2 |
+| Asset specialist | 575 | 58 | 105 | 318 | 24 |
+| Fee-based | 119 | 13 | 38 | 80 | 2 |
 
 Where specialists run short even with no size limit:
 
@@ -156,9 +156,9 @@ Where specialists run short even with no size limit:
 | Business specialist | 32 | 104 | 3 |
 | Commercial real estate specialist | 62 | 284 | 3 |
 | Liquidity specialist | 45 | 87 | 2 |
-| Fee-based on `r_svc` | 3 | 6 | 2 |
+| Fee-based on `r_svc` | 2 | 7 | 2 |
 
-- 326 of the 574 asset specialists are gated on more than one family, because their top family is
+- 326 of the 575 asset specialists are gated on more than one family, because their top family is
   under 60% and Rule 1 adds a second. This narrows the pool sharply for some: American Express
   National Bank must be matched on Consumer, Business and cards, and one bank passes. Capital One
   (Consumer, Securities, cards): three.
@@ -229,12 +229,12 @@ Each list is a CSV in `outputs/2026Q3_v1/stage2/`, shown in `summary.md`.
 | List | Banks | What it shows |
 |---|---|---|
 | `review_other_income.csv` | 47 | Other income at least 40% of revenue, no fee line. Not flagged fee-based, as you decided. |
-| `review_specialist_and_fee_based.csv` | 71 | Both flags; gated on the revenue line only. |
+| `review_specialist_and_fee_based.csv` | 70 | Both flags; gated on the revenue line only. |
 | `review_specialist_with_several_families.csv` | 326 | Specialists gated on two or three families. |
 | `review_low_coverage.csv` | 235 | Main families cover less than 60%. |
 | `review_no_strong_family.csv` | 401 | No family above 25% of assets, not fee-based. Their gate is weak. |
 | `review_bankers_banks.csv` | 11 | Main families and gate pool of each bankers' bank. |
-| `review_no_revenue_mix.csv` | 16 | Fee-based flag unknown. |
+| `review_no_revenue_mix.csv` | 17 | Fee-based flag unknown: no revenue history, or net revenue of zero or less. |
 
 Points worth a look:
 
@@ -243,11 +243,16 @@ Points worth a look:
   (95%, a mortgage servicer in the mortgage group) and a group of fintech-partner banks (Coastal
   Community, Lead, Sutton, Thread, FinWise, Hatch). Their business model is in a line the rules
   cannot read.
-- **No revenue mix.** 15 of the 16 are asset specialists, 12 of them in Liquidity. All have under
+- **No revenue mix.** Of the 16 without income history, 15 are asset specialists, 12 of them in Liquidity. All have under
   a year of income history, so for most the flag reflects a new bank still holding cash, not a
   business model.
-- **Union County Savings Bank** is fee-based on deposit service charges (71%) only because its net
-  interest income is negative and floored at zero.
+- **Union County Savings Bank** was fee-based on deposit service charges (71%) only because its net
+  interest income (−$5.4 million over the year, against $0.2 million of fee income) was floored at
+  zero, leaving fees as all of revenue. Fixed after the code review: when net revenue over the four
+  quarters is zero or less, the revenue mix is treated as missing. The bank is now a Securities
+  specialist (68% securities) with an unknown fee flag, and the 17th bank in this list. Trust
+  companies whose net interest income is only slightly negative (Wellington, Nationwide) keep
+  their flag.
 
 ## 6. Decisions needed
 
@@ -260,15 +265,15 @@ specialists they climb the size ladder in M4.
 - Or limit the specialist flag to lending and trading families. This changes Rule 2, so it would be
   your change to the rules, not a tuning of a parameter.
 
-**2. Banks that are both asset specialists and fee-based** (71).
+**2. Banks that are both asset specialists and fee-based** (70).
 
 - For the 58 on `r_fid` the revenue gate is right: they are trust banks that park assets in
   securities or cash.
-- For the other 13 it is less clear. Ten are Residential or Securities specialists that sell
+- For the other 12 it is less clear. Ten are Residential or Securities specialists that sell
   loans. One is Credit One Bank, a card bank with 50% of revenue from servicing and loan sales
   (`r_mtg` is not limited to mortgages). Its gate is now that revenue line, and the 60 banks that
-  pass it are banks with a large share of loan-sale and servicing income, not card banks. Two are
-  on deposit service charges, one of them Union County Savings Bank (above).
+  pass it are banks with a large share of loan-sale and servicing income, not card banks. One,
+  FSNB, is on deposit service charges.
 - **Recommended: leave the rule as you decided it,** and watch Credit One in the credit card results.
   It still passes other card banks' gates as a candidate.
 - Or apply both gates when a bank holds both flags and has a dominant asset line. That would keep

@@ -9,13 +9,13 @@ Parameters (starting values, not tuned): MAIN_COVERAGE 0.6, MAIN_MAX 3, MAIN_MIN
 
 | quarter | main_families_0 | main_families_1 | main_families_2 | main_families_3 | banks | coverage_below_target | specialist | with_dominant_line | fee_based | fee_based_unknown | specialist_or_fee_based |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 2023Q3 | 1 | 362 | 1902 | 2404 | 4669 | 217 | 753 | 568 | 113 | 14 | 799 |
-| 2024Q3 | 1 | 329 | 1787 | 2455 | 4572 | 233 | 709 | 543 | 122 | 5 | 760 |
-| 2025Q3 | 1 | 321 | 1673 | 2440 | 4435 | 244 | 662 | 523 | 125 | 9 | 711 |
-| 2025Q4 | 1 | 318 | 1646 | 2429 | 4394 | 245 | 652 | 523 | 127 | 4 | 703 |
-| 2026Q1 | 1 | 310 | 1611 | 2414 | 4336 | 241 | 648 | 517 | 124 | 7 | 700 |
-| 2026Q2 | 1 | 311 | 1580 | 2405 | 4297 | 239 | 644 | 519 | 124 | 10 | 695 |
-| 2026Q3 | 1 | 315 | 1573 | 2378 | 4267 | 235 | 645 | 519 | 120 | 16 | 694 |
+| 2023Q3 | 1 | 362 | 1902 | 2404 | 4669 | 217 | 753 | 568 | 112 | 17 | 799 |
+| 2024Q3 | 1 | 329 | 1787 | 2455 | 4572 | 233 | 709 | 543 | 122 | 6 | 760 |
+| 2025Q3 | 1 | 321 | 1673 | 2440 | 4435 | 244 | 662 | 523 | 125 | 10 | 711 |
+| 2025Q4 | 1 | 318 | 1646 | 2429 | 4394 | 245 | 652 | 523 | 126 | 5 | 703 |
+| 2026Q1 | 1 | 310 | 1611 | 2414 | 4336 | 241 | 648 | 517 | 123 | 8 | 700 |
+| 2026Q2 | 1 | 311 | 1580 | 2405 | 4297 | 239 | 644 | 519 | 123 | 11 | 695 |
+| 2026Q3 | 1 | 315 | 1573 | 2378 | 4267 | 235 | 645 | 519 | 119 | 17 | 694 |
 
 
 ## Specialists by top family, 2026Q3
@@ -23,7 +23,7 @@ Parameters (starting values, not tuned): MAIN_COVERAGE 0.6, MAIN_MAX 3, MAIN_MIN
 | top_family | banks_with_this_top_family | specialists | with_dominant_line | also_fee_based | median_top_share_of_specialists |
 |---|---|---|---|---|---|
 | Residential | 1092 | 215 | 214 | 9 | 0.595 |
-| Securities | 1123 | 187 | 123 | 32 | 0.584 |
+| Securities | 1123 | 187 | 123 | 31 | 0.584 |
 | Liquidity | 194 | 71 | 71 | 26 | 0.787 |
 | Commercial real estate | 866 | 62 | 42 | 0 | 0.576 |
 | Agriculture | 456 | 55 | 24 | 0 | 0.570 |
@@ -69,7 +69,7 @@ Parameters (starting values, not tuned): MAIN_COVERAGE 0.6, MAIN_MAX 3, MAIN_MIN
 |---|---|---|---|---|
 | r_fid | 85 | 58 | 0.935 | 66415.000 |
 | r_mtg | 32 | 11 | 0.584 | 587047.500 |
-| r_svc | 3 | 2 | 0.594 | 483282.000 |
+| r_svc | 2 | 1 | 0.559 | 345745.000 |
 
 
 ## Specialists and fee-based banks by size class, 2026Q3
@@ -78,7 +78,7 @@ Parameters (starting values, not tuned): MAIN_COVERAGE 0.6, MAIN_MAX 3, MAIN_MIN
 |---|---|---|---|---|---|
 | <100M | 568 | 183 | 50 | 196 | 0.345 |
 | 100M-1B | 2646 | 341 | 43 | 359 | 0.136 |
-| 1B-10B | 896 | 103 | 23 | 117 | 0.131 |
+| 1B-10B | 896 | 103 | 22 | 117 | 0.131 |
 | 10B-100B | 124 | 14 | 1 | 15 | 0.121 |
 | >=100B | 33 | 4 | 3 | 7 | 0.212 |
 
@@ -101,7 +101,7 @@ Parameters (starting values, not tuned): MAIN_COVERAGE 0.6, MAIN_MAX 3, MAIN_MIN
 | flagged_as | banks | credit_card | agricultural | mortgage | commercial | consumer | bankers_bank | trust |
 |---|---|---|---|---|---|---|---|---|
 | specialist: Residential | 206 | 0 | 0 | 184 | 22 | 0 | 0 | 0 |
-| specialist: Securities | 155 | 0 | 46 | 22 | 10 | 0 | 0 | 0 |
+| specialist: Securities | 156 | 0 | 46 | 22 | 10 | 0 | 0 | 0 |
 | fee-based: r_fid | 85 | 0 | 0 | 7 | 3 | 1 | 0 | 82 |
 | specialist: Commercial real estate | 62 | 0 | 0 | 0 | 62 | 0 | 0 | 0 |
 | specialist: Agriculture | 55 | 0 | 55 | 0 | 0 | 0 | 0 | 0 |
@@ -109,7 +109,7 @@ Parameters (starting values, not tuned): MAIN_COVERAGE 0.6, MAIN_MAX 3, MAIN_MIN
 | fee-based: r_mtg | 32 | 1 | 2 | 7 | 17 | 0 | 0 | 0 |
 | specialist: Business | 32 | 0 | 0 | 0 | 32 | 0 | 0 | 0 |
 | specialist: Consumer | 17 | 7 | 0 | 0 | 1 | 9 | 0 | 0 |
-| fee-based: r_svc | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| fee-based: r_svc | 2 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | specialist: Financial and other lending | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 
@@ -118,15 +118,15 @@ Parameters (starting values, not tuned): MAIN_COVERAGE 0.6, MAIN_MAX 3, MAIN_MIN
 | group | banks | p10 | median | in_band_fewer_than_min | any_size_median | any_size_fewer_than_min |
 |---|---|---|---|---|---|---|
 | diversified | 3573 | 36.000 | 190.000 | 146 | 819.000 | 24 |
-| specialist | 574 | 4.000 | 58.000 | 104 | 318.500 | 24 |
-| fee_based | 120 | 2.000 | 13.000 | 39 | 80.000 | 2 |
+| specialist | 575 | 4.000 | 58.000 | 105 | 318.000 | 24 |
+| fee_based | 119 | 2.800 | 13.000 | 38 | 80.000 | 2 |
 
 By flag:
 
 | flagged_as | banks | p10 | median | in_band_fewer_than_min | any_size_median | any_size_fewer_than_min |
 |---|---|---|---|---|---|---|
 | specialist: Residential | 206 | 24.500 | 141.000 | 10 | 569.500 | 0 |
-| specialist: Securities | 155 | 5.000 | 36.000 | 29 | 156.000 | 1 |
+| specialist: Securities | 156 | 5.000 | 36.000 | 30 | 154.500 | 1 |
 | fee-based: r_fid | 85 | 4.000 | 15.000 | 21 | 80.000 | 0 |
 | specialist: Commercial real estate | 62 | 4.000 | 59.500 | 14 | 283.500 | 3 |
 | specialist: Agriculture | 55 | 11.000 | 63.000 | 6 | 194.000 | 1 |
@@ -134,7 +134,7 @@ By flag:
 | fee-based: r_mtg | 32 | 2.300 | 10.000 | 15 | 43.500 | 0 |
 | specialist: Business | 32 | 2.200 | 15.000 | 11 | 104.000 | 3 |
 | specialist: Consumer | 17 | 0.000 | 1.000 | 17 | 8.000 | 12 |
-| fee-based: r_svc | 3 | 0.400 | 2.000 | 3 | 6.000 | 2 |
+| fee-based: r_svc | 2 | 2.000 | 2.000 | 2 | 7.000 | 2 |
 | specialist: Financial and other lending | 2 | 0.000 | 0.000 | 2 | 0.000 | 2 |
 
 By size class:
@@ -142,8 +142,8 @@ By size class:
 | size_class | banks | p10 | median | in_band_fewer_than_min | any_size_median | any_size_fewer_than_min |
 |---|---|---|---|---|---|---|
 | <100M | 568 | 8.000 | 43.000 | 65 | 328.000 | 3 |
-| 100M-1B | 2646 | 57.000 | 212.500 | 70 | 692.000 | 13 |
-| 1B-10B | 896 | 11.000 | 162.000 | 80 | 924.500 | 16 |
+| 100M-1B | 2646 | 57.000 | 212.500 | 70 | 692.000 | 14 |
+| 1B-10B | 896 | 11.000 | 162.000 | 80 | 924.500 | 15 |
 | 10B-100B | 124 | 1.000 | 25.000 | 44 | 1033.000 | 8 |
 | >=100B | 33 | 0.000 | 2.000 | 30 | 51.000 | 10 |
 
@@ -152,13 +152,13 @@ By size class:
 
 | from | to | quarters_apart | banks_in_both | specialist_changed | top_family_changed | group_changed | dominant_line_changed | fee_based_changed | main_family_set_changed | specialists_at_start | of_which_still_specialist | became_specialist | stopped_being_specialist |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2025Q3 | 2025Q4 | 1 | 4393 | 0.010 | 0.028 | 0.010 | 0.009 | 0.003 | 0.078 | 655 | 0.962 | 21 | 25 |
+| 2025Q3 | 2025Q4 | 1 | 4393 | 0.010 | 0.028 | 0.010 | 0.009 | 0.002 | 0.078 | 655 | 0.962 | 21 | 25 |
 | 2025Q4 | 2026Q1 | 1 | 4332 | 0.011 | 0.031 | 0.012 | 0.010 | 0.002 | 0.076 | 647 | 0.961 | 22 | 25 |
 | 2026Q1 | 2026Q2 | 1 | 4292 | 0.011 | 0.032 | 0.011 | 0.012 | 0.001 | 0.072 | 639 | 0.962 | 25 | 24 |
 | 2026Q2 | 2026Q3 | 1 | 4261 | 0.011 | 0.027 | 0.011 | 0.011 | 0.001 | 0.070 | 640 | 0.964 | 22 | 23 |
-| 2023Q3 | 2024Q3 | 4 | 4567 | 0.045 | 0.118 | 0.047 | 0.036 | 0.006 | 0.235 | 733 | 0.840 | 89 | 117 |
+| 2023Q3 | 2024Q3 | 4 | 4567 | 0.045 | 0.118 | 0.047 | 0.036 | 0.007 | 0.235 | 733 | 0.840 | 89 | 117 |
 | 2024Q3 | 2025Q3 | 4 | 4426 | 0.035 | 0.104 | 0.038 | 0.032 | 0.005 | 0.231 | 678 | 0.869 | 68 | 89 |
-| 2025Q3 | 2026Q3 | 4 | 4252 | 0.036 | 0.101 | 0.037 | 0.034 | 0.006 | 0.223 | 635 | 0.877 | 73 | 78 |
+| 2025Q3 | 2026Q3 | 4 | 4252 | 0.036 | 0.101 | 0.036 | 0.034 | 0.005 | 0.223 | 635 | 0.877 | 73 | 78 |
 
 
 ## Banks within 5 points of a threshold, 2026Q3
@@ -303,10 +303,9 @@ By size class:
 | 16247 | NEIGHBORS BANK | 119478 | Residential | 0.600 | a_res_closed | r_mtg | 0.948 | mortgage | 2 | 24 |
 | 24038 | BRAZOS NATIONAL BANK | 26661 | Residential | 0.558 | a_res_closed | r_mtg | 0.645 |  | 0 | 38 |
 | 34331 | DSRM NATIONAL BANK | 4477 | Securities | 0.809 | a_sec_other | r_mtg | 0.828 |  | 0 | 31 |
-| 12013 | UNION COUNTY SAVINGS BANK | 1410943 | Securities | 0.681 | a_sec_other | r_svc | 0.711 |  | 0 | 5 |
-| 16416 | FSNB, NATIONAL ASSOCIATION | 483282 | Securities | 0.553 | a_sec_muni | r_svc | 0.594 |  | 2 | 6 |
+| 16416 | FSNB, NATIONAL ASSOCIATION | 483282 | Securities | 0.553 | a_sec_muni | r_svc | 0.594 |  | 2 | 5 |
 
-71 banks in all; the 58 on `r_fid` are in the CSV.
+70 banks in all; the 58 on `r_fid` are in the CSV.
 
 
 ## Review: specialists gated on more than one family, 2026Q3
@@ -365,6 +364,7 @@ By size class:
 |---|---|---|---|---|---|---|
 | 59378 | EREBOR BANK, N.A. | 8674257 | specialist | Liquidity | 0.854 | Liquidity |
 | 91403 | BITGO BANK & TRUST, NATIONAL ASSOCIATION | 4508959 | specialist | Securities | 0.722 | Securities |
+| 12013 | UNION COUNTY SAVINGS BANK | 1410943 | specialist | Securities | 0.681 | Securities |
 | 91406 | FIDELITY DIGITAL ASSETS, NATIONAL ASSOCIATION | 224189 | specialist | Liquidity | 0.800 | Liquidity |
 | 59369 | LIBERTY BANK OF NEW JERSEY | 141627 | specialist | Liquidity | 0.874 | Liquidity |
 | 18342 | BOSTON TRUST WALDEN, NATIONAL ASSOCIATION | 105108 | diversified | Securities | 0.324 | Securities |
