@@ -5,3 +5,7 @@ pyreadstat
 pytest
 pyyaml
 requests
+# analysis/ reviews only
+matplotlib
+scikit-learn
+scipy

@@ -36,7 +36,7 @@ This page is the reviewed summary. All parameters are at their starting values; 
 - **The largest diversified banks also run short**, and the rules give them no ladder: 23 of the 26
   diversified banks above $100 billion have fewer than ten gate-passing banks in the fixed size
   band (section 7).
-- 54 tests pass: 32 from Stages 0 and 1, one new Stage 1 test for the flooring rule, 21 for Stage 2.
+- 59 tests pass: 18 for Stage 0, 17 for Stage 1 and 24 for Stage 2.
 
 ## 2. What was built
 
@@ -299,7 +299,7 @@ section 3 is the first thing to check.
   Stage 4's coverage measure will count it.
 - **Specialists gated on several families.** American Express and Capital One get one and three
   gate-passing banks. Stage 3 builds this as written.
-- Stage 3: the 16 banks without a revenue mix stay in M0, M1 and M2 and out of M3 and M4. M0 uses
+- Stage 3: the 17 banks without a revenue mix stay in M0, M1 and M2 and out of M3 and M4. M0 uses
   loans ÷ total assets. Whether a fee-based bank climbs the size ladder is still open; my reading of
   Rule 5 is that it does, since it is a specialist.
 - Stage 4: the 2024Q4 definition change is named beside the year-over-year stability figures.
@@ -314,6 +314,6 @@ section 3 is the first thing to check.
 | `config/specialty_classes.csv` | New column `expected_main` |
 | `outputs/2026Q3_v2/stage2/summary.md` | Full tables; CSVs beside it |
 | `outputs/2026Q3_v2/stage2/specialists_2026Q3.csv` | The list to review |
-| `tests/test_stage2.py` | 21 tests |
+| `tests/test_stage2.py` | 24 tests |
 
-`python run_all.py` runs Stages 0 to 2 in about two minutes. `pytest` runs the 54 tests.
+`python run_all.py` runs Stages 0 to 2 in about two minutes. `pytest` runs the 59 tests.
