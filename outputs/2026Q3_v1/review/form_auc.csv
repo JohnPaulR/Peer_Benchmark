@@ -1,0 +1,3 @@
+model,banks,on_041,cv_auc
+size only,3391,645,0.6402
+size + business mix,3391,645,0.6518

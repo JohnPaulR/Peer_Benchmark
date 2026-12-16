@@ -1,0 +1,9 @@
+outcome,model,banks,cv_r2
+roa_pretax,size + category,4148,0.0786
+roa_pretax,size + category + form,4148,0.0779
+roa_pretax,"gradient boosting, log assets + mix",4148,0.3417
+roa_pretax,"gradient boosting, log assets + mix + form",4148,0.3411
+efficiency_ratio,size + category,4148,0.0983
+efficiency_ratio,size + category + form,4148,0.0990
+efficiency_ratio,"gradient boosting, log assets + mix",4148,0.3992
+efficiency_ratio,"gradient boosting, log assets + mix + form",4148,0.3997
