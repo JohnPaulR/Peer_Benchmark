@@ -1,0 +1,73 @@
+outcome,scale,banks,model,parameters,cv_r2
+roa_pretax,winsorized,all banks,size class only,5,0.0007612132619518874
+roa_pretax,winsorized,all banks,size + group (3),7,0.2504337023602867
+roa_pretax,winsorized,all banks,"size + category (rule, specialists by family)",16,0.35425623940786544
+roa_pretax,winsorized,all banks,"size + fine category (rule, every bank by top family)",23,0.35492508803118317
+roa_pretax,winsorized,all banks,size + FDIC group (SPECGRP),13,0.0974114486457267
+roa_pretax,winsorized,all banks,"size + k-means clusters, as many as the categories",16,0.1831826696257396
+roa_pretax,winsorized,all banks,"size + k-means clusters, as many as the fine categories",23,0.23705793119312668
+roa_pretax,winsorized,all banks,"gradient boosting on log assets + full asset, funding and revenue mix",42,0.5088383710826716
+roa_pretax,winsorized,all banks,gradient boosting on log assets + asset mix only,24,0.2647556514892585
+roa_pretax,winsorized,excluding fee-based banks,size class only,5,0.025223775619705235
+roa_pretax,winsorized,excluding fee-based banks,size + group (3),7,0.027247394644185352
+roa_pretax,winsorized,excluding fee-based banks,"size + category (rule, specialists by family)",16,0.04569975808327098
+roa_pretax,winsorized,excluding fee-based banks,"size + fine category (rule, every bank by top family)",23,0.04837864380615875
+roa_pretax,winsorized,excluding fee-based banks,size + FDIC group (SPECGRP),13,0.05112221793339877
+roa_pretax,winsorized,excluding fee-based banks,"size + k-means clusters, as many as the categories",16,0.0706347092859162
+roa_pretax,winsorized,excluding fee-based banks,"size + k-means clusters, as many as the fine categories",23,0.07379133574880459
+roa_pretax,winsorized,excluding fee-based banks,"gradient boosting on log assets + full asset, funding and revenue mix",42,0.20474378403260995
+roa_pretax,winsorized,excluding fee-based banks,gradient boosting on log assets + asset mix only,24,0.062842569912539
+roa_pretax,normal scores,all banks,size class only,5,0.016004538813661373
+roa_pretax,normal scores,all banks,size + group (3),7,0.07295337345840669
+roa_pretax,normal scores,all banks,"size + category (rule, specialists by family)",16,0.12935910256313088
+roa_pretax,normal scores,all banks,"size + fine category (rule, every bank by top family)",23,0.13730792115615997
+roa_pretax,normal scores,all banks,size + FDIC group (SPECGRP),13,0.06275532317682664
+roa_pretax,normal scores,all banks,"size + k-means clusters, as many as the categories",16,0.11283826087821192
+roa_pretax,normal scores,all banks,"size + k-means clusters, as many as the fine categories",23,0.13656221736008445
+roa_pretax,normal scores,all banks,"gradient boosting on log assets + full asset, funding and revenue mix",42,0.3714858805334743
+roa_pretax,normal scores,all banks,gradient boosting on log assets + asset mix only,24,0.20020920169404388
+roa_pretax,normal scores,excluding fee-based banks,size class only,5,0.0362311113434145
+roa_pretax,normal scores,excluding fee-based banks,size + group (3),7,0.044502726611706955
+roa_pretax,normal scores,excluding fee-based banks,"size + category (rule, specialists by family)",16,0.08108346028581992
+roa_pretax,normal scores,excluding fee-based banks,"size + fine category (rule, every bank by top family)",23,0.09114712826801896
+roa_pretax,normal scores,excluding fee-based banks,size + FDIC group (SPECGRP),13,0.08319311643243776
+roa_pretax,normal scores,excluding fee-based banks,"size + k-means clusters, as many as the categories",16,0.11448302629651086
+roa_pretax,normal scores,excluding fee-based banks,"size + k-means clusters, as many as the fine categories",23,0.12610642280986029
+roa_pretax,normal scores,excluding fee-based banks,"gradient boosting on log assets + full asset, funding and revenue mix",42,0.3498064098565452
+roa_pretax,normal scores,excluding fee-based banks,gradient boosting on log assets + asset mix only,24,0.21956763262081191
+efficiency_ratio,winsorized,all banks,size class only,5,0.07217555307948453
+efficiency_ratio,winsorized,all banks,size + group (3),7,0.08152414512640083
+efficiency_ratio,winsorized,all banks,"size + category (rule, specialists by family)",16,0.11851347629025999
+efficiency_ratio,winsorized,all banks,"size + fine category (rule, every bank by top family)",23,0.13801897417544573
+efficiency_ratio,winsorized,all banks,size + FDIC group (SPECGRP),13,0.1304930332541956
+efficiency_ratio,winsorized,all banks,"size + k-means clusters, as many as the categories",16,0.15410043261402184
+efficiency_ratio,winsorized,all banks,"size + k-means clusters, as many as the fine categories",23,0.15623539812793197
+efficiency_ratio,winsorized,all banks,"gradient boosting on log assets + full asset, funding and revenue mix",42,0.39569926271232114
+efficiency_ratio,winsorized,all banks,gradient boosting on log assets + asset mix only,24,0.29459809261297565
+efficiency_ratio,winsorized,excluding fee-based banks,size class only,5,0.0714755932219483
+efficiency_ratio,winsorized,excluding fee-based banks,size + group (3),7,0.07779129432346543
+efficiency_ratio,winsorized,excluding fee-based banks,"size + category (rule, specialists by family)",16,0.11138847853483391
+efficiency_ratio,winsorized,excluding fee-based banks,"size + fine category (rule, every bank by top family)",23,0.13130209240027824
+efficiency_ratio,winsorized,excluding fee-based banks,size + FDIC group (SPECGRP),13,0.13301879646546277
+efficiency_ratio,winsorized,excluding fee-based banks,"size + k-means clusters, as many as the categories",16,0.16253312709541246
+efficiency_ratio,winsorized,excluding fee-based banks,"size + k-means clusters, as many as the fine categories",23,0.16373785829412157
+efficiency_ratio,winsorized,excluding fee-based banks,"gradient boosting on log assets + full asset, funding and revenue mix",42,0.39562435373489413
+efficiency_ratio,winsorized,excluding fee-based banks,gradient boosting on log assets + asset mix only,24,0.3090725093270973
+efficiency_ratio,normal scores,all banks,size class only,5,0.06291469059686527
+efficiency_ratio,normal scores,all banks,size + group (3),7,0.06701428190781222
+efficiency_ratio,normal scores,all banks,"size + category (rule, specialists by family)",16,0.1043214551273538
+efficiency_ratio,normal scores,all banks,"size + fine category (rule, every bank by top family)",23,0.127861105935549
+efficiency_ratio,normal scores,all banks,size + FDIC group (SPECGRP),13,0.12033323575243815
+efficiency_ratio,normal scores,all banks,"size + k-means clusters, as many as the categories",16,0.1429163648104681
+efficiency_ratio,normal scores,all banks,"size + k-means clusters, as many as the fine categories",23,0.15120724184792422
+efficiency_ratio,normal scores,all banks,"gradient boosting on log assets + full asset, funding and revenue mix",42,0.4138864696330974
+efficiency_ratio,normal scores,all banks,gradient boosting on log assets + asset mix only,24,0.30470799804528437
+efficiency_ratio,normal scores,excluding fee-based banks,size class only,5,0.062047199339159254
+efficiency_ratio,normal scores,excluding fee-based banks,size + group (3),7,0.06270105070546994
+efficiency_ratio,normal scores,excluding fee-based banks,"size + category (rule, specialists by family)",16,0.09852717372010311
+efficiency_ratio,normal scores,excluding fee-based banks,"size + fine category (rule, every bank by top family)",23,0.12250537705101816
+efficiency_ratio,normal scores,excluding fee-based banks,size + FDIC group (SPECGRP),13,0.1219802395945675
+efficiency_ratio,normal scores,excluding fee-based banks,"size + k-means clusters, as many as the categories",16,0.14832912808484056
+efficiency_ratio,normal scores,excluding fee-based banks,"size + k-means clusters, as many as the fine categories",23,0.15459962071748623
+efficiency_ratio,normal scores,excluding fee-based banks,"gradient boosting on log assets + full asset, funding and revenue mix",42,0.4028269600191917
+efficiency_ratio,normal scores,excluding fee-based banks,gradient boosting on log assets + asset mix only,24,0.31346165147364824

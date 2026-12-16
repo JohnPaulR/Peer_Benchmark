@@ -1,0 +1,168 @@
+cert,name,assets,category,signal,value,label_reflects_it
+628,"JPMORGAN CHASE BANK, NATIONAL ASSOCIATION",4174631000,Diversified,fiduciary and custody assets above 10x total assets,11.196068284327232,False
+7213,"CITIBANK, NATIONAL ASSOCIATION",2018870000,Diversified,fiduciary and custody assets above 10x total assets,14.918564001141341,False
+14,STATE STREET BANK AND TRUST COMPANY,397448000,Fee: r_fid,fiduciary and custody assets above 10x total assets,156.930514776215,True
+639,THE BANK OF NEW YORK MELLON,392893000,Fee: r_fid,fiduciary and custody assets above 10x total assets,116.15705897946702,True
+913,THE NORTHERN TRUST COMPANY,165993977,Fee: r_fid,fiduciary and custody assets above 10x total assets,84.64530640636207,True
+7946,"BNY MELLON, NATIONAL ASSOCIATION",30072000,Fee: r_fid,fiduciary and custody assets above 10x total assets,10.300137253024355,True
+57358,STIFEL BANK,16520466,Diversified,fiduciary and custody assets above 10x total assets,11.982987008626774,False
+59108,CHARLES SCHWAB TRUST BANK,10343513,Spec: Securities,fiduciary and custody assets above 10x total assets,54.4601313151361,False
+34507,PRINCIPAL BANK,9696080,Spec: Securities,fiduciary and custody assets above 10x total assets,67.20921226952585,False
+90544,THE DEPOSITORY TRUST COMPANY,5732258,Fee: r_fid,fiduciary and custody assets above 10x total assets,34424.32027327212,True
+21868,"BESSEMER TRUST COMPANY, NATIONAL ASSOCIATION",4902605,Fee: r_fid,fiduciary and custody assets above 10x total assets,15.937083286502117,True
+32961,"BLACKROCK INSTITUTIONAL TRUST COMPANY, NATIONAL ASSOCIATION",4694534,Fee: r_fid,fiduciary and custody assets above 10x total assets,573.86602604092,True
+27054,SUMITOMO MITSUI TRUST BANK (U.S.A.) LIMITED,4238223,Fee: r_fid,fiduciary and custody assets above 10x total assets,106.1234597315285,True
+34588,"U.S. BANK TRUST COMPANY, NATIONAL ASSOCIATION",3390152,Fee: r_fid,fiduciary and custody assets above 10x total assets,439.51569696639353,True
+20015,BESSEMER TRUST COMPANY,2058330,Fee: r_fid,fiduciary and custody assets above 10x total assets,23.10674335734343,True
+59276,ANCHORAGE DIGITAL BANK NATIONAL ASSOCIATION,1984309,Fee: r_fid,fiduciary and custody assets above 10x total assets,59.33490191168497,True
+903,AMALGAMATED BANK OF CHICAGO,1464150,Diversified,fiduciary and custody assets above 10x total assets,14.763768304450954,False
+23472,"THE BANK OF NEW YORK MELLON TRUST COMPANY, NATIONAL ASSOCIATION",1383600,Fee: r_fid,fiduciary and custody assets above 10x total assets,470.1228088089377,True
+34629,"COMPUTERSHARE TRUST COMPANY, NATIONAL ASSOCIATION",1132678,Fee: r_fid,fiduciary and custody assets above 10x total assets,316.9636235162656,True
+57047,U.S. BANK TRUST NATIONAL ASSOCIATION,971544,Spec: Liquidity,fiduciary and custody assets above 10x total assets,13.245190790852629,False
+34069,"WILMINGTON TRUST, NATIONAL ASSOCIATION",787711,Fee: r_fid,fiduciary and custody assets above 10x total assets,295.5699852096082,True
+57295,AMG NATIONAL TRUST BANK,713344,Fee: r_fid,fiduciary and custody assets above 10x total assets,12.525841395625648,True
+5335,WOODTRUST BANK,713111,Diversified,fiduciary and custody assets above 10x total assets,11.179164057017378,False
+26732,DEUTSCHE BANK NATIONAL TRUST COMPANY,617998,Fee: r_fid,fiduciary and custody assets above 10x total assets,12.921140291724017,True
+57093,NORTHWESTERN MUTUAL WEALTH MANAGEMENT,616716,Fee: r_fid,fiduciary and custody assets above 10x total assets,717.2457304727967,True
+10159,FIRST STATE BANK AND TRUST,478706,Diversified,fiduciary and custody assets above 10x total assets,15.673009868768624,False
+91325,CIBC NATIONAL TRUST COMPANY,424734,Fee: r_fid,fiduciary and custody assets above 10x total assets,113.12263367233913,True
+35164,CAPITAL BANK AND TRUST COMPANY,319051,Fee: r_fid,fiduciary and custody assets above 10x total assets,2917.921846022036,True
+59043,"STIFEL TRUST COMPANY DELAWARE, NATIONAL ASSOCIATION",301688,Spec: Securities,fiduciary and custody assets above 10x total assets,10.93605768289511,False
+22242,UNION BANK AND TRUST COMPANY,292502,Diversified,fiduciary and custody assets above 10x total assets,52.90175573411737,False
+24867,BNY MELLON TRUST OF DELAWARE,256418,Fee: r_fid,fiduciary and custody assets above 10x total assets,308.1491396662823,True
+34465,"WELLS FARGO DELAWARE TRUST COMPANY, NATIONAL ASSOCIATION",244659,Spec: Liquidity,fiduciary and custody assets above 10x total assets,14.74390397819063,False
+35317,"GLENMEDE TRUST COMPANY, NATIONAL ASSOCIATION",225526,Fee: r_fid,fiduciary and custody assets above 10x total assets,241.78889586250182,True
+35388,SEI PRIVATE TRUST COMPANY,220838,Fee: r_fid,fiduciary and custody assets above 10x total assets,5081.888713486637,True
+57304,"VANGUARD NATIONAL TRUST COMPANY, NATIONAL ASSOCIATION",205567,Fee: r_fid,fiduciary and custody assets above 10x total assets,921.9185408967478,True
+34813,U.S. BANK TRUST NATIONAL ASSOCIATION SD,196216,Fee: r_fid,fiduciary and custody assets above 10x total assets,64.20202069398445,True
+26189,THE HAVERFORD TRUST COMPANY,195460,Fee: r_fid,fiduciary and custody assets above 10x total assets,93.85039537381057,True
+34056,"DEUTSCHE BANK TRUST COMPANY, NATIONAL ASSOCIATION",174301,Fee: r_fid,fiduciary and custody assets above 10x total assets,63.07017935192163,True
+59344,"TIAA TRUST, NATIONAL ASSOCIATION",168685,Fee: r_fid,fiduciary and custody assets above 10x total assets,1579.3874297893844,True
+33962,"SYNOVUS TRUST COMPANY, NATIONAL ASSOCIATION",166049,Fee: r_fid,fiduciary and custody assets above 10x total assets,139.68254852240682,True
+28390,EDWARD JONES TRUST COMPANY,164682,Fee: r_fid,fiduciary and custody assets above 10x total assets,5971.844615486696,True
+34710,"NATIONWIDE TRUST COMPANY, FSB",154295,Fee: r_fid,fiduciary and custody assets above 10x total assets,635.1814678987045,True
+57337,"GOLDMAN SACHS TRUST COMPANY, NATIONAL ASSOCIATION, THE",153905,Fee: r_fid,fiduciary and custody assets above 10x total assets,533.9178545367848,True
+26392,DEUTSCHE BANK TRUST COMPANY DELAWARE,143761,Fee: r_fid,fiduciary and custody assets above 10x total assets,45.87349406179158,True
+35063,"WINTRUST PRIVATE TRUST COMPANY, NATIONAL ASSOCIATION",141444,Fee: r_fid,fiduciary and custody assets above 10x total assets,104.33078891666851,True
+23741,"WELLINGTON TRUST COMPANY, NATIONAL ASSOCIATION",113416,Fee: r_fid,fiduciary and custody assets above 10x total assets,863.0648383812675,True
+18342,"BOSTON TRUST WALDEN, NATIONAL ASSOCIATION",105108,Diversified,fiduciary and custody assets above 10x total assets,147.77818759575555,False
+33879,"RAYMOND JAMES TRUST, NATIONAL ASSOCIATION",91313,Fee: r_fid,fiduciary and custody assets above 10x total assets,134.56963699231494,True
+35394,"MASSMUTUAL PRIVATE WEALTH & TRUST, FSB",85277,Fee: r_fid,fiduciary and custody assets above 10x total assets,66.08221920745717,True
+27102,"ASSOCIATED TRUST COMPANY, NATIONAL ASSOCIATION",81410,Fee: r_fid,fiduciary and custody assets above 10x total assets,356.23668452899045,True
+35206,"FIDELITY PERSONAL TRUST COMPANY, FSB",78024,Fee: r_fid,fiduciary and custody assets above 10x total assets,1981.9139292752184,True
+57288,"WESTERN ALLIANCE TRUST COMPANY, NATIONAL ASSOCIATION",67551,Diversified,fiduciary and custody assets above 10x total assets,280.28143381080895,False
+24938,"STATE STREET BANK AND TRUST COMPANY, NATIONAL ASSOCIATION",66415,Fee: r_fid,fiduciary and custody assets above 10x total assets,7757.829440405303,True
+58188,"HSBC TRUST COMPANY (DELAWARE), NATIONAL ASSOCIATION",57591,Fee: r_fid,fiduciary and custody assets above 10x total assets,16.3276754075124,True
+59194,"ADP TRUST COMPANY, NATIONAL ASSOCIATION",54034,Fee: r_fid,fiduciary and custody assets above 10x total assets,1917.9315831837039,True
+57793,FIRST NATIONAL TRUST COMPANY,53155,Fee: r_fid,fiduciary and custody assets above 10x total assets,191.0125340599455,True
+34935,GREENLEAF TRUST NATIONAL ASSOCIATION,50448,Fee: r_fid,fiduciary and custody assets above 10x total assets,425.7185697247036,True
+58011,"BESSEMER TRUST COMPANY OF DELAWARE, NATIONAL ASSOCIATION",47101,Fee: r_fid,fiduciary and custody assets above 10x total assets,3875.2758942872397,True
+35602,COUNTRY TRUST BANK,44745,Fee: r_fid,fiduciary and custody assets above 10x total assets,709.0422162190794,True
+23826,2UNIFI BANK,39500,Fee: r_fid,fiduciary and custody assets above 10x total assets,33.82265972115827,True
+57380,"LEGACY TRUST COMPANY, N.A.",38218,Fee: r_fid,fiduciary and custody assets above 10x total assets,135.9597557519388,True
+34057,"THE PRIVATE TRUST COMPANY, NATIONAL ASSOCIATION",37066,Fee: r_fid,fiduciary and custody assets above 10x total assets,26153.093513637406,True
+59337,DAYFORCE NATIONAL TRUST BANK,35619,Fee: r_fid,fiduciary and custody assets above 10x total assets,298.55594689785966,True
+59046,NEUBERGER BERMAN TRUST COMPANY NATIONAL ASSOCIATION,33883,Fee: r_fid,fiduciary and custody assets above 10x total assets,896.7698444223767,True
+57470,MEMBERS TRUST COMPANY,33782,Fee: r_fid,fiduciary and custody assets above 10x total assets,116.05572773352642,True
+35075,THE PHILADELPHIA TRUST COMPANY,28424,Fee: r_fid,fiduciary and custody assets above 10x total assets,87.45630542937486,True
+25677,"CITICORP TRUST DELAWARE, NATIONAL ASSOCIATION",23748,Fee: r_fid,fiduciary and custody assets above 10x total assets,35.00892136127668,True
+57418,"PLANTE MORAN TRUST, NATIONAL ASSOCIATION",23578,Fee: r_fid,fiduciary and custody assets above 10x total assets,244.20384199412885,True
+59255,"CHILTON TRUST COMPANY, NATIONAL ASSOCIATION",22750,Fee: r_fid,fiduciary and custody assets above 10x total assets,135.18159626868925,True
+57160,NATIONAL ADVISORS TRUST COMPANY,22028,Fee: r_fid,fiduciary and custody assets above 10x total assets,353.26248781016363,True
+59363,PAYCOM NATIONAL TRUST BANK,21552,Fee: r_fid,fiduciary and custody assets above 10x total assets,301.2454208139466,True
+57109,EVERENCE TRUST COMPANY,21025,Fee: r_fid,fiduciary and custody assets above 10x total assets,347.2450622806414,True
+27479,"FIRST FINANCIAL TRUST, NATIONAL ASSOCIATION",19730,Fee: r_fid,fiduciary and custody assets above 10x total assets,35.63275474124076,True
+25824,"BROWN BROTHERS HARRIMAN TRUST COMPANY, NATIONAL ASSOCIATION",18137,Fee: r_fid,fiduciary and custody assets above 10x total assets,723.5060099858226,True
+57405,"CETERA TRUST COMPANY, NATIONAL ASSOCIATION",17875,Fee: r_fid,fiduciary and custody assets above 10x total assets,201.91720734209505,True
+59321,"HIGHTOWER TRUST COMPANY, NATIONAL ASSOCIATION",17809,Fee: r_fid,fiduciary and custody assets above 10x total assets,123.82852798738597,True
+59025,"BROWN BROTHERS HARRIMAN TRUST COMPANY OF DELAWARE, N.A.",17545,Fee: r_fid,fiduciary and custody assets above 10x total assets,540.8532057911065,True
+59349,"INSPIRE TRUST COMPANY, NATIONAL ASSOCIATION",16825,Fee: r_fid,fiduciary and custody assets above 10x total assets,96.73559568697493,True
+58927,"EVERCORE TRUST COMPANY, NATIONAL ASSOCIATION",16007,Fee: r_fid,fiduciary and custody assets above 10x total assets,536.2581264066708,True
+34799,THRIVENT TRUST COMPANY,15772,Fee: r_fid,fiduciary and custody assets above 10x total assets,61.75247585279374,True
+26622,"ROCKEFELLER TRUST COMPANY, NATIONAL ASSOCIATION",14510,Fee: r_fid,fiduciary and custody assets above 10x total assets,311.8381369941781,True
+57179,"FIRST COMMUNITY TRUST, NATIONAL ASSOCIATION",14129,Fee: r_fid,fiduciary and custody assets above 10x total assets,101.33276526378187,True
+35510,DAVIDSON TRUST CO.,13744,Fee: r_fid,fiduciary and custody assets above 10x total assets,111.66967466160057,True
+35413,"BESSEMER TRUST COMPANY OF CALIFORNIA, NATIONAL ASSOCIATION",13732,Fee: r_fid,fiduciary and custody assets above 10x total assets,30.264173306117073,True
+59357,THE PREFERRED LEGACY NATIONAL TRUST BANK,12549,Fee: r_fid,fiduciary and custody assets above 10x total assets,138.14917238595075,True
+33239,"THE TRUST COMPANY OF TOLEDO, NATIONAL ASSOCIATION",10970,Fee: r_fid,fiduciary and custody assets above 10x total assets,876.0232300884956,True
+59069,KEY NATIONAL TRUST COMPANY OF DELAWARE,9954,Fee: r_fid,fiduciary and custody assets above 10x total assets,145.65459430413756,True
+34732,"NEW COVENANT TRUST COMPANY, NATIONAL ASSOCIATION",9890,Fee: r_fid,fiduciary and custody assets above 10x total assets,99.97939435336977,True
+57081,SECURITY NATIONAL TRUST CO.,9825,Fee: r_fid,fiduciary and custody assets above 10x total assets,205.2950796950797,True
+59047,NEUBERGER BERMAN TRUST COMPANY OF DELAWARE NATIONAL ASSOCIATION,9458,Fee: r_fid,fiduciary and custody assets above 10x total assets,571.5502958579882,True
+35248,"TOWNE TRUST COMPANY, NATIONAL ASSOCIATION",7451,Fee: r_fid,fiduciary and custody assets above 10x total assets,155.56383554233162,True
+58999,CANANDAIGUA NATIONAL TRUST COMPANY OF FLORIDA,6899,Fee: r_fid,fiduciary and custody assets above 10x total assets,112.7940470475276,True
+59346,"BESSEMER TRUST COMPANY OF NEVADA, NATIONAL ASSOCIATION",6361,Fee: r_fid,fiduciary and custody assets above 10x total assets,70.69623059866963,True
+57150,"WHEATON COLLEGE TRUST COMPANY, NATIONAL ASSOCIATION",4063,Fee: r_fid,fiduciary and custody assets above 10x total assets,163.1067401653721,True
+34065,"UMB BANK AND TRUST, NATIONAL ASSOCIATION",3058,Fee: r_fid,fiduciary and custody assets above 10x total assets,37.217021276595744,True
+6384,"PNC BANK, NATIONAL ASSOCIATION",622196000,Diversified,loans serviced for others above total assets,1.3067937745706808,False
+17534,KEYBANK NATIONAL ASSOCIATION,190145733,Diversified,loans serviced for others above total assets,3.189459601845328,False
+8728,ARVEST BANK,27983159,Diversified,loans serviced for others above total assets,1.154084347837984,False
+8056,MERCHANTS BANK OF INDIANA,20826918,Diversified,loans serviced for others above total assets,1.2920844492390617,False
+19581,BELL BANK,15279507,Diversified,loans serviced for others above total assets,1.0763566455712865,False
+27589,"LAKE FOREST BANK & TRUST COMPANY, NATIONAL ASSOCIATION",9744386,Diversified,loans serviced for others above total assets,1.8830235132516253,False
+57614,FORBRIGHT BANK,9603874,Diversified,loans serviced for others above total assets,1.015466092186461,False
+57134,"LEADER BANK, NATIONAL ASSOCIATION",5441522,Diversified,loans serviced for others above total assets,1.009193141586765,False
+34395,"BARRINGTON BANK & TRUST COMPANY, NATIONAL ASSOCIATION",5075879,Fee: r_mtg,loans serviced for others above total assets,2.57223253305457,True
+31313,FIRST FEDERAL BANK,4506256,Spec: Securities,loans serviced for others above total assets,2.6453193499169134,False
+32612,"NATIONAL COOPERATIVE BANK, N.A.",4252086,Diversified,loans serviced for others above total assets,1.3615998507086968,False
+32296,UNION SAVINGS BANK,4069789,Spec: Residential,loans serviced for others above total assets,2.438622236035413,False
+1213,"CORNERSTONE CAPITAL BANK, SSB",3423321,Fee: r_mtg,loans serviced for others above total assets,13.474176035600713,True
+18734,"NEWTEK BANK, NATIONAL ASSOCIATION",2818850,Spec: Business,loans serviced for others above total assets,1.5785297184341858,False
+25620,"CREDIT ONE BANK, NATIONAL ASSOCIATION",2666772,Fee: r_mtg,loans serviced for others above total assets,5.3294156643540225,True
+15118,GATEWAY FIRST BANK,2001591,Fee: r_mtg,loans serviced for others above total assets,6.907122970556817,True
+19850,WEST GATE BANK,1470015,Diversified,loans serviced for others above total assets,3.4696662618863185,False
+27998,GUARDIAN SAVINGS BANK,1402033,Spec: Residential,loans serviced for others above total assets,1.986755607037926,False
+5033,THE DART BANK,1369891,Diversified,loans serviced for others above total assets,1.5261843259555476,False
+1678,PLAINS COMMERCE BANK,1310015,Fee: r_mtg,loans serviced for others above total assets,1.1120554023842837,True
+14587,UNIVERSITY BANK,1294603,Fee: r_mtg,loans serviced for others above total assets,28.838886045888298,True
+35014,NBKC BANK,1237236,Fee: r_mtg,loans serviced for others above total assets,5.7830229985878665,True
+35214,FIRST RELIANCE BANK,1112093,Diversified,loans serviced for others above total assets,1.0516005833636792,False
+31516,FIRST FEDERAL SAVINGS BANK,700335,Spec: Residential,loans serviced for others above total assets,1.6803301834652709,False
+8850,NORTH SHORE BANK OF COMMERCE,615978,Diversified,loans serviced for others above total assets,1.1392869433182962,False
+58405,"GOLDWATER BANK, N.A.",556323,Diversified,loans serviced for others above total assets,1.1903450888573197,False
+32441,"UNITED MIDWEST SAVINGS BANK, NATIONAL ASSOCIATION",534051,Fee: r_mtg,loans serviced for others above total assets,1.804721474389668,True
+12219,"FIRST STATE BANK OF ST. CHARLES, MISSOURI",533870,Fee: r_mtg,loans serviced for others above total assets,1.0538518620488473,True
+8120,"MAGNOLIA BANK, INCORPORATED",515400,Fee: r_mtg,loans serviced for others above total assets,1.9146038856657193,True
+31361,"COLONIAL SAVINGS, F.A.",489084,Diversified,loans serviced for others above total assets,2.6257110597829367,False
+35585,COMMUNITY FIRST NATIONAL BANK,408619,Diversified,loans serviced for others above total assets,1.0097159476096,False
+16249,DEVON BANK,405777,Diversified,loans serviced for others above total assets,2.34421599974681,False
+13303,BANK OF ENGLAND,321182,Diversified,loans serviced for others above total assets,5.443751511800862,False
+26891,LIBERTY BANK MINNESOTA,288171,Diversified,loans serviced for others above total assets,2.3781180969942888,False
+6646,1ST NATIONAL BANK,242397,Diversified,loans serviced for others above total assets,2.013251186270903,False
+24211,"BANK OF WHITTIER, NATIONAL ASSOCIATION",156960,Diversified,loans serviced for others above total assets,1.749128700577642,False
+13054,"PARK BANK, NATIONAL ASSOCIATION",75162,Spec: Securities,loans serviced for others above total assets,1.3173866809913128,False
+30332,ABBEVILLE BUILDING & LOAN (A STATE-CHARTERED SAVINGS BANK),71344,Diversified,loans serviced for others above total assets,6.871456683031365,False
+30447,RAYNE BUILDING AND LOAN ASSOCIATION,50345,Diversified,loans serviced for others above total assets,1.4081663918765361,False
+33855,CREDIT FIRST NATIONAL ASSOCIATION,39760,Spec: Liquidity,loans serviced for others above total assets,29.773653007941835,False
+59337,DAYFORCE NATIONAL TRUST BANK,35619,Fee: r_fid,loans serviced for others above total assets,1.4570631641041678,False
+58177,SALLIE MAE BANK,28863320,Spec: Consumer,securitized loans outstanding above 25% of assets,0.40156522278221213,False
+8663,FIRSTBANK,17060421,Diversified,securitized loans outstanding above 25% of assets,0.291787147067895,False
+32551,"HAPPEN BANK, NATIONAL ASSOCIATION",13225316,Diversified,securitized loans outstanding above 25% of assets,0.3987953910014525,False
+34294,CFG BANK,6296916,Diversified,securitized loans outstanding above 25% of assets,0.8606163051067759,False
+34395,"BARRINGTON BANK & TRUST COMPANY, NATIONAL ASSOCIATION",5075879,Fee: r_mtg,securitized loans outstanding above 25% of assets,0.9594073617830006,True
+57244,CEDAR RAPIDS BANK AND TRUST COMPANY,3030348,Diversified,securitized loans outstanding above 25% of assets,0.2674266477436105,False
+15118,GATEWAY FIRST BANK,2001591,Fee: r_mtg,securitized loans outstanding above 25% of assets,0.3162552451646904,True
+1678,PLAINS COMMERCE BANK,1310015,Fee: r_mtg,securitized loans outstanding above 25% of assets,0.7092507374477559,True
+35014,NBKC BANK,1237236,Fee: r_mtg,securitized loans outstanding above 25% of assets,2.006117148532658,True
+27211,FIRST COMMUNITY BANK OF TENNESSEE,836675,Diversified,securitized loans outstanding above 25% of assets,0.38860206752178966,False
+35221,FREEDOM BANK,586287,Diversified,securitized loans outstanding above 25% of assets,0.33685778093165103,False
+58148,MILESTONE BANK,341748,Spec: Business,securitized loans outstanding above 25% of assets,0.31881455404944004,False
+9658,"THE CITIZENS STATE BANK OF CHENEY, KANSAS",89271,Diversified,securitized loans outstanding above 25% of assets,0.3049853815887669,False
+2331,PEOPLES BANK AND TRUST COMPANY,62269,Diversified,securitized loans outstanding above 25% of assets,0.4966085044295833,False
+4297,"CAPITAL ONE, NATIONAL ASSOCIATION",661462000,Spec: Consumer,unused card lines above total assets,1.0517641288862047,True
+27471,AMERICAN EXPRESS NATIONAL BANK,212673505,Spec: Consumer,unused card lines above total assets,1.8589176455218772,True
+27314,SYNCHRONY BANK,115966000,Spec: Consumer,unused card lines above total assets,3.9087493849538624,True
+57203,BARCLAYS BANK DELAWARE,42489000,Spec: Consumer,unused card lines above total assets,3.0927036968407675,True
+5452,FIRST NATIONAL BANK OF OMAHA,34657772,Diversified,unused card lines above total assets,1.2575027740123104,False
+33947,"TD BANK USA, NATIONAL ASSOCIATION",31084888,Spec: Securities,unused card lines above total assets,1.4770866490722445,False
+57570,COMENITY CAPITAL BANK,14452664,Spec: Consumer,unused card lines above total assets,4.4244968358489585,True
+27499,COMENITY BANK,7617964,Spec: Consumer,unused card lines above total assets,4.815353785948478,True
+35237,"JOHN DEERE FINANCIAL, F.S.B.",5146307,Spec: Agriculture,unused card lines above total assets,7.684270057138452,False
+3973,FIRST BANK & TRUST,4799292,Diversified,unused card lines above total assets,1.9851338465977575,False
+25620,"CREDIT ONE BANK, NATIONAL ASSOCIATION",2666772,Fee: r_mtg,unused card lines above total assets,4.010962623973316,False
+58224,COLUMN NATIONAL ASSOCIATION,2304965,Diversified,unused card lines above total assets,1.263444130388097,False
+1673,1ST FINANCIAL BANK USA,1394933,Diversified,unused card lines above total assets,1.207363297874053,False
+34535,"TCM BANK, NATIONAL ASSOCIATION",377706,Diversified,unused card lines above total assets,5.876310075694348,False
+33855,CREDIT FIRST NATIONAL ASSOCIATION,39760,Spec: Liquidity,unused card lines above total assets,285.42303982227577,False
+34478,CEDAR HILL NATIONAL BANK,15319,Spec: Securities,unused card lines above total assets,3.4631351288710777,False
+34331,DSRM NATIONAL BANK,4477,Fee: r_mtg,unused card lines above total assets,76.86895717552574,False

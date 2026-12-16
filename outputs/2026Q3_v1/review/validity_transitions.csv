@@ -1,0 +1,13 @@
+category 2025Q3,Diversified,Fee: r_fid,Fee: r_mtg,Fee: r_svc,Spec: Agriculture,Spec: Business,Spec: Commercial real estate,Spec: Consumer,Spec: Financial and other lending,Spec: Liquidity,Spec: Residential,Spec: Securities
+Diversified,3494,1,4,0,8,8,5,2,1,6,12,27
+Fee: r_fid,4,83,0,0,0,0,0,0,0,0,0,0
+Fee: r_mtg,4,0,28,0,0,1,0,0,0,0,0,0
+Fee: r_svc,0,0,0,2,0,0,0,0,0,0,0,0
+Spec: Agriculture,7,0,0,0,47,0,0,0,0,0,0,0
+Spec: Business,4,0,0,0,0,23,0,0,0,0,0,1
+Spec: Commercial real estate,8,0,0,0,0,0,57,0,0,0,0,0
+Spec: Consumer,2,0,0,0,0,0,0,15,0,0,0,0
+Spec: Financial and other lending,0,0,0,0,0,0,0,0,1,0,0,0
+Spec: Liquidity,10,0,0,0,0,0,0,0,0,27,0,1
+Spec: Residential,16,0,0,0,0,0,0,0,0,0,194,0
+Spec: Securities,24,1,0,1,0,0,0,0,0,0,0,123

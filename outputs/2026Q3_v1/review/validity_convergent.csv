@@ -1,0 +1,7 @@
+fdic_group,rule_label,fdic_banks,rule_banks,both,share_of_fdic_flagged,share_of_rule_in_fdic,kappa
+Agricultural,Agriculture,903,55,55,0.06090808416389812,1.0,0.09277775660556375
+Credit card,Consumer (cards),9,8,8,0.8888888888888888,1.0,0.9410594654326956
+Mortgage,Residential,312,215,191,0.6121794871794872,0.8883720930232558,0.7074009635151515
+Consumer,Consumer (not cards),33,11,10,0.30303030303030304,0.9090909090909091,0.4524280565922726
+Commercial,Business/CRE,2399,94,94,0.03918299291371405,1.0,0.03447503042962541
+"Trust class (trust powers, fiduciary income >= 40%)",Fee: r_fid,82,85,82,1.0,0.9647058823529412,0.9816774947076429

@@ -1,0 +1,13 @@
+group,category,banks
+diversified,Diversified,3573
+fee_based,Fee: r_fid,85
+fee_based,Fee: r_mtg,32
+fee_based,Fee: r_svc,3
+specialist,Spec: Residential,206
+specialist,Spec: Securities,155
+specialist,Spec: Commercial real estate,62
+specialist,Spec: Agriculture,55
+specialist,Spec: Liquidity,45
+specialist,Spec: Business,32
+specialist,Spec: Consumer,17
+specialist,Spec: Financial and other lending,2
