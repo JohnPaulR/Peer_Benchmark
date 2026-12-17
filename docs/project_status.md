@@ -20,7 +20,7 @@ catalog. The gate report is `docs/stage3_matching.md`; its seven decisions are i
 | 4. Evaluation | Eleven measures by arm and segment; sensitivity runs | Not started | Evaluation report |
 | 5. Review pack and findings | Charts and peer lists for about 45 banks, blind version, findings memo, Power BI note | Not started | JP and the team review the pack |
 
-93 tests pass. The work is on branch `claude/great-goldberg-jondpr`; no pull request has been opened.
+95 tests pass. The work is on branch `claude/great-goldberg-jondpr`; no pull request has been opened.
 
 ## 2. What has been built
 

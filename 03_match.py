@@ -134,27 +134,76 @@ def hc_at(ev: pd.DataFrame, col: str, stru_q: dict) -> pd.DataFrame:
     return pd.concat(out) if out else pd.DataFrame(index=ev.index, columns=["closed", "acquirer"], dtype=float)
 
 
-def resolve_assets(ev: pd.DataFrame, merg: pd.DataFrame) -> pd.Series:
-    """The absorbed bank's last reported assets. When the record has none (a bridge bank or a deposit
-    insurance national bank, which never file), follow the chain back to the bank that went into it:
-    the latest record, at most CHAIN_DAYS earlier, of a failed-bank resolution (CHAIN_CODES) whose
-    acquirer is this record's closed bank. Any other blank stays blank (never zero, and never the
-    size of a bank absorbed years before)."""
-    prior = merg[(merg["acquirer"] > 0) & merg["code"].isin(CHAIN_CODES)].sort_values("effective")
+def resolve_assets(ev: pd.DataFrame, merg: pd.DataFrame, filers: set) -> pd.Series:
+    """The absorbed bank's last reported assets. A record without them is sized through the chain
+    only when its closed bank never filed a Call Report (a bridge bank or a deposit insurance national
+    bank): its size is the sum of every failed-bank resolution (CHAIN_CODES) into it in the
+    CHAIN_DAYS before, each sized the same way. A blank for a bank that files, or a chain with any
+    unknown link, stays blank: never zero, and never the size of another bank."""
+    prior = merg[(merg["acquirer"] > 0) & merg["code"].isin(CHAIN_CODES)]
+
+    def size(closed, when, depth):
+        if closed in filers or depth == 0:
+            return np.nan
+        links = prior[(prior["acquirer"] == closed) & (prior["effective"] <= when)
+                      & (prior["effective"] >= when - pd.Timedelta(days=CHAIN_DAYS))]
+        if links.empty:
+            return np.nan
+        parts = [r.last_assets if pd.notna(r.last_assets) else size(r.closed, r.effective, depth - 1)
+                 for r in links.itertuples()]
+        return float(np.sum(parts)) if not np.isnan(parts).any() else np.nan
+
     out = ev["last_assets"].copy()
     for i in out.index[out.isna()]:
-        closed, when = ev.at[i, "closed"], ev.at[i, "effective"]
-        for _ in range(CHAIN_DEPTH):
-            r = prior[(prior["acquirer"] == closed) & (prior["effective"] <= when)
-                      & (prior["effective"] >= when - pd.Timedelta(days=CHAIN_DAYS))]
-            if r.empty:
-                break
-            r = r.iloc[-1]
-            if pd.notna(r["last_assets"]):
-                out.at[i] = r["last_assets"]
-                break
-            closed, when = r["closed"], r["effective"]
+        out.at[i] = size(ev.at[i, "closed"], ev.at[i, "effective"], CHAIN_DEPTH)
     return out
+
+
+def held_together(ev: pd.DataFrame, stru_q: dict) -> pd.Series:
+    """Both banks of each event under one holding company in the quarter before the deal and
+    AFFILIATE_HELD quarters earlier. A bank not yet in the structure file that far back (chartered
+    within the year) is taken as held since it first appears: the test then uses the first quarter
+    in which both banks are in the file."""
+    def hc_in(q):
+        if q not in stru_q:
+            stru_q[q] = stru(q)
+        return stru_q[q].drop_duplicates("cert").set_index("cert")["hc"]
+
+    out = pd.Series(False, index=ev.index)
+    for i, r in ev.iterrows():
+        h = hc_in(r["q_before"])
+        if not (r["closed"] in h.index and r["acquirer"] in h.index and h[r["closed"]] > 0
+                and h[r["closed"]] == h[r["acquirer"]]):
+            continue
+        q = r["q_held"]
+        while q != r["q_before"]:
+            h = hc_in(q)
+            if r["closed"] in h.index and r["acquirer"] in h.index:
+                break
+            q = c.quarter_shift(q, 1)
+        h = hc_in(q)
+        out[i] = bool(h[r["closed"]] > 0 and h[r["closed"]] == h[r["acquirer"]])
+    return out
+
+
+def merger_flag(n_absorbed, n_size_unknown, absorbed_assets, assets_year_ago, assets_now):
+    """Materiality of each bank's absorptions. The denominator is the bank's assets a year earlier,
+    or, when that is missing, today's assets less the known absorbed assets (zero or less means the
+    absorbed assets are at least today's, so material). Returns the denominator, the share and the
+    flag: 1 when the known absorptions reach MERGER_MATERIALITY; blank when they do not and a size or
+    the denominator is unknown; 0 otherwise (including no absorption)."""
+    known = np.nan_to_num(np.asarray(absorbed_assets, dtype=float), nan=0.0)
+    before = np.asarray(assets_year_ago, dtype=float)
+    before = np.where(np.isnan(before), np.asarray(assets_now, dtype=float) - known, before)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        share = np.where(np.isnan(before), np.nan,
+                         np.where(before > 0, known / np.where(before > 0, before, 1.0),
+                                  np.where(known > 0, np.inf, np.nan)))
+    share = np.where(n_absorbed > 0, share, 0.0)
+    material = share >= PARAMS["MERGER_MATERIALITY"]
+    unknown = ~material & ((n_size_unknown > 0) | ((n_absorbed > 0) & np.isnan(share)))
+    flag = np.where(material, 1.0, np.where(unknown, np.nan, 0.0))
+    return before, np.where(unknown, np.nan, share), flag
 
 
 def traits(quarters: list[str], bq: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -167,14 +216,15 @@ def traits(quarters: list[str], bq: pd.DataFrame) -> tuple[pd.DataFrame, pd.Data
               & (merg["acquirer"] != merg["closed"]) & merg["effective"].notna()].copy()
     first = pd.Timestamp(c.quarter_end(c.quarter_shift(min(quarters), -look))) + pd.Timedelta(days=1)
     ev = ev[ev["effective"] >= first].copy()
-    ev["last_assets"] = resolve_assets(ev, merg)
+    filers = set(pd.read_parquet(c.PANEL_FILE, columns=["cert"])["cert"].unique())
+    ev["last_assets"] = resolve_assets(ev, merg, filers)
     # holding company of both banks in the quarter before the deal, and AFFILIATE_HELD quarters earlier
     ev["q_before"] = ev["effective"].map(lambda d: c.quarter_shift(f"{d.year}Q{(d.month - 1) // 3 + 1}", -1))
     ev["q_held"] = ev["q_before"].map(lambda q: c.quarter_shift(q, -AFFILIATE_HELD))
-    h1, h0 = hc_at(ev, "q_before", stru_q), hc_at(ev, "q_held", stru_q)
+    h1 = hc_at(ev, "q_before", stru_q)
     ev["hc_closed"], ev["hc_acquirer"] = h1["closed"], h1["acquirer"]
     ev["same_hc"] = (h1["closed"] > 0) & (h1["closed"] == h1["acquirer"])
-    ev["same_hc_held"] = ev["same_hc"] & (h0["closed"] > 0) & (h0["closed"] == h0["acquirer"])
+    ev["same_hc_held"] = held_together(ev, stru_q)
     ev["code_224"] = ev["code"].isin(AFFILIATE_CODES)
     ev["pooling"] = ev["method"] == POOLING
     ev["affiliate"] = ev["same_hc_held"]
@@ -197,19 +247,10 @@ def traits(quarters: list[str], bq: pd.DataFrame) -> tuple[pd.DataFrame, pd.Data
         b["n_absorbed"] = b["n_absorbed"].fillna(0).astype(int)
         b["n_size_unknown"] = b["n_size_unknown"].fillna(0).astype(int)
         b["failed_bank"] = b["failed_bank"].fillna(False).astype(bool)
-        known = b["absorbed_assets"].fillna(0.0)          # the sum of the absorptions whose size is known
         before = assets.reindex(pd.MultiIndex.from_product([b.index, [c.quarter_shift(q, -look)]])).to_numpy()
-        before = np.where(np.isnan(before), b["assets"] - known, before)
-        b["assets_before"] = before
-        # a fallback denominator of zero or less means the absorbed assets are at least today's assets
-        share = np.where(before > 0, known / np.where(before > 0, before, 1.0), np.where(known > 0, np.inf, np.nan))
-        b["absorbed_share"] = np.where(b["n_absorbed"] > 0, share, 0.0)
-        material = b["absorbed_share"] >= PARAMS["MERGER_MATERIALITY"]
-        # material when the known absorptions already pass; unknown when they do not but one is of unknown
-        # size, or the denominator is missing; otherwise not a recent merger
-        unknown = ~material & ((b["n_size_unknown"] > 0) | ((b["n_absorbed"] > 0) & b["absorbed_share"].isna()))
-        b["recent_merger"] = np.where(material, 1.0, np.where(unknown, np.nan, 0.0))
-        b.loc[unknown, "absorbed_share"] = np.nan
+        b["assets_before"], b["absorbed_share"], b["recent_merger"] = merger_flag(
+            b["n_absorbed"].to_numpy(), b["n_size_unknown"].to_numpy(), b["absorbed_assets"].to_numpy(),
+            before, b["assets"].to_numpy())
         s = stru_q[q].drop_duplicates("cert").set_index("cert")["established"].reindex(b.index)
         b["age_years"] = ((end - s).dt.days / 365.25).to_numpy()
         b["new_bank"] = np.where(b["age_years"].isna(), np.nan, (b["age_years"] < PARAMS["NEW_BANK_YEARS"]).astype(float))

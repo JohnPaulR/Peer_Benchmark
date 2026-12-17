@@ -453,17 +453,54 @@ def test_why_this_peer_names_the_lines_that_contribute_most():
 # ----------------------------------------------------------------- recent-merger trait
 def test_bridge_bank_size_is_traced_back_and_unknown_stays_blank():
     t = pd.Timestamp
-    merg = pd.DataFrame([  # failed bank 1 -> deposit insurance bank 2 -> bridge 3 -> buyer 4; record 5 has no size
+    merg = pd.DataFrame([  # failed banks 1 and 11 -> DINB 2 -> bridge 3 -> buyer 4
         dict(code="211", closed=1, acquirer=2, last_assets=500.0, effective=t("2023-03-10")),
+        dict(code="211", closed=11, acquirer=2, last_assets=100.0, effective=t("2023-03-11")),
         dict(code="221", closed=2, acquirer=3, last_assets=np.nan, effective=t("2023-03-13")),
         dict(code="216", closed=3, acquirer=4, last_assets=np.nan, effective=t("2023-03-27")),
-        dict(code="223", closed=5, acquirer=6, last_assets=np.nan, effective=t("2025-06-01")),
-        dict(code="223", closed=7, acquirer=8, last_assets=900.0, effective=t("2019-01-01")),   # 8 absorbed 7 long ago
-        dict(code="223", closed=8, acquirer=9, last_assets=np.nan, effective=t("2024-01-01"))])
-    out = match_stage.resolve_assets(merg, merg)
-    assert out.tolist()[:3] == [500.0, 500.0, 500.0] and np.isnan(out.iloc[3])
-    assert np.isnan(out.iloc[5])          # not sized from the bank it absorbed five years earlier
+        dict(code="223", closed=5, acquirer=6, last_assets=np.nan, effective=t("2025-06-01")),   # no chain
+        dict(code="221", closed=7, acquirer=8, last_assets=50.0, effective=t("2024-01-01")),     # 8 files
+        dict(code="223", closed=8, acquirer=9, last_assets=np.nan, effective=t("2024-01-15")),
+        dict(code="223", closed=12, acquirer=13, last_assets=900.0, effective=t("2019-01-01")),  # long ago
+        dict(code="223", closed=13, acquirer=14, last_assets=np.nan, effective=t("2024-01-01"))])
+    out = match_stage.resolve_assets(merg, merg, filers={4, 6, 8, 9, 14})
+    assert out.tolist()[:4] == [500.0, 100.0, 600.0, 600.0]   # every bank into the bridge is counted
+    assert np.isnan(out.iloc[4])           # a blank with nothing behind it stays blank
+    assert np.isnan(out.iloc[6])           # a bank that files is never sized from a bank it absorbed
+    assert np.isnan(out.iloc[8])           # nor from one absorbed years before
     assert "216" in match_stage.ABSORB_CODES and "216" in match_stage.FAILED_CODES
+
+
+def test_merger_flag_is_blank_when_the_size_or_the_denominator_is_unknown():
+    nan = np.nan
+    # columns: absorbed, size unknown, known absorbed assets, assets a year ago, assets now
+    cases = [(0, 0, nan, 100.0, 100.0, 0.0),        # no absorption
+             (1, 0, 20.0, 100.0, 120.0, 1.0),       # 20% of the year-ago assets: material
+             (1, 0, 5.0, 100.0, 105.0, 0.0),        # 5%: not material
+             (1, 0, 200.0, nan, nan, nan),          # denominator missing: unknown, not material
+             (1, 0, 200.0, nan, 150.0, 1.0),        # fallback denominator <= 0: absorbed >= today's assets
+             (2, 1, 30.0, 100.0, 130.0, 1.0),       # known part already material
+             (2, 1, 5.0, 100.0, 105.0, nan)]        # known part not material, one size unknown
+    a = np.array(cases, dtype=float)
+    _, share, flag = match_stage.merger_flag(a[:, 0], a[:, 1], a[:, 2], a[:, 3], a[:, 4])
+    np.testing.assert_array_equal(flag, a[:, 5])
+    assert np.isnan(share[3]) and np.isnan(share[6]) and share[0] == 0.0
+
+
+def test_sister_charters_count_as_held_together_from_when_the_newer_one_first_appears():
+    def st(rows):
+        return pd.DataFrame(rows, columns=["cert", "hc"]).assign(established=pd.NaT)
+    stru_q = {"2025Q1": st([(1, 100), (3, 200), (4, 300), (5, 100)]),       # 2 not chartered yet
+              "2025Q2": st([(1, 100), (3, 200), (4, 300), (5, 100)]),
+              "2025Q3": st([(1, 100), (2, 100), (3, 200), (4, 300), (5, 100)]),
+              "2025Q4": st([(1, 100), (2, 100), (3, 200), (4, 300), (5, 100)]),
+              "2026Q1": st([(1, 100), (2, 100), (3, 100), (4, np.nan), (5, 100)])}
+    ev = pd.DataFrame([dict(closed=2, acquirer=1),     # de novo sister bank: held since it appeared
+                       dict(closed=3, acquirer=1),     # bought by the group within the year
+                       dict(closed=4, acquirer=1),     # no holding company
+                       dict(closed=5, acquirer=1)]     # held together all along
+                      ).assign(q_before="2026Q1", q_held="2025Q1")
+    assert match_stage.held_together(ev, stru_q).tolist() == [True, False, False, True]
 
 
 # ----------------------------------------------------------------- on the data

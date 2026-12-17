@@ -42,7 +42,7 @@ the reviewed summary.
 - **An independent review recomputed every 2026Q3 peer list from the spec and matched all 249,411
   peer rows exactly.** It found five defects, all now fixed: two in the recent-merger trait that
   mattered (section 10), three latent.
-- 93 tests pass, 34 of them for Stage 3.
+- 95 tests pass, 36 of them for Stage 3.
 
 ## 2. What was built
 
@@ -260,12 +260,12 @@ below the floor; no gated arm without misses returns a peer that fails Rule 3; e
 band step; no bank is its own peer or appears twice. The Stage 2 main lines are recomputed and
 compared before matching. One quarter is rerun by a test and must reproduce the stored peers.
 
-**Tests** (`tests/test_stage3.py`, 34): the five-bank hand-computed fixture; overlap symmetric,
+**Tests** (`tests/test_stage3.py`, 36): the five-bank hand-computed fixture; overlap symmetric,
 between 0 and 1 and 1 with itself; the granularity rule at family level and for trading revenue;
 M0 to M3 return 20; M4 never returns a peer that fails the gate or floor and never pads; the ladder
 for specialists and fee-based banks; the low-similarity flag; tie-breaks; determinism; the catalog
 defaults equal Rule 3; Allow, Exclude, at-least-N, indicator and trait gates; the fixes from the
-review; and data tests on the stored outputs. The full suite (93 tests) passes.
+review; and data tests on the stored outputs. The full suite (95 tests) passes.
 
 **Independent review.** A separate review of the matcher against the build instructions, with
 adversarial verification of each finding. Results in section 10.
@@ -333,7 +333,19 @@ has been added.
 the merger trait from the raw files for the four evaluation quarters: it matched exactly, unknowns
 included. It found one more latent gap, now closed: the size lookup for a bridge bank could follow
 any earlier merger, so a bank of unknown size could have taken the size of a bank it absorbed years
-before. It now follows only failed-bank resolutions within 30 days. A second checker recomputed
-every figure in this report; nine wording or figure errors it found are corrected here. It names
-one merger the "held for a year" rule gets wrong: Premier Bank Rochester into Premier Bank Minnesota
-(2022), two charters that joined one new holding company nine months earlier.
+before. A second checker recomputed every figure in this report; nine wording or figure errors it
+found are corrected here. It names one merger the "held for a year" rule gets wrong: Premier Bank
+Rochester into Premier Bank Minnesota (2022), two charters that joined one new holding company nine
+months earlier.
+
+**Code review, after that.** Three more latent defects in the merger trait, fixed and tested; no
+flag or share changed on rerun:
+
+- The size of a merger record with no reported assets is now traced only through banks that never
+  filed a Call Report (bridge banks and deposit insurance national banks), and every failed bank
+  that went into them in the 30 days before is added up. A blank for a bank that files stays blank.
+- A bank whose assets are missing both a year earlier and now is left blank, not counted as an
+  acquirer.
+- A sister bank chartered within the year counts as held by the group since it first appears in
+  the structure file, so merging it into the main bank is not an acquisition. No such event occurs
+  in the data since 2022.
