@@ -3,8 +3,8 @@
 As of 2026Q3 · variable set v2 · gate report for JP · 17 December 2026
 
 **Status: stopped at the Stage 3 gate.** Every arm has been run for every bank in all seven profile
-quarters (371,640 target rows, 7,162,246 peer rows). The build instructions ask this gate for a
-score-distribution report and a proposed `SIM_FLOOR`; both are below. Six decisions are in
+quarters (371,640 target rows, 7,162,076 peer rows). The build instructions ask this gate for a
+score-distribution report and a proposed `SIM_FLOOR`; both are below. Seven decisions are in
 [section 9](#9-decisions-needed).
 
 Stage 3 was built around the gate catalog, with my recommendations on every open point, as you
@@ -16,15 +16,15 @@ the reviewed summary.
 
 - **Proposed `SIM_FLOOR`: 0.72**, the point where the share of similar-size pairs that score above
   the floor equals the share of gate-passing pairs that score below it (30% each). At the starting
-  value of 0.60 the floor hardly acts: 69% of all pairs of banks clear it, and so do 98% of the
-  pairs that pass the gate. It removes 1.3% of the peers M4 would otherwise pick. At 0.72 the
+  value of 0.60 the floor hardly acts: 68% of all pairs of banks clear it, and so do 98% of the
+  similar-size pairs that pass the gate. It removes 2.2% of the peers M4 would pick without it. At 0.72 the
   banks flagged low-similarity in M4 double, from 221 to 422 of 4,250 (section 3).
 - **The gate does the work, not the floor.** Rule 3 removes 80% of similar-size pairs before any
-  score is computed. Between 68% (M0) and 79% (M1) of the peers chosen by the ungated arms would
-  fail the target's gate.
+  score is computed. Between 21% (M1) and 32% (M0) of the peers chosen by the ungated arms fail
+  the target's gate.
 - **M4 gives 20 peers to 88% of banks.** 48 banks get none. Most are large or unusual diversified
   banks (JPMorgan Chase, Morgan Stanley, Ally, USAA, fintech-partner banks), which have no size
-  ladder under the rules and hold three main families that all have to match (section 4).
+  ladder under the rules and must match on every main family, two or three of them (section 4).
 - **Letting a candidate miss one main family (variant M4n1)** cuts the diversified banks without a
   peer from 37 to 7 and the low-similarity flags from 167 to 42. The cost: 23% of its peers fail
   the full gate. This is a rule change and Stage 4 should price it.
@@ -36,10 +36,13 @@ the reviewed summary.
 - **Synchrony comes out as intended in M4:** 7 peers, all card banks (Comenity Capital, Comenity,
   Barclays Delaware, Merrick, Credit One, Capital One, American Express), with a median card share
   of 66%. M0 to M3 return the 20 banks in its size band, whose median card share is 0.1% (section 7).
-- **Recent mergers and new banks are built as traits:** 98 banks absorbed a material bank in the
-  year to 2026Q3 (affiliate consolidations left out); 27 banks are under three years old. Excluding
-  recent acquirers (M4xm) costs almost no coverage (section 6).
-- 88 tests pass, 29 of them for Stage 3.
+- **Recent mergers and new banks are built as traits:** 113 banks absorbed a material bank in the
+  year to 2026Q3 (long-standing sister charters left out); 27 banks are under three years old.
+  Excluding recent acquirers (M4xm) costs almost no coverage (section 6).
+- **An independent review recomputed every 2026Q3 peer list from the spec and matched all 249,411
+  peer rows exactly.** It found five defects, all now fixed: two in the recent-merger trait that
+  mattered (section 10), three latent.
+- 93 tests pass, 34 of them for Stage 3.
 
 ## 2. What was built
 
@@ -80,8 +83,11 @@ arms to choose from.
 
 - Overlap is Σ min(xᵢ, xⱼ) over the lines, with the granularity rule applied pair by pair: where one
   bank's line is rolled up, both banks are compared at the rolled-up level. For assets the whole
-  family is merged; for revenue, `r_trade` is merged into `r_other` when a 051 bank is in the pair.
-  A line missing for a bank is never read as zero.
+  family is compared at family level (together with `a_other` when the line's amount sits there);
+  for revenue, `r_trade` is merged into `r_other` when a 051 bank is in the pair. A line missing for
+  a bank is never read as zero. The level used is counted for every pair of banks
+  (`comparison_levels_all_pairs.csv`) and named on every peer row. In the current data no asset or
+  funding line is ever rolled up, so the only merge that runs is trading revenue for 94% of pairs.
 - Ladder: 0.5–1.5×, 0.33–3×, 0.2–5×, then no size limit. A bank climbs only while fewer than ten
   candidates qualify. The step used is recorded for every target.
 - Selection: in the band, passes the gates, score at or above the floor; ranked by score, then size
@@ -101,11 +107,13 @@ lines 6.6% of assets (46 banks). An indicator missing for a bank is left out of 
 and recorded.
 
 **Recent merger trait.** The RIS merger file was decoded (codes from the FDIC RIS documentation).
-An absorption is code 221, 222, 223 or 225, or a failed-bank acquisition (211, 213, 215), with the
-acquirer as the surviving bank. It counts when it falls in the last four quarters and the absorbed
-banks' last reported assets come to at least 10% of the acquirer's assets a year earlier. An
-affiliate consolidation is left out: code 224, the pooling method (after 2001 only allowed under
-common control), or both banks under the same holding company the quarter before the deal.
+An absorption is a merger or absorption without assistance (codes 221 to 225, 224 being a merger of
+affiliated banks) or the acquisition of a failed bank or its bridge bank (211, 213, 215, 216), with
+the acquirer as the surviving bank. It counts when it falls in the last four quarters and the
+absorbed banks' last reported assets come to at least 10% of the acquirer's assets a year earlier.
+A bridge bank never files, so its size is traced back to the failed bank. A merger is left out as a
+group combining its own charters only when both banks were under one holding company for at least
+a year before it. An absorption whose size cannot be found leaves the trait blank, not "no".
 
 ## 3. Score distributions and the floor
 
@@ -168,8 +176,8 @@ which is what the flag is for. 0.80 empties too many groups.
 | M5 | diversified | 3,572 | 3,302 | 81 | 127 | 62 | 189 |
 | M5 | fee-based | 119 | 6 | 76 | 31 | 6 | 37 |
 
-In the fixed-band arms a bank gets fewer than 20 only when its band holds fewer than 20 banks (the
-39 largest and smallest).
+In the fixed-band arms a bank gets fewer than 20 only when its band holds fewer than 20 banks: 39
+banks, 29 of the 30 largest and the 10 smallest.
 
 **Who gets no peer in M4** (48 banks, `review_m4_no_peers.csv`):
 
@@ -201,8 +209,9 @@ M3 72.8%. M0's peers are the least alike by business line, as the build instruct
 Median peers, with the number of banks left with none in brackets (`m5_indicator_gates.csv`).
 
 - *Why M5 empties these groups.* A triggered bank is an outlier by construction, and half its ratio
-  is still far out in the tail. First Bank & Trust services loans of 1.98× its assets and has 20
-  peers in M4 and none in M5. Credit First's unused card lines are 285 times its assets; no bank
+  is still far out in the tail. First Bank & Trust (South Dakota) has unused card lines of 1.99× its
+  assets and has 20 peers in M4 and none in M5; Bank of England services loans of 5.4× its assets
+  and goes from 20 peers to none. Credit First's unused card lines are 285 times its assets; no bank
   anywhere holds half of that. A diversified bank cannot climb the ladder, so it cannot look further.
 - *M5L* lets a bank an indicator gate applies to climb the ladder. *M5Lt* also passes any candidate
   at or above the trigger, so that "is a big servicer" is enough. Both change rules; neither is
@@ -215,15 +224,20 @@ Median peers, with the number of banks left with none in brackets (`m5_indicator
 
 2026Q3 (`traits_summary.csv`, `merger_events.csv`, `affiliate_tests.csv`):
 
-- **98 banks are recent acquirers**: five of them through failed-bank acquisitions. Another 24
-  absorbed a bank below the 10% materiality level.
-- Absorptions in the year to 2026Q3: 127 unassisted mergers (code 223), 6 failed-bank
-  acquisitions (211), 1 absorption (221), and 29 affiliate consolidations (25 coded 224, 4 more
-  found by the pooling or holding-company test). The pooling test finds 27 and the same-holding-
-  company test 20; they overlap.
+- **113 banks are recent acquirers**: five of them through failed-bank acquisitions. Another 28
+  absorbed a bank below the 10% materiality level. None is unknown in 2026Q3; one bank is in each of
+  four earlier quarters (an absorption with no reported size).
+- Absorptions in the year to 2026Q3: 131 mergers (code 223), 25 mergers of affiliated banks (224),
+  6 failed-bank acquisitions (211) and 1 absorption (221). Only 8 are left out as sister charters
+  held together for a year or more.
+- *Why code 224 and pooling do not decide.* When one holding company buys another and merges the
+  banks later, FDIC codes the bank merger as an affiliate one, or records it under pooling. Flagstar
+  absorbing New York Community Bank ($63 billion, code 224), Busey absorbing CrossFirst
+  ($7.4 billion, pooling) and U.S. Bank absorbing MUFG Union ($100 billion, pooling) are all of this
+  kind, and each surviving bank's profile blends two balance sheets.
 - **27 banks are under three years old.**
 - **Excluding recent acquirers (M4xm)** changes coverage very little: banks without a peer rise
-  from 48 to 49, and the low-similarity flags from 221 to 228. Whether it improves peer quality or
+  from 48 to 49, and the low-similarity flags from 221 to 229. Whether it improves peer quality or
   stability is a Stage 4 question.
 
 ## 7. Synchrony
@@ -246,21 +260,25 @@ below the floor; no gated arm without misses returns a peer that fails Rule 3; e
 band step; no bank is its own peer or appears twice. The Stage 2 main lines are recomputed and
 compared before matching. One quarter is rerun by a test and must reproduce the stored peers.
 
-**Tests** (`tests/test_stage3.py`, 29): the five-bank hand-computed fixture; overlap symmetric,
+**Tests** (`tests/test_stage3.py`, 34): the five-bank hand-computed fixture; overlap symmetric,
 between 0 and 1 and 1 with itself; the granularity rule at family level and for trading revenue;
 M0 to M3 return 20; M4 never returns a peer that fails the gate or floor and never pads; the ladder
 for specialists and fee-based banks; the low-similarity flag; tie-breaks; determinism; the catalog
-defaults equal Rule 3; Allow, Exclude, at-least-N, indicator and trait gates; and data tests on the
-stored outputs. The full suite (88 tests) passes.
+defaults equal Rule 3; Allow, Exclude, at-least-N, indicator and trait gates; the fixes from the
+review; and data tests on the stored outputs. The full suite (93 tests) passes.
 
-**Independent review.** A separate review of the matcher against the build instructions, including
-a brute-force recomputation of 60 targets in M2, M3 and M4, was run before this report was
-finalised. Its results are in section 10.
+**Independent review.** A separate review of the matcher against the build instructions, with
+adversarial verification of each finding. Results in section 10.
 
 **Not verified, or a reading of the rules:**
 
-- *Merger codes* are decoded from FDIC's documentation; the decoding was not checked bank by bank
-  against press reports. The affiliate tests overlap and none is exact.
+- *Merger codes* are decoded from FDIC's documentation. The review checked the large cases by hand
+  (SVB, Signature, First Republic, NYCB, CrossFirst, MUFG Union, Premier); the rest were not checked
+  bank by bank. The "held together for a year" test is my reading of what a reorganisation is; a
+  group that formed a new holding company shortly before combining its banks would count as a
+  merger.
+- *Partial purchases of a failed bank* count the failed bank's whole last reported assets (Flagstar
+  bought part of Signature Bank). This can only overstate materiality.
 - *Materiality* uses the absorbed bank's last reported assets against the acquirer's assets a year
   earlier. Where the earlier figure is missing it uses current assets less the absorbed assets.
 - *The low-similarity flag* is read as "fewer than ten qualify at the widest band the bank reached".
@@ -281,7 +299,41 @@ finalised. Its results are in section 10.
 | 4 | Large diversified banks without peers (JPMorgan Chase, Morgan Stanley, Ally, USAA…) | No rule change now. Report them in Stage 4 and look again with M4n1's results. | Give diversified banks above a size (for example $100 billion) the ladder: a rule change. |
 | 5 | Recent-merger gate | Keep the default at Allow; compare with M4xm on stability at Stage 4. | Default Exclude. |
 | 6 | Revenue overlap barely separates banks | Note it; leave the weights at 0.5 / 0.3 / 0.2 (they are not tuned). | Ask for a Stage 4 sensitivity with weights 0.6 / 0.4 / 0. |
+| 7 | What counts as a group combining its own charters (left out of the merger trait) | Both banks under one holding company for at least a year before the merger | The quarter before only, or FDIC's code 224 and pooling, which also catch holding-company acquisitions (Flagstar and NYCB) |
 
 ## 10. Independent review
 
-To be completed when the review finishes.
+Four reviewers worked independently of the code's author: spec compliance, core matching logic, the
+Stage 3 script, and a recomputation from the build instructions without calling the matcher. A
+verifier then tried to refute each finding.
+
+**The matcher is right.** The recomputation rebuilt every 2026Q3 peer list for M2, M3 and M4 from
+the spec text: all 249,411 peer rows and 12,801 target rows matched exactly (peers, ranks, scores,
+band steps, peer counts). A second reference implementation of all twelve arms agreed on 237
+targets chosen to exercise the gates and the ladder, and on 3,600 sampled pairs. The equal-error
+floor recomputes to 0.72.
+
+**Five defects confirmed, all fixed and tested:**
+
+| Defect | Effect | Fix |
+|---|---|---|
+| The affiliate tests (code 224, pooling, same holding company the quarter before) dropped real acquisitions closed through the holding company first | Flagstar, Busey, WesBanco and U.S. Bank were not flagged after absorbing NYCB, CrossFirst, Premier and MUFG Union | Left out only when both banks were under one holding company for a year before the deal; 98 → 113 recent acquirers in 2026Q3 |
+| Bridge-bank purchases (code 216) were not counted | First Citizens was not flagged after SVB | 216 added; the bridge bank's size traced back to the failed bank |
+| An absorption with no reported size was summed as zero | Read as immaterial instead of unknown | Left blank and counted as unknown |
+| An unbuilt asset line whose amount sits in `a_other` was merged with `a_other` only, not compared at family level; the "why" text then credited the residual to that family | Latent: no asset line is rolled up in the data | Whole family compared at family level with `a_other`; the cell is named "Commercial real estate + Other" |
+| Pairs whose revenue could not be compared were labelled as compared line by line; arm overrides of `GATE_RATIO`, the score weights or the trigger were silently ignored | Mislabel in `comparison_levels.csv` (2,170 peer rows in M0 to M2w, 2026Q3); the override issue was latent | Labelled "revenue not compared"; such an override now raises an error |
+
+Two findings were refuted: a test that had already been corrected, and a request for a
+per-requirement gate breakdown on each peer row (every peer of a gated arm passes all of that arm's
+gates, and which gates applied is recorded per target). The review also noted that the build
+instructions ask for the comparison level of every pair, not only of the peers chosen; that table
+has been added.
+
+**Second check, after the fixes.** A further reviewer tried to break the five fixes and recomputed
+the merger trait from the raw files for the four evaluation quarters: it matched exactly, unknowns
+included. It found one more latent gap, now closed: the size lookup for a bridge bank could follow
+any earlier merger, so a bank of unknown size could have taken the size of a bank it absorbed years
+before. It now follows only failed-bank resolutions within 30 days. A second checker recomputed
+every figure in this report; nine wording or figure errors it found are corrected here. It names
+one merger the "held for a year" rule gets wrong: Premier Bank Rochester into Premier Bank Minnesota
+(2022), two charters that joined one new holding company nine months earlier.

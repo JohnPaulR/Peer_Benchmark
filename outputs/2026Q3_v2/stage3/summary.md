@@ -129,7 +129,7 @@ Parameters (starting values, not tuned): MAIN_COVERAGE 0.6, MAIN_MAX 3, MAIN_MIN
 | M4nf | diversified | 3572 | 3341 | 85 | 125 | 21 | 146 | 20.000 |
 | M4nf | fee_based | 119 | 36 | 81 | 2 | 0 | 2 | 16.000 |
 | M4nf | specialist | 559 | 440 | 95 | 22 | 2 | 24 | 20.000 |
-| M4xm | diversified | 3572 | 3313 | 88 | 133 | 38 | 171 | 20.000 |
+| M4xm | diversified | 3572 | 3313 | 87 | 134 | 38 | 172 | 20.000 |
 | M4xm | fee_based | 119 | 12 | 87 | 17 | 3 | 20 | 12.000 |
 | M4xm | specialist | 559 | 427 | 95 | 29 | 8 | 37 | 20.000 |
 | M5 | diversified | 3572 | 3302 | 81 | 127 | 62 | 189 | 20.000 |
@@ -296,18 +296,22 @@ Parameters (starting values, not tuned): MAIN_COVERAGE 0.6, MAIN_MAX 3, MAIN_MIN
 | M5Lt | 0.818 |
 
 
-## Comparison levels used (granularity rule), 2026Q3
+## Comparison levels used (granularity rule), 2026Q3, peers chosen
 
 | arm | level | peer_rows |
 |---|---|---|
-| M0 | all lines | 9297 |
+| M0 | all lines | 8654 |
 | M0 | r_trade with r_other | 75756 |
-| M1 | all lines | 9066 |
+| M0 | revenue not compared | 643 |
+| M1 | all lines | 8564 |
 | M1 | r_trade with r_other | 75987 |
-| M2 | all lines | 9029 |
+| M1 | revenue not compared | 502 |
+| M2 | all lines | 8489 |
 | M2 | r_trade with r_other | 76024 |
-| M2w | all lines | 9108 |
+| M2 | revenue not compared | 540 |
+| M2w | all lines | 8623 |
 | M2w | r_trade with r_other | 75945 |
+| M2w | revenue not compared | 485 |
 | M3 | all lines | 8526 |
 | M3 | r_trade with r_other | 76167 |
 | M4 | all lines | 6910 |
@@ -316,14 +320,25 @@ Parameters (starting values, not tuned): MAIN_COVERAGE 0.6, MAIN_MAX 3, MAIN_MIN
 | M4n1 | r_trade with r_other | 74617 |
 | M4nf | all lines | 7002 |
 | M4nf | r_trade with r_other | 73694 |
-| M4xm | all lines | 6866 |
-| M4xm | r_trade with r_other | 72697 |
+| M4xm | all lines | 6858 |
+| M4xm | r_trade with r_other | 72680 |
 | M5 | all lines | 6670 |
 | M5 | r_trade with r_other | 72188 |
 | M5L | all lines | 6729 |
 | M5L | r_trade with r_other | 72225 |
 | M5Lt | all lines | 6817 |
 | M5Lt | r_trade with r_other | 72388 |
+
+
+## Comparison levels for every pair of banks, 2026Q3
+
+| quarter | block | level | pairs |
+|---|---|---|---|
+| 2026Q3 | asset | all lines | 18203022 |
+| 2026Q3 | funding | all lines | 18203022 |
+| 2026Q3 | revenue | all lines | 1003002 |
+| 2026Q3 | revenue | r_trade with r_other | 17055248 |
+| 2026Q3 | revenue | revenue not compared | 144772 |
 
 
 ## Indicator gate triggers by quarter
@@ -426,8 +441,8 @@ Parameters (starting values, not tuned): MAIN_COVERAGE 0.6, MAIN_MAX 3, MAIN_MIN
 
 | trait | banks | of_which_failed_bank_acquisition | absorbed_but_below_materiality | unknown |
 |---|---|---|---|---|
-| recent_merger | 98 | 5.000 | 24.000 |  |
-| new_bank | 27 |  |  | 0.000 |
+| recent_merger | 113 | 5.000 | 28.000 | 0 |
+| new_bank | 27 |  |  | 0 |
 
 
 ## Absorption events in the 4 quarters to 2026Q3
@@ -436,18 +451,18 @@ Parameters (starting values, not tuned): MAIN_COVERAGE 0.6, MAIN_MAX 3, MAIN_MIN
 |---|---|---|
 | 211 | False | 6 |
 | 221 | False | 1 |
-| 223 | False | 127 |
-| 223 | True | 4 |
-| 224 | True | 25 |
+| 223 | False | 131 |
+| 224 | False | 17 |
+| 224 | True | 8 |
 
 Affiliate tests (an event can meet more than one):
 
-| test | events |
-|---|---|
-| code_224 | 25 |
-| pooling | 27 |
-| same_hc | 20 |
-| affiliate | 29 |
+| test | events | decides |
+|---|---|---|
+| code_224 | 25 | False |
+| pooling | 27 | False |
+| same_hc | 20 | False |
+| same_hc_held | 8 | True |
 
 
 ## Synchrony Bank, 2026Q3

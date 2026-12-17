@@ -975,6 +975,11 @@ GATE_STATES = ("require", "allow", "exclude")
 GATE_KINDS = ("business_line", "indicator", "trait", "same_as_target")
 REQ_LEVELS = ("family", "line", "revenue")      # Rule 3 requirement levels; one business-line gate each
 # How each arm ranks candidates: the pair measure it uses and whether higher is better.
+# Parameters an arm may override in match_chunk. Everything else (GATE_RATIO and the Rule 1 and 2
+# parameters behind the gate requirements, INDICATOR_TRIGGER_Z, the score weights) is fixed when the
+# quarter is built or scored, so a sensitivity run on them rebuilds the quarter with match_inputs.
+ARM_PARAMS = frozenset({"SIM_FLOOR", "BAND_STEPS", "MIN_PEERS", "MAX_PEERS", "MATCH_MISS_ALLOWED",
+                        "INDICATOR_PASS_RATIO", "INDICATOR_PASS_AT_TRIGGER", "INDICATOR_LADDER"})
 METHODS = {"m0": ("d_m0", False), "m1": ("d_m1", False), "m2": ("o_asset", True),
            "m2w": ("d_m2w", False), "combined": ("s", True)}
 EPS = 1e-12
@@ -1071,10 +1076,11 @@ def comparison_cells(B: dict, unbuilt: frozenset) -> tuple[list, str]:
     """Granularity rule for one pair of banks: the cells their block is compared in.
 
     Lines both banks can build are compared one by one. A line either bank cannot build is merged
-    with the line its amount sits in. For an asset line whose rollup line is in its own family
-    (an unsplit line) the whole family is compared at family level, as the build instructions
-    say. Returns the cells (arrays of line positions) and a label naming what was merged ('' when
-    every line is compared on its own)."""
+    with the line its amount sits in. For an asset line the whole family is also compared at family
+    level, as the build instructions say ("line level inside a family only when both report line
+    detail"); when the amount sits outside the family (in `a_other`), that line joins the family's
+    cell too, since its share cannot be split back out. Returns the cells (arrays of line
+    positions) and a label naming what was merged ('' when every line is compared on its own)."""
     if unbuilt in B["cells"]:
         return B["cells"][unbuilt]
     idx, n = B["index"], len(B["lines"])
@@ -1096,11 +1102,12 @@ def comparison_cells(B: dict, unbuilt: frozenset) -> tuple[list, str]:
         if r not in idx:
             raise ValueError(f"{B['block']} line {ln} cannot be built and its rollup line {r!r} is not in the block")
         f = B["fam"][i]
-        if B["block"] == "asset" and f and B["fam"][idx[r]] == f:
+        if B["block"] == "asset" and f:
             for j in range(n):
                 if B["fam"][j] == f:
                     union(i, j)
-            labels.add(f"{f}: family level")
+            union(i, idx[r])
+            labels.add(f"{f}: family level" if B["fam"][idx[r]] == f else f"{f}: family level, with {r}")
         else:
             union(i, idx[r])
             labels.add(f"{ln} with {r}")
@@ -1278,13 +1285,19 @@ def match_chunk(Q: MatchQuarter, rows: np.ndarray, arms: dict, catalog: pd.DataF
     An arm is a dict: method (a key of METHODS), band ('fixed': the first size band only;
     'ladder': Rule 5, a specialist or fee-based bank widens its band while fewer than MIN_PEERS
     qualify; with INDICATOR_LADDER, so does a bank an indicator gate applies to), gates (None for no gate, else state overrides on the catalog defaults), floor
-    (SIM_FLOOR on the combined score) and params (overrides of `params` for this arm).
+    (SIM_FLOOR on the combined score) and params (overrides of `params` for this arm, limited to
+    ARM_PARAMS; any other key raises, because it would be silently ignored).
 
     A candidate qualifies when it is another bank, has the arm's measure, sits in the band and,
     where the arm says so, passes the gates and the floor. The arm keeps the best MAX_PEERS and
     never adds a bank that does not qualify. An arm without gate or floor therefore returns 20
     peers whenever its band holds 20 banks. Returns the peer rows, the target rows, the pair
     measures and the Rule 3 pass matrix (default gate states), for the caller's reports."""
+    for arm_id, arm in arms.items():
+        bad = set(arm.get("params", {})) - ARM_PARAMS
+        if bad:
+            raise ValueError(f"arm {arm_id}: {sorted(bad)} cannot be set per arm; build the quarter with "
+                             "match_inputs(params=...) and score it with those params instead")
     P = pair_scores(Q, rows, params)
     rule3, _ = gate_pass(Q, rows, gate_states(catalog), catalog, params)
     tcerts = Q.certs[rows]
@@ -1345,15 +1358,25 @@ def match_chunk(Q: MatchQuarter, rows: np.ndarray, arms: dict, catalog: pd.DataF
     return _describe_pairs(Q, rows, P, peers), pd.DataFrame(target_rows), P, rule3
 
 
+def _cell_name(B: dict, cl, names: list) -> str:
+    """Name of a merged cell: its families joined with ' + ' (a line without a family by its label)."""
+    out = []
+    for j in cl:
+        x = B["fam"][j] or names[j]
+        if x not in out:
+            out.append(x)
+    return " + ".join(out)
+
+
 def _describe_pairs(Q: MatchQuarter, rows: np.ndarray, P: dict, peers: pd.DataFrame, top: int = 3) -> pd.DataFrame:
     """Add, per peer, the comparison level (what the granularity rule merged; '' = all lines
-    compared one by one) and the 'why this peer' text: the `top` asset lines (or families, when
+    compared one by one; '<block> not compared' where a bank has no usable mix in that block) and the 'why this peer' text: the `top` asset lines (or families, when
     compared at family level) that contribute most to the asset overlap."""
     r, c = peers["_row"].to_numpy(), peers["_col"].to_numpy()
     parts = []
     for block in ["asset", "funding", "revenue"]:
         lvl, lab = P["lvl"][block]
-        lab = np.array(lab + [""], dtype=object)
+        lab = np.array(lab + [f"{block} not compared"], dtype=object)   # lvl -1: a bank has no usable mix
         parts.append(lab[lvl[r, c]])
     peers["compare_level"] = ["; ".join(x for x in t if x) for t in zip(*parts)]
     B = Q.blocks["asset"]
@@ -1364,8 +1387,7 @@ def _describe_pairs(Q: MatchQuarter, rows: np.ndarray, P: dict, peers: pd.DataFr
     for (a, b), idx in pd.Series(np.arange(len(peers))).groupby([tp, cp]):
         idx = idx.to_numpy()
         cells, _ = comparison_cells(B, B["patterns"][a] | B["patterns"][b])
-        cname = np.array([names[cl[0]] if len(cl) == 1 else B["fam"][cl[0]] or "+".join(B["lines"][j] for j in cl)
-                          for cl in cells], dtype=object)
+        cname = np.array([names[cl[0]] if len(cl) == 1 else _cell_name(B, cl, names) for cl in cells], dtype=object)
         T = np.stack([X0[rows[r[idx]]][:, cl].sum(1) for cl in cells], axis=1)
         C = np.stack([X0[c[idx]][:, cl].sum(1) for cl in cells], axis=1)
         contrib = np.minimum(T, C)

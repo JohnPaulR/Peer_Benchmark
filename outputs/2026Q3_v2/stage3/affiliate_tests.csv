@@ -1,5 +1,5 @@
-test,events
-code_224,25
-pooling,27
-same_hc,20
-affiliate,29
+test,events,decides
+code_224,25,False
+pooling,27,False
+same_hc,20,False
+same_hc_held,8,True

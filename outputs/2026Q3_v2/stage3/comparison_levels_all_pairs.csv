@@ -1,0 +1,36 @@
+quarter,block,level,pairs
+2023Q3,asset,all lines,21794892
+2023Q3,funding,all lines,21794892
+2023Q3,revenue,all lines,1374756
+2023Q3,revenue,r_trade with r_other,20261696
+2023Q3,revenue,revenue not compared,158440
+2024Q3,asset,all lines,20898612
+2024Q3,funding,all lines,20898612
+2024Q3,revenue,all lines,1278030
+2024Q3,revenue,r_trade with r_other,19565760
+2024Q3,revenue,revenue not compared,54822
+2025Q3,asset,all lines,19664790
+2025Q3,funding,all lines,19664790
+2025Q3,revenue,all lines,1141692
+2025Q3,revenue,r_trade with r_other,18434508
+2025Q3,revenue,revenue not compared,88590
+2025Q4,asset,all lines,19302842
+2025Q4,funding,all lines,19302842
+2025Q4,revenue,all lines,1131032
+2025Q4,revenue,r_trade with r_other,18127900
+2025Q4,revenue,revenue not compared,43910
+2026Q1,asset,all lines,18796560
+2026Q1,funding,all lines,18796560
+2026Q1,revenue,all lines,1043462
+2026Q1,revenue,r_trade with r_other,17683794
+2026Q1,revenue,revenue not compared,69304
+2026Q2,asset,all lines,18459912
+2026Q2,funding,all lines,18459912
+2026Q2,revenue,all lines,1019090
+2026Q2,revenue,r_trade with r_other,17346420
+2026Q2,revenue,revenue not compared,94402
+2026Q3,asset,all lines,18203022
+2026Q3,funding,all lines,18203022
+2026Q3,revenue,all lines,1003002
+2026Q3,revenue,r_trade with r_other,17055248
+2026Q3,revenue,revenue not compared,144772

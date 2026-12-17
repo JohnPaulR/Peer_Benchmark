@@ -9,18 +9,18 @@ and the plan from here. The matching gates have their own page, `docs/gate_catal
 
 **Stages 0 to 3 are built on variable set v2. Stage 3 is stopped at its gate.** JP closed the
 Stage 2 gate on 17 December with the recommendations, and Stage 3 was built around the gate
-catalog. The gate report is `docs/stage3_matching.md`; its six decisions are in section 4.
+catalog. The gate report is `docs/stage3_matching.md`; its seven decisions are in section 4.
 
 | Stage | What it produces | State | Gate |
 |---|---|---|---|
 | 0. Discovery and mapping | RIS inventory, mapping file, evidence for each mapping | Built | Approved 15 Dec, with amendments |
 | 1. Profile build | Asset, funding and revenue mix and indicators per bank and quarter; coverage report | Built | Approved 15 Dec, with four decisions |
 | 2. Main lines and gates | Rules 1 to 3: main families, specialist, dominant line and fee-based flags, gate requirements | Built | Approved 17 Dec, with the recommendations |
-| 3. Matching arms | Overlap score, size ladder, selection; gate catalog; arms M0 to M5 and M2w, plus five variants; score distributions | Built | **Open**: six decisions, section 4 |
+| 3. Matching arms | Overlap score, size ladder, selection; gate catalog; arms M0 to M5 and M2w, plus five variants; score distributions | Built | **Open**: seven decisions, section 4 |
 | 4. Evaluation | Eleven measures by arm and segment; sensitivity runs | Not started | Evaluation report |
 | 5. Review pack and findings | Charts and peer lists for about 45 banks, blind version, findings memo, Power BI note | Not started | JP and the team review the pack |
 
-88 tests pass. The work is on branch `claude/great-goldberg-jondpr`; no pull request has been opened.
+93 tests pass. The work is on branch `claude/great-goldberg-jondpr`; no pull request has been opened.
 
 ## 2. What has been built
 
@@ -76,6 +76,7 @@ Stage 3 gate (`docs/stage3_matching.md` §9):
 | 4 | Large diversified banks without peers | No rule change now; report at Stage 4 | A ladder for diversified banks above a size |
 | 5 | Recent-merger gate default | Allow; compare with Exclude (M4xm) at Stage 4 | Exclude |
 | 6 | Revenue overlap barely separates banks | Note it; weights unchanged | Stage 4 sensitivity with weights 0.6 / 0.4 / 0 |
+| 7 | Which mergers are a group combining its own charters (left out of the merger trait) | Both banks under one holding company for a year before | The quarter before only, or code 224 and pooling |
 
 Not needed until later: who reviews the blind pack (Stage 5).
 
@@ -127,7 +128,7 @@ step, and the opportunity tier.
 | # | Question | Why it matters | When |
 |---|---|---|---|
 | 1 | What do the merger file's type codes mean (`CODE2XX` 223 and 224, `MERGMETH` 1 to 3)? | **Done at Stage 3.** Decoded from FDIC's documentation; not checked bank by bank | — |
-| 2 | Can the acquirer and the acquired bank be tied to one holding company from the structure file? | **Done at Stage 3.** Finds 20 affiliate events in the year to 2026Q3; with code 224 and pooling, 29 | — |
+| 2 | Can the acquirer and the acquired bank be tied to one holding company from the structure file? | **Done at Stage 3.** It decides: same holding company for a year before the deal (8 events in the year to 2026Q3). Code 224 and pooling also catch holding-company acquisitions, so they do not decide | — |
 | 3 | Trigger and pass thresholds for each indicator gate | **Set at Stage 3** (`config/thresholds.md`). Pass at half the target's ratio empties the card and servicing groups; Stage 3 decision 2 | Stage 4 |
 | 4 | One definition of securitized loans that every form supports | `i_securitized` is built from different fields on each form | Before it is used as a gate |
 | 5 | Does Schedule RI-E (FFIEC bulk data) give usable interchange and programme-fee items? | `r_other` hides card and fintech-partner models: 46 banks earn 40% or more from it. RI-E items are reported only above a threshold. | Can wait; affects about 50 banks |

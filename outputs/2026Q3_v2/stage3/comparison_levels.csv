@@ -1,12 +1,16 @@
 arm,level,peer_rows
-M0,all lines,9297
+M0,all lines,8654
 M0,r_trade with r_other,75756
-M1,all lines,9066
+M0,revenue not compared,643
+M1,all lines,8564
 M1,r_trade with r_other,75987
-M2,all lines,9029
+M1,revenue not compared,502
+M2,all lines,8489
 M2,r_trade with r_other,76024
-M2w,all lines,9108
+M2,revenue not compared,540
+M2w,all lines,8623
 M2w,r_trade with r_other,75945
+M2w,revenue not compared,485
 M3,all lines,8526
 M3,r_trade with r_other,76167
 M4,all lines,6910
@@ -15,8 +19,8 @@ M4n1,all lines,7693
 M4n1,r_trade with r_other,74617
 M4nf,all lines,7002
 M4nf,r_trade with r_other,73694
-M4xm,all lines,6866
-M4xm,r_trade with r_other,72697
+M4xm,all lines,6858
+M4xm,r_trade with r_other,72680
 M5,all lines,6670
 M5,r_trade with r_other,72188
 M5L,all lines,6729

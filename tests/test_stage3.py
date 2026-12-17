@@ -8,6 +8,11 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import common as c  # noqa: E402
+import importlib.util  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location("match_stage", c.ROOT / "03_match.py")
+match_stage = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(match_stage)
 
 OUT = c.ROOT / "outputs" / f"{c.ASOF}_{c.VARSET_ID}" / "stage3"
 STAGE1 = c.ROOT / "outputs" / f"{c.ASOF}_{c.VARSET_ID}" / "stage1"
@@ -19,7 +24,7 @@ MAPPING = c.load_map()
 M0_LINES = list(dict.fromkeys(c.load_map(c.M0_FILE)["line_id"]))
 ASSET = {"a_res_closed": "Residential", "a_res_heloc": "Residential", "a_res_unsplit": "Residential",
          "a_con_card": "Consumer", "a_con_auto": "Consumer", "a_con_unsplit": "Consumer",
-         "a_cre_nonown": "Commercial real estate", "a_bus_ci": "Business", "a_sec_other": "Securities",
+         "a_cre_nonown": "Commercial real estate", "a_cre_multi": "Commercial real estate", "a_bus_ci": "Business", "a_sec_other": "Securities",
          "a_liq": "Liquidity", "a_other": "Other"}
 FUNDING = ["f_nib", "f_ib_nonmat", "f_equity", "f_other"]
 REVENUE = ["r_nii", "r_svc", "r_fid", "r_mtg", "r_trade", "r_other"]
@@ -151,6 +156,38 @@ def test_family_without_line_detail_is_compared_at_family_level():
     assert P["d_m1"][a, b] == pytest.approx(0.2 ** 2 + 0.2 ** 2)
     lvl, lab = P["lvl"]["asset"]
     assert lab[lvl[a, b]] == "Consumer: family level" and lab[lvl[a, d]] == ""
+
+
+def test_family_whose_line_rolls_up_outside_it_is_compared_at_family_level_with_that_line():
+    # a_cre_nonown rolls up to a_other: the whole CRE family and a_other become one cell for the pair
+    banks = {1: bank({"a_cre_nonown": 0.30, "a_cre_multi": 0.10, "a_res_closed": 0.40, "a_other": 0.20}),
+             2: bank({"a_cre_nonown": None, "a_cre_multi": 0.30, "a_res_closed": 0.40, "a_other": 0.30}),
+             3: bank({"a_cre_nonown": 0.10, "a_cre_multi": 0.30, "a_res_closed": 0.40, "a_other": 0.20})}
+    Qd = make_quarter(banks)
+    P = c.pair_scores(Qd, np.arange(3))
+    a, b, d = pos(Qd, 1), pos(Qd, 2), pos(Qd, 3)
+    assert P["o_asset"][a, b] == pytest.approx(0.60 + 0.40)          # CRE + Other as one: min(0.6, 0.6)
+    assert P["o_asset"][a, d] == pytest.approx(0.10 + 0.10 + 0.40 + 0.20)
+    lvl, lab = P["lvl"]["asset"]
+    assert lab[lvl[a, b]] == "Commercial real estate: family level, with a_other" and lab[lvl[a, d]] == ""
+    peers, *_ = run(Qd, {"M2": ARMS["M2"]})
+    w = peers[(peers["cert"] == 1) & (peers["peer"] == 2)]["why"].iloc[0]
+    assert w.startswith("Commercial real estate + Other 60%")         # not credited to CRE alone
+
+
+def test_a_block_that_was_not_compared_is_not_reported_as_line_by_line():
+    banks = {1: bank({"a_liq": 1.0}), 2: bank({"a_liq": 1.0}, r=None)}
+    peers, *_ = run(make_quarter(banks), {"M0": ARMS["M0"]})
+    lv = peers.set_index(["cert", "peer"])["compare_level"]
+    assert lv[(1, 2)] == "revenue not compared" and lv[(2, 1)] == "revenue not compared"
+
+
+def test_an_arm_cannot_override_a_parameter_that_would_be_ignored():
+    Qd = make_quarter(FIVE)
+    for key in ["GATE_RATIO", "W_ASSET", "INDICATOR_TRIGGER_Z", "MAIN_COVERAGE"]:
+        with pytest.raises(ValueError, match=key):
+            run(Qd, {"X": dict(ARMS["M4"], params={key: 0.33})})
+    run(Qd, {"X": dict(ARMS["M4"], params={"SIM_FLOOR": 0.5, "MATCH_MISS_ALLOWED": 1})})
 
 
 def test_trading_revenue_is_merged_with_other_income_when_one_bank_lacks_it():
@@ -413,6 +450,22 @@ def test_why_this_peer_names_the_lines_that_contribute_most():
     assert w == f"{L['a_res_closed']} 50%; {L['a_sec_other']} 20%; {L['a_other']} 10%"
 
 
+# ----------------------------------------------------------------- recent-merger trait
+def test_bridge_bank_size_is_traced_back_and_unknown_stays_blank():
+    t = pd.Timestamp
+    merg = pd.DataFrame([  # failed bank 1 -> deposit insurance bank 2 -> bridge 3 -> buyer 4; record 5 has no size
+        dict(code="211", closed=1, acquirer=2, last_assets=500.0, effective=t("2023-03-10")),
+        dict(code="221", closed=2, acquirer=3, last_assets=np.nan, effective=t("2023-03-13")),
+        dict(code="216", closed=3, acquirer=4, last_assets=np.nan, effective=t("2023-03-27")),
+        dict(code="223", closed=5, acquirer=6, last_assets=np.nan, effective=t("2025-06-01")),
+        dict(code="223", closed=7, acquirer=8, last_assets=900.0, effective=t("2019-01-01")),   # 8 absorbed 7 long ago
+        dict(code="223", closed=8, acquirer=9, last_assets=np.nan, effective=t("2024-01-01"))])
+    out = match_stage.resolve_assets(merg, merg)
+    assert out.tolist()[:3] == [500.0, 500.0, 500.0] and np.isnan(out.iloc[3])
+    assert np.isnan(out.iloc[5])          # not sized from the bank it absorbed five years earlier
+    assert "216" in match_stage.ABSORB_CODES and "216" in match_stage.FAILED_CODES
+
+
 # ----------------------------------------------------------------- on the data
 @pytest.fixture(scope="module")
 def peers():
@@ -515,3 +568,13 @@ def test_rerun_of_one_quarter_reproduces_the_stored_peers(peers):
     key = lambda d: d[cols].sort_values(cols).reset_index(drop=True)
     pd.testing.assert_frame_equal(key(got).astype({"cert": "int64", "peer": "int64"}),
                                   key(want).astype({"cert": "int64", "peer": "int64"}))
+
+
+@needs_outputs
+def test_recent_merger_catches_acquisitions_closed_through_the_holding_company_and_bridge_banks():
+    tr = pd.read_parquet(OUT / "traits.parquet").set_index(["cert", "quarter"])
+    assert tr.loc[(11063, "2023Q3"), "recent_merger"] == 1 and tr.loc[(11063, "2023Q3"), "failed_bank"]  # SVB bridge
+    assert tr.loc[(16450, "2025Q3"), "recent_merger"] == 1      # Busey: CrossFirst, holding company first
+    assert tr.loc[(32541, "2023Q3"), "recent_merger"] == 1      # Flagstar: NYCB (coded 224)
+    unknown = (tr["n_size_unknown"] > 0) & tr["absorbed_share"].isna()
+    assert unknown.any() and tr.loc[unknown, "recent_merger"].isna().all()   # never read as immaterial

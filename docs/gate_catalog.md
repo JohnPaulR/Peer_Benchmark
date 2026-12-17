@@ -104,7 +104,7 @@ similarity floor; `outputs/2026Q3_v2/stage2/gate_pool_by_group.csv`):
 **Research**
 
 - `SIM_FLOOR`: at 0.60 the floor hardly acts (98% of gate-passing similar-size pairs clear it, and
-  it removes 1.3% of M4's peers). Proposed 0.72, the equal-error point between similar-size pairs
+  it removes 2.2% of the peers M4 would pick without it). Proposed 0.72, the equal-error point between similar-size pairs
   and gate-passing pairs. Stage 3 decision 1.
 - Fee-based banks climb the ladder (JP, 17 Dec). Their median in M4 is 13 peers.
 - Diversified banks with too few peers: 37 get none in M4 (JPMorgan Chase, Morgan Stanley, Ally,
@@ -187,10 +187,13 @@ peer; a user at a bank that has just merged may want peers that have.
 
 **As built** (Stage 3): absorptions (codes 221, 222, 223, 225) and failed-bank acquisitions (211,
 213, 215) in the last four quarters, with absorbed assets at least 10% of the acquirer's assets a
-year earlier. Affiliate consolidations are left out: code 224, the pooling method, or the same
-holding company the quarter before the deal. 98 banks are recent acquirers in 2026Q3 (5 through
-failed banks); 29 affiliate consolidations were left out. Excluding them (M4xm) moves the banks
-without a peer from 48 to 49.
+year earlier; bridge-bank purchases (216) count, with the size traced back to the failed bank. A
+merger is left out only when both banks were under one holding company for a year before it; code
+224 and pooling do not decide, because a holding-company acquisition followed by a bank merger is
+coded that way (Flagstar and NYCB, Busey and CrossFirst). An absorption of unknown size leaves the
+trait blank. 113 banks are recent acquirers in 2026Q3 (5 through failed banks); 8 sister-charter
+mergers were left out. Excluding recent acquirers (M4xm) moves the banks without a peer from 48 to
+49.
 
 **Evidence before it was built** (RIS merger file `MERG`, 28,594 records; counts include affiliate
 consolidations):
@@ -209,10 +212,12 @@ Exclude as a sensitivity (does removing recent acquirers improve peer quality or
 
 1. *Decode the merger type fields.* Done from FDIC's documentation: 223 merger, 221 absorption,
    222 consolidation, 225 partial purchase and assumption, 211/213/215 failed-bank acquisitions,
-   224 affiliate merger; `MERGMETH` 1 pooling, 2 purchase, 3 failed institution. Not checked bank
-   by bank.
-2. *Holding-company test.* Done: same `RSSDHCR` the quarter before the deal finds 20 events in the
-   year to 2026Q3, code 224 finds 25, pooling 27; together 29.
+   224 affiliate merger, 216 bridge-bank purchase; `MERGMETH` 1 pooling, 2 purchase, 3 failed
+   institution. Large cases checked by the Stage 3 review; the rest not checked bank by bank.
+2. *Holding-company test.* Done, and it decides: both banks under one `RSSDHCR` the quarter before
+   the deal and a year before that. 8 events in the year to 2026Q3. (The quarter before alone finds
+   20, code 224 finds 25 and pooling 27, but these include third-party acquisitions closed at the
+   holding company first.)
 3. *Materiality and lookback.* 10% and four quarters are proposals. The lookback should match the
    profile window, since that is what the merger distorts.
 4. *Branch and portfolio purchases* are not in the merger file. The 105 fast growers may include

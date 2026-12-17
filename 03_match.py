@@ -51,14 +51,21 @@ FLOOR_SCAN = [0.50, 0.55, 0.60, 0.65, 0.70, 0.72, 0.75, 0.80]   # M4 at other fl
 
 # Recent merger (gate recent_merger). FDIC change codes (RIS dictionary, CODE2XX): 223 merger, 221
 # absorption, 222 consolidation, 225 partial purchase and assumption, all without assistance;
-# 211, 213 and 215 the acquisition of a failed bank. 224 is an affiliated-institution merger
-# (corporate reorganisation) and is left out, as is pooling accounting (MERGMETH 1), which after
-# 2001 is allowed only between entities under common control, and any pair under one holding
-# company (RIS structure file RSSDHCR) in the quarter before the deal.
-ABSORB_CODES = {"223", "221", "222", "225", "211", "213", "215"}
-FAILED_CODES = {"211", "213", "215"}
+# 224 merger of affiliated institutions; 211, 213 and 215 the acquisition of a failed bank, and 216
+# the purchase of a failed bank's bridge bank. An absorption is left out as a group combining its
+# own charters only when both banks were under one holding company (RIS structure file RSSDHCR)
+# both in the quarter before the deal and AFFILIATE_HELD quarters before that. Code 224 and pooling
+# accounting (MERGMETH 1) are recorded but do not decide: when a holding company buys another and
+# merges the banks later, the bank merger is coded as an affiliate one (Flagstar and NYCB, Busey and
+# CrossFirst), yet the surviving bank's profile blends two balance sheets all the same.
+ABSORB_CODES = {"223", "221", "222", "224", "225", "211", "213", "215", "216"}
+FAILED_CODES = {"211", "213", "215", "216"}
 AFFILIATE_CODES = {"224"}
 POOLING = "1"
+AFFILIATE_HELD = 4                       # quarters both banks must have been under one holding company
+CHAIN_DEPTH = 3                          # links followed back to find a bridge bank's last reported assets
+CHAIN_CODES = FAILED_CODES | {"221"}     # a link is a failed bank going into a bridge or DINB, or one into the next
+CHAIN_DAYS = 30                          # and only within this many days of the record it sizes
 
 HIST_BINS = np.linspace(0.0, 1.0, 1001)      # score histograms, 0.001 wide
 SCORES = ["s", "o_asset", "o_fund", "o_rev"]    # the combined score and its three parts
@@ -115,31 +122,65 @@ def merger_file() -> pd.DataFrame:
     return d
 
 
+def hc_at(ev: pd.DataFrame, col: str, stru_q: dict) -> pd.DataFrame:
+    """Holding company (RSSDHCR) of each event's closed and acquiring bank in the quarter named in `col`."""
+    out = []
+    for q, g in ev.groupby(col):
+        if q not in stru_q:
+            stru_q[q] = stru(q)
+        h = stru_q[q].drop_duplicates("cert").set_index("cert")["hc"]
+        out.append(pd.DataFrame({"closed": h.reindex(g["closed"]).to_numpy(),
+                                 "acquirer": h.reindex(g["acquirer"]).to_numpy()}, index=g.index))
+    return pd.concat(out) if out else pd.DataFrame(index=ev.index, columns=["closed", "acquirer"], dtype=float)
+
+
+def resolve_assets(ev: pd.DataFrame, merg: pd.DataFrame) -> pd.Series:
+    """The absorbed bank's last reported assets. When the record has none (a bridge bank or a deposit
+    insurance national bank, which never file), follow the chain back to the bank that went into it:
+    the latest record, at most CHAIN_DAYS earlier, of a failed-bank resolution (CHAIN_CODES) whose
+    acquirer is this record's closed bank. Any other blank stays blank (never zero, and never the
+    size of a bank absorbed years before)."""
+    prior = merg[(merg["acquirer"] > 0) & merg["code"].isin(CHAIN_CODES)].sort_values("effective")
+    out = ev["last_assets"].copy()
+    for i in out.index[out.isna()]:
+        closed, when = ev.at[i, "closed"], ev.at[i, "effective"]
+        for _ in range(CHAIN_DEPTH):
+            r = prior[(prior["acquirer"] == closed) & (prior["effective"] <= when)
+                      & (prior["effective"] >= when - pd.Timedelta(days=CHAIN_DAYS))]
+            if r.empty:
+                break
+            r = r.iloc[-1]
+            if pd.notna(r["last_assets"]):
+                out.at[i] = r["last_assets"]
+                break
+            closed, when = r["closed"], r["effective"]
+    return out
+
+
 def traits(quarters: list[str], bq: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Per bank and quarter: recent_merger and new_bank (1.0 / 0.0, blank when unknown), with the
     absorption detail behind them. Also returns the absorption events used."""
     look = PARAMS["MERGER_LOOKBACK"]
     stru_q = {q: stru(q) for q in sorted({c.quarter_shift(q, -k) for q in quarters for k in range(look + 2)})}
     merg = merger_file()
-    ev = merg[merg["code"].isin(ABSORB_CODES | AFFILIATE_CODES) & (merg["acquirer"] > 0)
+    ev = merg[merg["code"].isin(ABSORB_CODES) & (merg["acquirer"] > 0)
               & (merg["acquirer"] != merg["closed"]) & merg["effective"].notna()].copy()
     first = pd.Timestamp(c.quarter_end(c.quarter_shift(min(quarters), -look))) + pd.Timedelta(days=1)
     ev = ev[ev["effective"] >= first].copy()
-    # holding company of both banks in the quarter before the deal
+    ev["last_assets"] = resolve_assets(ev, merg)
+    # holding company of both banks in the quarter before the deal, and AFFILIATE_HELD quarters earlier
     ev["q_before"] = ev["effective"].map(lambda d: c.quarter_shift(f"{d.year}Q{(d.month - 1) // 3 + 1}", -1))
-    hc = []
-    for q, g in ev.groupby("q_before"):
-        s = stru_q.get(q)
-        if s is None:
-            s = stru(q)
-        h = s.drop_duplicates("cert").set_index("cert")["hc"]
-        hc.append(pd.DataFrame({"hc_closed": h.reindex(g["closed"]).to_numpy(),
-                                "hc_acquirer": h.reindex(g["acquirer"]).to_numpy()}, index=g.index))
-    ev = ev.join(pd.concat(hc)) if hc else ev.assign(hc_closed=np.nan, hc_acquirer=np.nan)
-    same_hc = (ev["hc_closed"] > 0) & (ev["hc_closed"] == ev["hc_acquirer"])
-    ev["affiliate"] = ev["code"].isin(AFFILIATE_CODES) | (ev["method"] == POOLING) | same_hc
+    ev["q_held"] = ev["q_before"].map(lambda q: c.quarter_shift(q, -AFFILIATE_HELD))
+    h1, h0 = hc_at(ev, "q_before", stru_q), hc_at(ev, "q_held", stru_q)
+    ev["hc_closed"], ev["hc_acquirer"] = h1["closed"], h1["acquirer"]
+    ev["same_hc"] = (h1["closed"] > 0) & (h1["closed"] == h1["acquirer"])
+    ev["same_hc_held"] = ev["same_hc"] & (h0["closed"] > 0) & (h0["closed"] == h0["acquirer"])
+    ev["code_224"] = ev["code"].isin(AFFILIATE_CODES)
+    ev["pooling"] = ev["method"] == POOLING
+    ev["affiliate"] = ev["same_hc_held"]
     ev["failed_bank"] = ev["code"].isin(FAILED_CODES)
-    c.log(f"absorption events since {first.date()}: {len(ev)}; affiliate consolidations {int(ev['affiliate'].sum())}")
+    c.log(f"absorption events since {first.date()}: {len(ev)}; affiliate consolidations {int(ev['affiliate'].sum())}; "
+          f"size unknown {int(ev['last_assets'].isna().sum())}")
 
     assets = pd.read_parquet(c.PANEL_FILE, columns=["cert", "quarter", "ASSET"]).drop_duplicates(KEY).set_index(KEY)["ASSET"]
     rows = []
@@ -147,18 +188,28 @@ def traits(quarters: list[str], bq: pd.DataFrame) -> tuple[pd.DataFrame, pd.Data
         end = pd.Timestamp(c.quarter_end(q))
         start = pd.Timestamp(c.quarter_end(c.quarter_shift(q, -look)))
         e = ev[(ev["effective"] > start) & (ev["effective"] <= end) & ~ev["affiliate"]]
-        g = e.groupby("acquirer").agg(n_absorbed=("closed", "size"), absorbed_assets=("last_assets", "sum"),
+        g = e.groupby("acquirer").agg(n_absorbed=("closed", "size"),
+                                      absorbed_assets=("last_assets", lambda x: x.sum(min_count=1)),
+                                      n_size_unknown=("last_assets", lambda x: int(x.isna().sum())),
                                       failed_bank=("failed_bank", "any"))
         b = bq.loc[bq["quarter"] == q, ["cert", "assets"]].set_index("cert")
         b = b.join(g, how="left")
         b["n_absorbed"] = b["n_absorbed"].fillna(0).astype(int)
-        b["absorbed_assets"] = b["absorbed_assets"].fillna(0.0)
+        b["n_size_unknown"] = b["n_size_unknown"].fillna(0).astype(int)
         b["failed_bank"] = b["failed_bank"].fillna(False).astype(bool)
+        known = b["absorbed_assets"].fillna(0.0)          # the sum of the absorptions whose size is known
         before = assets.reindex(pd.MultiIndex.from_product([b.index, [c.quarter_shift(q, -look)]])).to_numpy()
-        before = np.where(np.isnan(before), b["assets"] - b["absorbed_assets"], before)
+        before = np.where(np.isnan(before), b["assets"] - known, before)
         b["assets_before"] = before
-        b["absorbed_share"] = np.where(b["n_absorbed"] > 0, b["absorbed_assets"] / np.where(before > 0, before, np.nan), 0.0)
-        b["recent_merger"] = ((b["n_absorbed"] > 0) & ~(b["absorbed_share"] < PARAMS["MERGER_MATERIALITY"])).astype(float)
+        # a fallback denominator of zero or less means the absorbed assets are at least today's assets
+        share = np.where(before > 0, known / np.where(before > 0, before, 1.0), np.where(known > 0, np.inf, np.nan))
+        b["absorbed_share"] = np.where(b["n_absorbed"] > 0, share, 0.0)
+        material = b["absorbed_share"] >= PARAMS["MERGER_MATERIALITY"]
+        # material when the known absorptions already pass; unknown when they do not but one is of unknown
+        # size, or the denominator is missing; otherwise not a recent merger
+        unknown = ~material & ((b["n_size_unknown"] > 0) | ((b["n_absorbed"] > 0) & b["absorbed_share"].isna()))
+        b["recent_merger"] = np.where(material, 1.0, np.where(unknown, np.nan, 0.0))
+        b.loc[unknown, "absorbed_share"] = np.nan
         s = stru_q[q].drop_duplicates("cert").set_index("cert")["established"].reindex(b.index)
         b["age_years"] = ((end - s).dt.days / 365.25).to_numpy()
         b["new_bank"] = np.where(b["age_years"].isna(), np.nan, (b["age_years"] < PARAMS["NEW_BANK_YEARS"]).astype(float))
@@ -226,7 +277,7 @@ def main():
     c.log(f"traits: {len(tr)} rows; recent_merger {int(tr['recent_merger'].sum())}, "
           f"new_bank {int(tr['new_bank'].sum())}, unknown age {int(tr['new_bank'].isna().sum())}")
 
-    peers_all, targets_all, hist_rows, trig_rows, scan_rows = [], [], [], [], []
+    peers_all, targets_all, hist_rows, trig_rows, scan_rows, level_rows = [], [], [], [], [], []
     for q in quarters:
         Q = c.match_inputs(prof[prof["quarter"] == q], main_t[main_t["quarter"] == q], fam[fam["quarter"] == q],
                            bq[bq["quarter"] == q], m0[m0["quarter"] == q], tr[tr["quarter"] == q], q, catalog,
@@ -236,6 +287,7 @@ def main():
                        "banks_missing": int(np.isnan(Q.ind[k]).sum())} for k, v in Q.trig.items()]
         hists = {(m, k): np.zeros(len(HIST_BINS) - 1) for m in SCORES for k in ["all_pairs", "same_band", "same_band_gate"]}
         scan = {f: [] for f in FLOOR_SCAN} if q == REVIEW_QUARTER else {}
+        lv_count = {}                  # (block, level) -> ordered pairs compared at that level (every pair)
         for start in range(0, n, CHUNK):
             rows = np.arange(start, min(n, start + CHUNK))
             peers, targets, P, rule3 = c.match_chunk(Q, rows, ARMS, catalog, PARAMS)
@@ -245,6 +297,12 @@ def main():
             notself = Q.certs[None, :] != Q.certs[rows][:, None]
             valid = ~np.isnan(P["s"]) & notself
             band = (P["ratio"] >= lo - c.EPS) & (P["ratio"] <= hi + c.EPS)
+            for block, (lvl, lab) in P["lvl"].items():
+                lab = lab + [f"{block} not compared"]
+                ids, cnt = np.unique(lvl[notself], return_counts=True)
+                for i, k in zip(ids, cnt):
+                    key = (block, lab[i] or "all lines")
+                    lv_count[key] = lv_count.get(key, 0) + int(k)
             for k, msk in [("all_pairs", valid), ("same_band", valid & band), ("same_band_gate", valid & band & rule3)]:
                 for m in SCORES:
                     hists[(m, k)] += np.histogram(np.clip(P[m][msk], 0, 1), HIST_BINS)[0]
@@ -252,6 +310,7 @@ def main():
                 arm = {f"M4_floor_{f:.2f}": dict(ARMS["M4"], params={"SIM_FLOOR": f})}
                 _, t, _, _ = c.match_chunk(Q, rows, arm, catalog, PARAMS)
                 scan[f].append(t)
+        level_rows += [{"quarter": q, "block": b, "level": l, "pairs": k} for (b, l), k in sorted(lv_count.items())]
         for (m, k), h in hists.items():
             hist_rows.append(pd.DataFrame({"quarter": q, "measure": m, "pairs": k, "bin_low": HIST_BINS[:-1], "count": h}))
         for f, parts in scan.items():
@@ -361,21 +420,22 @@ def main():
     levels = (peers[peers["quarter"] == REVIEW_QUARTER].assign(level=lambda d: d["compare_level"].replace("", "all lines"))
               .groupby(["arm", "level"]).size().rename("peer_rows").reset_index())
     levels.to_csv(OUT / "comparison_levels.csv", index=False)
+    pd.DataFrame(level_rows).to_csv(OUT / "comparison_levels_all_pairs.csv", index=False)
 
     tr_now = tr[tr["quarter"] == REVIEW_QUARTER]
     trait_t = pd.DataFrame([
         {"trait": "recent_merger", "banks": int(tr_now["recent_merger"].sum()),
          "of_which_failed_bank_acquisition": int((tr_now["recent_merger"].eq(1) & tr_now["failed_bank"]).sum()),
-         "absorbed_but_below_materiality": int(((tr_now["n_absorbed"] > 0) & tr_now["recent_merger"].eq(0)).sum())},
+         "absorbed_but_below_materiality": int(((tr_now["n_absorbed"] > 0) & tr_now["recent_merger"].eq(0)).sum()),
+         "unknown": int(tr_now["recent_merger"].isna().sum())},
         {"trait": "new_bank", "banks": int(tr_now["new_bank"].sum()), "unknown": int(tr_now["new_bank"].isna().sum())}])
     trait_t.to_csv(OUT / "traits_summary.csv", index=False)
     ev_now = events[(events["effective"] > pd.Timestamp(c.quarter_end(c.quarter_shift(REVIEW_QUARTER, -PARAMS["MERGER_LOOKBACK"]))))
                     & (events["effective"] <= pd.Timestamp(c.quarter_end(REVIEW_QUARTER)))]
     ev_t = ev_now.groupby(["code", "affiliate"]).size().rename("events").reset_index()
     ev_t.to_csv(OUT / "merger_events.csv", index=False)
-    ev_x = ev_now.assign(same_hc=lambda d: (d["hc_closed"] > 0) & (d["hc_closed"] == d["hc_acquirer"]),
-                         pooling=lambda d: d["method"] == POOLING, code_224=lambda d: d["code"].isin(AFFILIATE_CODES))
-    aff_t = pd.DataFrame([{"test": k, "events": int(ev_x[k].sum())} for k in ["code_224", "pooling", "same_hc", "affiliate"]])
+    aff_t = pd.DataFrame([{"test": k, "events": int(ev_now[k].sum()),
+                           "decides": k == "same_hc_held"} for k in ["code_224", "pooling", "same_hc", "same_hc_held"]])
     aff_t.to_csv(OUT / "affiliate_tests.csv", index=False)
 
     names = bq[bq["quarter"] == REVIEW_QUARTER].set_index("cert")[["name", "assets"]]
@@ -407,7 +467,9 @@ def main():
         "Target status by arm and quarter": c.md_table(status),
         f"Share of peers passing the Rule 3 gate, {REVIEW_QUARTER}": c.md_table(rule3_share),
         f"Median of each group's median combined score, {REVIEW_QUARTER}": c.md_table(med),
-        f"Comparison levels used (granularity rule), {REVIEW_QUARTER}": c.md_table(levels),
+        f"Comparison levels used (granularity rule), {REVIEW_QUARTER}, peers chosen": c.md_table(levels),
+        f"Comparison levels for every pair of banks, {REVIEW_QUARTER}": c.md_table(
+            pd.DataFrame(level_rows).query("quarter == @REVIEW_QUARTER")),
         "Indicator gate triggers by quarter": c.md_table(trig),
         f"M5 and its variants: targets each indicator gate applied to, {REVIEW_QUARTER}": c.md_table(m5_applied),
         f"Review: M4 targets with no peer, {REVIEW_QUARTER}": c.md_table(zero),
