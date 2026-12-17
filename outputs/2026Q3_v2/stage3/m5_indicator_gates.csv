@@ -1,0 +1,10 @@
+arm,gate,targets,median_peers,peers_0,low_similarity,median_peers_in_m4
+M5,ind_card_lines,46,0.0,28,46,2.0
+M5,ind_fid_assets,93,11.0,7,34,13.0
+M5,ind_serviced,21,0.0,11,20,15.0
+M5L,ind_card_lines,46,1.0,14,45,2.0
+M5L,ind_fid_assets,93,11.0,4,33,13.0
+M5L,ind_serviced,21,2.0,8,19,15.0
+M5Lt,ind_card_lines,46,2.0,10,45,2.0
+M5Lt,ind_fid_assets,93,13.0,1,19,13.0
+M5Lt,ind_serviced,21,3.0,6,17,15.0

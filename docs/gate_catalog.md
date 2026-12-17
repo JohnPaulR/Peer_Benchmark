@@ -1,6 +1,6 @@
 # Matching gates: purpose, state and research needed
 
-Updated 16 December 2026 · as-of quarter 2026Q3 · variable set v2
+Updated 17 December 2026 · as-of quarter 2026Q3 · variable set v2
 
 A matching gate is a test a candidate bank must pass before it can be a peer of a target bank. The
 score ranks the banks that pass; a gate decides who is allowed to be ranked at all. This page lists
@@ -10,19 +10,34 @@ are in `docs/project_status.md`.)
 
 ## 1. Summary
 
-**Three gates are built, all from Rule 3 of the build instructions. Nothing else is built.** The
-size ladder and the similarity floor are specified and belong to Stage 3. The indicator gates and
-the trait gates (recent merger, new bank and the rest) are proposals that came out of the reviews
-and JP's request of 16 December; none has an agreed threshold.
+**Every gate in the catalog is now built** (Stage 3, 17 December), in `config/gate_catalog.csv` and
+`common.gate_pass`, each with three states: **Require**, **Allow** or **Exclude**. The default
+states reproduce Rule 3 exactly, so M4 is still the arm the build instructions specify. The other
+gates sit at Allow by default and are switched on by named arms: M5 (indicator gates) and the
+variants M4n1, M4xm, M5L and M5Lt. The size ladder and the similarity floor are built as Rules 5
+and 6. Results are in `docs/stage3_matching.md`.
 
 | State | Meaning | Gates |
 |---|---|---|
-| **Built** | In `common.py`, tested, run on the data | Main family, dominant line, fee line |
-| **Specified** | In the build instructions; to be built at Stage 3 | Size ladder, similarity floor |
-| **Proposed** | Evidence gathered and a design suggested; JP has not approved it | Indicator gates (servicing, custody, card lines), recent merger, new bank |
+| **Built, on by default** | Require in M4 | Main family, dominant line, fee line; size ladder; similarity floor |
+| **Built, off by default** | Allow in M4; Require or Exclude in a named arm | Indicator gates (servicing, custody, card lines), recent merger, new bank, same call form |
 | **Idea** | Named, not yet examined | Other indicators, charter, ownership, geography |
-| **Not recommended** | Examined and advised against | Call form |
+| **Not recommended** | Examined and advised against as a default | Call form as a hard split |
 | **Never** | Ruled out by the build instructions | Any outcome; specialty class as an input |
+
+`config/gate_catalog.csv`:
+
+| gate_id | Kind | Default | Arms that change it |
+|---|---|---|---|
+| `main_family` | business line | Require | M4n1 lets one family miss |
+| `dominant_line` | business line | Require | — |
+| `fee_line` | business line | Require | — |
+| `ind_serviced` | indicator | Allow | Require in M5, M5L, M5Lt |
+| `ind_fid_assets` | indicator | Allow | Require in M5, M5L, M5Lt |
+| `ind_card_lines` | indicator | Allow | Require in M5, M5L, M5Lt |
+| `recent_merger` | trait | Allow | Exclude in M4xm |
+| `new_bank` | trait | Allow | — |
+| `same_form` | same as target | Allow | — |
 
 ## 2. Built: the business-mix gates (Rule 3)
 
@@ -79,25 +94,25 @@ similarity floor; `outputs/2026Q3_v2/stage2/gate_pool_by_group.csv`):
   gives interchange and programme fees for enough of these banks to build a line. RIS does not
   carry those items.
 
-## 3. Specified for Stage 3: size and similarity (Rules 5 and 6)
+## 3. Built at Stage 3: size and similarity (Rules 5 and 6)
 
 | Gate | Purpose | Test | State |
 |---|---|---|---|
-| **Size band and ladder** | Peers of similar size; a specialist may trade size for business match | Candidate's assets within 0.5–1.5× the target's. A specialist with fewer than ten qualifying banks widens to 0.33–3×, then 0.2–5×, then no limit. The step used is recorded. | Parameters in `common.PARAMS`; ladder not built |
-| **Similarity floor** | No peer below a minimum likeness | Combined overlap score ≥ `SIM_FLOOR` (0.60 to start). At most 20 peers, never padded; a group under ten is flagged. | Not built |
+| **Size band and ladder** | Peers of similar size; a specialist may trade size for business match | Candidate's assets within 0.5–1.5× the target's. A specialist or fee-based bank with fewer than ten qualifying banks widens to 0.33–3×, then 0.2–5×, then no limit. The step used is recorded. | Built |
+| **Similarity floor** | No peer below a minimum likeness | Combined overlap score ≥ `SIM_FLOOR` (0.60 to start). At most 20 peers, never padded; a group under ten is flagged. | Built; 0.72 proposed |
 
 **Research**
 
-- `SIM_FLOOR` is the least certain parameter in the build instructions. It is to be proposed at the
-  Stage 3 gate from the score distributions of random and matched pairs.
-- Does a fee-based bank climb the ladder? My reading of Rule 5 is yes, since Rule 2 calls it a
-  specialist. JP to confirm (open decision 9).
-- Whether diversified banks with too few peers should get a ladder is a rule change. Evidence will
-  be in the Stage 3 report.
+- `SIM_FLOOR`: at 0.60 the floor hardly acts (98% of gate-passing similar-size pairs clear it, and
+  it removes 1.3% of M4's peers). Proposed 0.72, the equal-error point between similar-size pairs
+  and gate-passing pairs. Stage 3 decision 1.
+- Fee-based banks climb the ladder (JP, 17 Dec). Their median in M4 is 13 peers.
+- Diversified banks with too few peers: 37 get none in M4 (JPMorgan Chase, Morgan Stanley, Ally,
+  USAA and others). A ladder for them would be a rule change; Stage 3 decision 4.
 - Composition depends on size, so each arm's peers should be reported by size as well as by match.
 - In the user pane, size is better shown as its own control (a band) than as a three-state gate.
 
-## 4. Proposed: indicator gates (arm M5)
+## 4. Built, off by default: indicator gates (arm M5)
 
 **Purpose.** Some businesses do not sit on the balance sheet, so the asset mix cannot see them: loan
 servicing, custody and trust, card programmes, securitization. The indicators can. The build
@@ -110,9 +125,9 @@ category that reflects it.
 
 | Indicator | Strong signal | Banks | Category reflects it | State |
 |---|---|---|---|---|
-| `i_serviced` loans serviced for others ÷ assets | above 1× | 41 | 10 | Proposed |
-| `i_fid_assets` fiduciary and custody assets ÷ assets | above 10× | 95 | 81 | Proposed |
-| `i_card_lines` unused card lines ÷ assets | above 1× | 17 | 6 | Proposed |
+| `i_serviced` loans serviced for others ÷ assets | above 1× | 41 | 10 | Built (M5) |
+| `i_fid_assets` fiduciary and custody assets ÷ assets | above 10× | 95 | 81 | Built (M5) |
+| `i_card_lines` unused card lines ÷ assets | above 1× | 17 | 6 | Built (M5) |
 | `i_securitized` securitized loans ÷ assets | above 25% | 14 | 4 | Proposed; needs a definition first |
 | `i_unused_commit` unused commitments excluding cards ÷ assets | above 50% | 14 | not measured | Idea; new in v2 |
 | `i_hfs` loans held for sale ÷ assets | — | — | — | Idea |
@@ -125,9 +140,20 @@ must hold at least a set fraction of the target's ratio, compared on the log sca
 column of the mapping file). Optionally the reverse too: a target without the activity excludes
 candidates far above the trigger.
 
-**Research needed before M5 is built**
+**As built** (`config/thresholds.md`, fixed before any arm was scored): a bank triggers a gate when
+its ratio is above the median plus two robust standard deviations of the log ratio, among banks with
+the activity, by quarter. A candidate passes at half the target's ratio. One-sided. 2026Q3 triggers:
+loans serviced 1.76× assets (21 banks), fiduciary assets 10.75× (94), unused card lines 6.6% (46).
 
-1. *Trigger and pass levels.* None is set. The "strong signal" levels above were chosen to describe
+**Finding (Stage 3).** Pass at half the target's ratio leaves the card-line and servicing banks with
+a median of 0 peers, because a triggered bank is an outlier and a diversified bank cannot climb the
+ladder. Variant M5L adds the ladder; M5Lt also passes any candidate at or above the trigger (card
+lines median 2 peers, servicing 3, custody 13). Stage 3 decision 2.
+
+**Research, now partly answered**
+
+1. *Trigger and pass levels.* Set as above; the levels have not been reviewed by anyone who knows
+   these businesses. Originally: none was set. The "strong signal" levels above were chosen to describe
    the problem, not to gate on. They should be set from each indicator's distribution (for example a
    break in the upper tail) and fixed in `config/thresholds.md` before any arm is scored, so that
    they are not tuned to results.
@@ -147,7 +173,7 @@ candidates far above the trigger.
 7. *Reporting basis.* Fiduciary assets use the December value; the others are four-quarter
    averages.
 
-## 5. Proposed: trait gates
+## 5. Built, off by default: trait gates
 
 A trait gate is a yes/no fact about a bank, not a share of its business. The default for every
 trait gate is **Allow** (no effect), so that the default match is the one the build instructions
@@ -159,7 +185,15 @@ specify.
 its four-quarter window, and its recent results carry deal accounting. A user may not want it as a
 peer; a user at a bank that has just merged may want peers that have.
 
-**Evidence** (RIS merger file `MERG`, 28,594 records; not yet in the pipeline):
+**As built** (Stage 3): absorptions (codes 221, 222, 223, 225) and failed-bank acquisitions (211,
+213, 215) in the last four quarters, with absorbed assets at least 10% of the acquirer's assets a
+year earlier. Affiliate consolidations are left out: code 224, the pooling method, or the same
+holding company the quarter before the deal. 98 banks are recent acquirers in 2026Q3 (5 through
+failed banks); 29 affiliate consolidations were left out. Excluding them (M4xm) moves the banks
+without a peer from 48 to 49.
+
+**Evidence before it was built** (RIS merger file `MERG`, 28,594 records; counts include affiliate
+consolidations):
 
 - In the year to 2026Q3, 147 banks in the universe (3.4%) absorbed another institution. For 119 of
   them the absorbed bank's last reported assets were at least 10% of the acquirer's pre-deal assets,
@@ -167,17 +201,18 @@ peer; a user at a bank that has just merged may want peers that have.
 - Median one-year asset growth is 31% for acquirers and 3% for other banks.
 - 105 other banks grew more than 25% in a year with no merger on record.
 
-**Proposed definition.** Absorbed institutions in the last four quarters with combined last-reported
+**Definition proposed on 16 Dec (now built, above).** Absorbed institutions in the last four quarters with combined last-reported
 assets of at least 10% of the acquirer's assets a year earlier. Default state Allow; Stage 4 tests
 Exclude as a sensitivity (does removing recent acquirers improve peer quality or stability?).
 
 **Research needed**
 
-1. *Decode the merger type fields* (`CODE2XX` values such as 223 and 224, `MERGMETH` 1 to 3). Until
-   then an acquisition cannot be told from a group combining its own charters, which changes the
-   bank's size but not its business.
-2. *Holding-company test.* Check whether the structure file ties both banks to one parent before the
-   deal, as a second way to find affiliate consolidations.
+1. *Decode the merger type fields.* Done from FDIC's documentation: 223 merger, 221 absorption,
+   222 consolidation, 225 partial purchase and assumption, 211/213/215 failed-bank acquisitions,
+   224 affiliate merger; `MERGMETH` 1 pooling, 2 purchase, 3 failed institution. Not checked bank
+   by bank.
+2. *Holding-company test.* Done: same `RSSDHCR` the quarter before the deal finds 20 events in the
+   year to 2026Q3, code 224 finds 25, pooling 27; together 29.
 3. *Materiality and lookback.* 10% and four quarters are proposals. The lookback should match the
    profile window, since that is what the merger distorts.
 4. *Branch and portfolio purchases* are not in the merger file. The 105 fast growers may include
@@ -188,6 +223,9 @@ Exclude as a sensitivity (does removing recent acquirers improve peer quality or
 6. *Failed-bank acquisitions* may deserve their own value, since the acquirer did not choose the mix.
 
 ### New bank
+
+**Built** (Stage 3): flag when the bank is under three years old at the quarter end, from `ESTYMD`.
+27 banks in 2026Q3. Gate at Allow; no arm uses it yet.
 
 **Purpose.** A bank under three years old holds cash and securities while it builds a loan book, and
 the rules read that as a business model: 14 of the 45 Liquidity specialists are under three years
@@ -202,9 +240,9 @@ and not a new business.
 against 051 is predicted by size (AUC 0.64) and hardly better with the business mix added (0.65). A
 hard split would raise the banks short of peers from 289 to 477, and 82 banks changed form between
 2023Q3 and 2026Q3. Form 031 marks international activity poorly: only 31 of 81 filers report foreign
-deposits. JP has not yet confirmed "one pool" (open decision 4). If a form control is wanted in the
-pane it can exist with default Allow. **Still needed at Stage 3:** when a bank that reports trading
-revenue is compared with a 051 bank, `r_trade` is merged into other income for that pair.
+deposits. **JP chose one pool (17 Dec).** `same_form` is in the catalog at Allow for the pane. When
+a bank that reports trading revenue is compared with a 051 bank, `r_trade` is merged into other
+income for that pair (built).
 
 ### Specialty class, charter, ownership, geography
 
@@ -219,7 +257,7 @@ revenue is compared with a 051 bank, `r_trade` is merged into other income for t
 - **Geography** (state, region, metro or rural): Idea only. Common in today's peer tools; it cuts
   pools hard, so it should never be on by default.
 
-## 6. Proposed: user control of the gates
+## 6. User control of the gates (catalog built; pane not in scope)
 
 JP's idea (16 December): show the user the default gates for their bank and let them set each one.
 
@@ -239,11 +277,11 @@ JP's idea (16 December): show the user the default gates for their bank and let 
 
 **Research and decisions needed**
 
-1. *Approval of the design* (open decision 5). It decides how Stage 3 is written.
-2. *What Exclude means for a business line.* Proposed: the line is one of the candidate's main
-   families. The alternative is a fixed share. Not tested.
-3. *"At least N"* changes Rule 3 when it is not "all". It should be reported as a variant, not
-   folded into M4.
+1. *Approval of the design.* Approved 17 Dec and built.
+2. *What Exclude means for a business line.* Built as proposed: the line is one of the candidate's
+   main families (or its dominant or fee line). Fixture-tested; no arm uses it.
+3. *"At least N"* is built as `MATCH_MISS_ALLOWED` and reported as variant M4n1: diversified banks
+   without a peer fall from 37 to 7, and 23% of its peers fail the full gate.
 4. *Evaluation.* Stage 4 measures the default states and named variants only. A user's custom
    selection is not evaluated, which is why the custom mark matters.
 5. *Power BI.* Whether gates and scores can be recalculated at query time is untested. It is a
@@ -265,9 +303,7 @@ performs better" filter, not to the gate catalog.
 
 | Priority | Item | Blocks |
 |---|---|---|
-| Before Stage 3 is written | Approve or reject the gate-catalog design; define Exclude for a business line | Stage 3 structure |
-| Before arm M5 | Indicator trigger and pass levels, set from distributions and fixed in advance; one-sided or two-sided; one definition of `i_securitized` | M5 |
-| Before the M&A gate | Decode the merger type fields; holding-company test; materiality and lookback | M&A gate |
-| Stage 3 gate | `SIM_FLOOR`; large diversified banks without peers; fee-based banks and the ladder | Stage 4 |
-| Stage 4 | Cost of "at least N"; `SPECIALIST_SHARE` and `MAIN_COVERAGE` sensitivity; M&A Allow against Exclude | Findings |
-| Can wait | Schedule RI-E split of other income; new-bank age cut; charter and ownership fields; branch purchases; Power BI query-time test | Later rounds |
+| Stage 3 gate | `SIM_FLOOR`; M5 design (ladder, pass at trigger); "at least N"; large diversified banks without peers | Stage 4 |
+| Stage 4 | Cost of "at least N"; `SPECIALIST_SHARE` and `MAIN_COVERAGE` sensitivity; M&A Allow against Exclude; M5 against M5Lt | Findings |
+| Before `i_securitized` gates anything | One definition every form supports | — |
+| Can wait | Schedule RI-E split of other income; new-bank age cut; charter and ownership fields; branch purchases; merger decoding checked bank by bank; Power BI query-time test | Later rounds |

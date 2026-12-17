@@ -43,11 +43,14 @@ Keep both current: update them at every stage gate and whenever JP makes a decis
 
 | Path | What it is |
 |---|---|
-| `00_discovery.py`, `01_profile.py`, `02_main_lines.py` | Stages 0 to 2. Stage 3 (`03_…`) is next. |
-| `common.py` | Paths, `PARAMS`, the mapping loader and formula evaluator, profile builder, Rules 1 to 3 |
+| `00_discovery.py` … `03_match.py` | Stages 0 to 3. Stage 4 (`04_…`, evaluation) is next. |
+| `common.py` | Paths, `PARAMS`, the mapping loader and formula evaluator, profile builder, Rules 1 to 3, the matcher (overlap, gates, ladder, selection) |
 | `run_all.py` | Runs the stages in order |
 | `config/business_model_map.csv` | The variable set: one row per line, form and date range |
 | `config/varset_changelog.md` | What changed in each variable set and why |
+| `config/gate_catalog.csv` | The matching gates and their default states (Require / Allow / Exclude). Arms are sets of states. |
+| `config/thresholds.md` | Indicator-gate levels and Stage 4 thresholds, fixed before results are seen |
+| `config/m0_loan_lines.csv` | The 13 loan lines of arm M0 (today's method) |
 | `config/specialty_classes.csv` | Existing classes (card, trust, bankers' bank…). Labels and checks only; never an input to matching |
 | `config/stage0_*.csv` | Candidate fields, accounting identities and flow checks behind the mapping |
 | `analysis/` | Reviews that are not stages: variable review, category validity, call-form review |
@@ -58,8 +61,8 @@ Keep both current: update them at every stage gate and whenever JP makes a decis
 
 ## Running
 
-- `python run_all.py` runs Stages 0 to 2 (about three minutes with the panel cached; the first run
-  downloads about 1 GB from FDIC and FFIEC).
+- `python run_all.py` runs Stages 0 to 3 (about seven minutes with the panel cached; Stage 3 alone
+  takes about four; the first run downloads about 1 GB from FDIC and FFIEC).
 - `python -m pytest -q` runs every test.
 - `python analysis/<script>.py` runs a review; these need scikit-learn, scipy and matplotlib.
 - Downloaded data is untrusted. Run ad-hoc Python that reads it with `python -I`.
@@ -67,7 +70,7 @@ Keep both current: update them at every stage gate and whenever JP makes a decis
 ## Data
 
 - **FDIC RIS bulk CSV**, 2016Q1 onward, forms 031, 041 and 051 (form 002 is excluded). Files `FTS`,
-  `CDI`, `RAT`, `STRU`; `MERG` (mergers) is in the zips but not yet used. Field names are FDIC
+  `CDI`, `RAT`, `STRU`; `MERG` (mergers) is read by Stage 3 for the recent-merger trait. Field names are FDIC
   mnemonics, the same on every form. The column set never changes, so a column existing proves
   nothing: check that it is filled.
 - **FFIEC bulk Call Report data**, used only for Schedule RC-O item 10 (bankers' bank class).

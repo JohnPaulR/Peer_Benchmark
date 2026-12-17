@@ -1,0 +1,6 @@
+rule,value
+More alike than 95% of all pairs,0.788
+More alike than 95% of pairs of similar size (first band),0.8
+Equal error: share of similar-size pairs above = share of gate-passing similar-size pairs below,0.72
+Median of gate-passing pairs of similar size,0.752
+Starting value in the build instructions,0.6

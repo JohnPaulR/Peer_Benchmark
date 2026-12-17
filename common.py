@@ -12,6 +12,7 @@ import logging
 import re
 import time
 import zipfile
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
@@ -32,6 +33,8 @@ DATA_FFIEC = ROOT / "data" / "raw" / "ffiec"     # FFIEC bulk Call Report zips, 
 DATA_INTERIM = ROOT / "data" / "interim"
 MAP_FILE = CONFIG / "business_model_map.csv"
 CLASS_FILE = CONFIG / "specialty_classes.csv"
+GATE_FILE = CONFIG / "gate_catalog.csv"           # matching gates and their default states
+M0_FILE = CONFIG / "m0_loan_lines.csv"           # arm M0: the 13 loan lines used today
 PANEL_FILE = DATA_INTERIM / "ris_panel.parquet"
 
 RIS_CSV_URL = "https://www.fdic.gov/foia/ris/risdata/csv/"
@@ -46,14 +49,15 @@ FFIEC_URL = "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx"
 # (K656), banker's bank deduction (K657) and deduction limit (K658).
 FFIEC_ITEMS = {"RCO": ["K656", "K657", "K658"]}
 
-RIS_FILES = ["FTS", "CDI", "RAT", "STRU"]      # MERG is not needed
+RIS_FILES = ["FTS", "CDI", "RAT", "STRU"]      # panel files; Stage 3 reads MERG (mergers) on its own
 FILE_PRIORITY = {f: i for i, f in enumerate(RIS_FILES)}
 FORMS = ["031", "041", "051"]                  # form 002 (insured branches) is excluded
 MAP_COLUMNS = ["line_id", "block", "family", "form", "valid_from", "valid_to",
                "formula", "rollup_to", "agg", "confidence", "note", "label", "scale"]
 SCALES = ["", "log"]                           # how a variable is compared: as it is, or as log(1 + x)
 COMPOSITION_BLOCKS = ["asset", "funding", "revenue"]
-VALUE_BLOCKS = ["indicator", "flag"]           # single values, not shares of a total
+VALUE_BLOCKS = ["indicator", "flag", "baseline"]   # single values, not shares of a total
+# "baseline" is used only by config/m0_loan_lines.csv: the loan lines of today's method (arm M0).
 # Line IDs with a fixed role. Their formulas (the denominators) live in the mapping file.
 BLOCK_TOTAL_ID = {"asset": "a_total", "funding": "f_total", "revenue": "r_total"}
 BLOCK_RESIDUAL = {"asset": "a_other", "funding": "f_other", "revenue": "r_other"}
@@ -81,6 +85,21 @@ PARAMS = {
     "GATE_RATIO": 0.50,         # candidate share required, as a multiple of the target's share
     "BAND_STEPS": [(0.5, 1.5), (0.33, 3.0), (0.2, 5.0), None],   # size bands, x target assets; None = no limit
     "MIN_PEERS": 10,            # a specialist widens its band while fewer qualify
+    "W_ASSET": 0.50,            # weights in the combined score (Rule 4)
+    "W_FUND": 0.30,
+    "W_REV": 0.20,
+    "SIM_FLOOR": 0.60,          # lowest combined score that counts as a peer (Rule 6); least certain value
+    "MAX_PEERS": 20,            # most peers returned
+    # Added since the build instructions (gate catalog, JP 16-17 Dec 2026). Starting values, not tuned.
+    "MATCH_MISS_ALLOWED": 0,    # main-family requirements a candidate may fail; 0 = all must pass (Rule 3)
+    "INDICATOR_TRIGGER_Z": 2.0, # an indicator gate applies when the target sits this many robust SDs above
+                                # the median of the banks with the activity, on a log scale
+    "INDICATOR_PASS_RATIO": 0.50,   # a candidate must then hold this multiple of the target's value
+    "INDICATOR_PASS_AT_TRIGGER": False,  # variant: a candidate at or above the trigger also passes
+    "INDICATOR_LADDER": False,  # variant: a target an indicator gate applies to climbs the size ladder
+    "MERGER_LOOKBACK": 4,       # quarters in which an absorption counts as recent (the profile window)
+    "MERGER_MATERIALITY": 0.10, # absorbed assets as a share of the acquirer's assets four quarters before
+    "NEW_BANK_YEARS": 3,        # a bank established less than this many years before the quarter-end
 }
 
 # Break detection (coverage report): a jump between adjacent quarters in a line's industry share.
@@ -424,14 +443,16 @@ def build_lines(panel: pd.DataFrame, m: pd.DataFrame) -> pd.DataFrame:
 
 # --------------------------------------------------------------------------- panel
 def needed_fields() -> set[str]:
-    """RIS fields every stage needs: Stage 0 candidates, identity inputs, the mapping file and
-    the specialty-class rules. One set, so every stage shares one cached panel."""
+    """RIS fields every stage needs: Stage 0 candidates, identity inputs, the mapping file, the
+    M0 loan lines and the specialty-class rules. One set, so every stage shares one cached panel."""
     read = lambda name: pd.read_csv(CONFIG / name, dtype=str, keep_default_na=False)
     fields = set(read("stage0_candidates.csv")["field"]) | {"REPDTE"}
     ident = read("stage0_identities.csv")
     for col in ["lhs", "rhs"]:
         fields |= {f for s in ident[col] for f in formula_fields(s)}
     fields |= {f for s in load_map()["formula"] for f in formula_fields(s)}
+    if M0_FILE.exists():
+        fields |= {f for s in load_map(M0_FILE)["formula"] for f in formula_fields(s)}
     ffiec = {i for items in FFIEC_ITEMS.values() for i in items}
     for s in load_classes()["rule"]:
         fields |= {f.removesuffix("_TTM") for f in formula_fields(s)} - ffiec
@@ -947,3 +968,458 @@ def gate_matrix(req: pd.DataFrame, features: pd.DataFrame, quarter: str) -> pd.D
         need = g["required_share"].to_numpy()[:, None]
         ok[rows] &= np.nan_to_num(held, nan=-np.inf)[None, :] >= need - 1e-12
     return pd.DataFrame(ok, index=certs, columns=certs)
+
+
+# --------------------------------------------------------------------------- matching (Rules 4 to 6)
+GATE_STATES = ("require", "allow", "exclude")
+GATE_KINDS = ("business_line", "indicator", "trait", "same_as_target")
+REQ_LEVELS = ("family", "line", "revenue")      # Rule 3 requirement levels; one business-line gate each
+# How each arm ranks candidates: the pair measure it uses and whether higher is better.
+METHODS = {"m0": ("d_m0", False), "m1": ("d_m1", False), "m2": ("o_asset", True),
+           "m2w": ("d_m2w", False), "combined": ("s", True)}
+EPS = 1e-12
+
+
+def load_gate_catalog(path: Path = GATE_FILE) -> pd.DataFrame:
+    """The matching gates: one row per gate with its kind, the variable it tests and its default
+    state. The default states reproduce arm M4 of the build instructions."""
+    g = pd.read_csv(path, dtype=str, keep_default_na=False)
+    need = ["gate_id", "kind", "variable", "default_state", "status", "purpose", "test", "note"]
+    missing = [x for x in need if x not in g.columns]
+    if missing or g["gate_id"].duplicated().any():
+        raise ValueError(f"gate catalog: missing columns {missing} or duplicate gate_id")
+    if not g["kind"].isin(GATE_KINDS).all() or not g["default_state"].isin(GATE_STATES).all():
+        raise ValueError("gate catalog: unknown kind or default state")
+    if sorted(g.loc[g["kind"] == "business_line", "variable"]) != sorted(REQ_LEVELS):
+        raise ValueError(f"gate catalog needs one business_line gate per level {REQ_LEVELS}")
+    return g
+
+
+def gate_states(catalog: pd.DataFrame, overrides: dict | None = None) -> dict:
+    """State of every gate: the catalog default, changed where `overrides` says so."""
+    s = dict(zip(catalog["gate_id"], catalog["default_state"]))
+    for k, v in (overrides or {}).items():
+        if k not in s:
+            raise KeyError(f"no gate {k!r} in the catalog")
+        if v not in GATE_STATES:
+            raise ValueError(f"gate {k}: state {v!r} is not one of {GATE_STATES}")
+        s[k] = v
+    return s
+
+
+def indicator_trigger(values, z: float, min_banks: int = 20) -> float:
+    """Level at which an indicator gate applies, in one quarter: `z` robust standard deviations
+    (1.4826 x MAD) above the median of the banks that have the activity (value above zero), on a
+    log10 scale. Set from the indicator's own distribution, never from matching results. NaN when
+    fewer than `min_banks` banks have the activity or the spread is zero."""
+    v = pd.Series(values, dtype=float).dropna()
+    v = v[v > 0]
+    if len(v) < min_banks:
+        return np.nan
+    lv = np.log10(v)
+    med = lv.median()
+    mad = 1.4826 * (lv - med).abs().median()
+    return float(10 ** (med + z * mad)) if mad > 0 else np.nan
+
+
+@dataclass
+class MatchQuarter:
+    """Everything the matcher needs for one quarter, with banks in one fixed order (`certs`)."""
+    quarter: str
+    certs: np.ndarray
+    assets: np.ndarray
+    group: np.ndarray                 # 'diversified', 'specialist' or 'fee_based'
+    has_rev: np.ndarray               # a usable revenue mix (revenue_mix_ok)
+    blocks: dict                      # block -> composition data (see _composition)
+    m0: np.ndarray                    # banks x M0 loan lines; NaN where a line is missing
+    m0_lines: list
+    req: pd.DataFrame                 # Rule 3 requirements of this quarter
+    feat: pd.DataFrame                # gate_features, rows in `certs` order
+    is_main: pd.DataFrame             # banks x families: the family is a main family
+    dominant: np.ndarray              # dominant line or ''
+    fee_line: np.ndarray              # fee line or ''
+    ind: dict                         # indicator line -> values
+    trig: dict                        # indicator line -> trigger level
+    traits: dict                      # trait -> values (1.0 / 0.0 / NaN), or text for same_as_target
+    labels: dict = field(default_factory=dict)
+
+
+def _composition(prof_q: pd.DataFrame, block: str, certs: np.ndarray, rollup: dict, valid: np.ndarray) -> dict:
+    """One composition block as a matrix (banks x lines; NaN where a line cannot be built) with
+    each line's family and rollup line, and each bank's pattern of unbuilt lines. A bank with no
+    usable value in the block (or `valid` False) gets pattern -1 and is never compared on it."""
+    p = prof_q[prof_q["block"] == block]
+    lines = sorted(p["line_id"].unique())
+    X = p.pivot(index="cert", columns="line_id", values="value").reindex(index=certs, columns=lines)
+    X = X.to_numpy(dtype=float)
+    fam = p.drop_duplicates("line_id").set_index("line_id")["family"].reindex(lines).fillna("").tolist()
+    roll = [rollup.get(ln, "") for ln in lines]
+    bad = ~valid | np.isnan(X).all(1) | ~(np.nansum(X, 1) > 0)
+    keys = [frozenset(np.array(lines)[np.isnan(r)]) for r in X]
+    patterns, pattern = [], np.full(len(certs), -1)
+    for i, k in enumerate(keys):
+        if bad[i]:
+            continue
+        if k not in patterns:
+            patterns.append(k)
+        pattern[i] = patterns.index(k)
+    return {"block": block, "X": X, "lines": lines, "index": {ln: i for i, ln in enumerate(lines)},
+            "fam": fam, "rollup": roll, "pattern": pattern, "patterns": patterns, "cells": {}}
+
+
+def comparison_cells(B: dict, unbuilt: frozenset) -> tuple[list, str]:
+    """Granularity rule for one pair of banks: the cells their block is compared in.
+
+    Lines both banks can build are compared one by one. A line either bank cannot build is merged
+    with the line its amount sits in. For an asset line whose rollup line is in its own family
+    (an unsplit line) the whole family is compared at family level, as the build instructions
+    say. Returns the cells (arrays of line positions) and a label naming what was merged ('' when
+    every line is compared on its own)."""
+    if unbuilt in B["cells"]:
+        return B["cells"][unbuilt]
+    idx, n = B["index"], len(B["lines"])
+    parent = list(range(n))
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    def union(a, b):
+        parent[find(a)] = find(b)
+
+    labels = set()
+    for ln in sorted(unbuilt):
+        i = idx[ln]
+        r = B["rollup"][i]
+        if r not in idx:
+            raise ValueError(f"{B['block']} line {ln} cannot be built and its rollup line {r!r} is not in the block")
+        f = B["fam"][i]
+        if B["block"] == "asset" and f and B["fam"][idx[r]] == f:
+            for j in range(n):
+                if B["fam"][j] == f:
+                    union(i, j)
+            labels.add(f"{f}: family level")
+        else:
+            union(i, idx[r])
+            labels.add(f"{ln} with {r}")
+    roots = {}
+    for j in range(n):
+        roots.setdefault(find(j), []).append(j)
+    out = ([np.array(v) for _, v in sorted(roots.items())], "; ".join(sorted(labels)))
+    B["cells"][unbuilt] = out
+    return out
+
+
+def block_pairs(B: dict, rows: np.ndarray, kinds: tuple) -> tuple[dict, np.ndarray, list]:
+    """Pair measures within one composition block, targets `rows` against every bank.
+
+    kinds: 'overlap' (Rule 4: sum over cells of the smaller share), 'sq' (squared distance) and
+    'wsq' (squared distance weighted by the two banks' average share: arm M2w). Each is computed
+    over the cells of comparison_cells, so the granularity rule applies to all of them. A pair
+    with an unusable bank is NaN. Also returns, per pair, an index into the list of comparison
+    labels."""
+    X0 = np.nan_to_num(B["X"], nan=0.0)
+    pat = B["pattern"]
+    n = len(pat)
+    out = {k: np.full((len(rows), n), np.nan) for k in kinds}
+    lvl = np.full((len(rows), n), -1, dtype=np.int16)
+    labels = []
+    rpat = pat[rows]
+    for p in np.unique(rpat[rpat >= 0]):
+        ri = np.flatnonzero(rpat == p)
+        A = X0[rows[ri]]
+        for q in np.unique(pat[pat >= 0]):
+            ci = np.flatnonzero(pat == q)
+            cells, label = comparison_cells(B, B["patterns"][p] | B["patterns"][q])
+            if label not in labels:
+                labels.append(label)
+            C = X0[ci]
+            acc = {k: np.zeros((len(ri), len(ci))) for k in kinds}
+            for cell in cells:
+                a = A[:, cell].sum(1)[:, None]
+                b = C[:, cell].sum(1)[None, :]
+                if "overlap" in acc:
+                    acc["overlap"] += np.minimum(a, b)
+                if "sq" in acc or "wsq" in acc:
+                    d2 = (a - b) ** 2
+                    if "sq" in acc:
+                        acc["sq"] += d2
+                    if "wsq" in acc:
+                        acc["wsq"] += 0.5 * (a + b) * d2
+            ix = np.ix_(ri, ci)
+            for k in kinds:
+                out[k][ix] = acc[k]
+            lvl[ix] = labels.index(label)
+    return out, lvl, labels
+
+
+def pair_scores(Q: MatchQuarter, rows: np.ndarray, params: dict = PARAMS) -> dict:
+    """Every pair measure the arms use, targets `rows` against every bank (rows x banks):
+    the three overlaps and the combined score (Rule 4), the squared distances of M0, M1 and M2w,
+    the size ratio (candidate over target assets) and the comparison labels."""
+    a, alvl, alab = block_pairs(Q.blocks["asset"], rows, ("overlap", "sq", "wsq"))
+    f, flvl, flab = block_pairs(Q.blocks["funding"], rows, ("overlap",))
+    r, rlvl, rlab = block_pairs(Q.blocks["revenue"], rows, ("overlap",))
+    s = params["W_ASSET"] * a["overlap"] + params["W_FUND"] * f["overlap"] + params["W_REV"] * r["overlap"]
+    m0 = Q.m0
+    d0 = ((m0[rows][:, None, :] - m0[None, :, :]) ** 2).sum(-1)       # NaN if either bank lacks a line
+    return {"o_asset": a["overlap"], "o_fund": f["overlap"], "o_rev": r["overlap"], "s": s,
+            "d_m0": d0, "d_m1": a["sq"], "d_m2w": a["wsq"],
+            "ratio": Q.assets[None, :] / Q.assets[rows][:, None],
+            "lvl": {"asset": (alvl, alab), "funding": (flvl, flab), "revenue": (rlvl, rlab)}}
+
+
+def gate_pass(Q: MatchQuarter, rows: np.ndarray, states: dict, catalog: pd.DataFrame, params: dict = PARAMS,
+              line_states: dict | None = None) -> tuple[np.ndarray, dict]:
+    """Which candidates pass the gates of targets `rows`, with each gate in its state.
+
+    Business-line gates (Rule 3): 'require' tests each of the target's requirements; a candidate
+    must pass every main-family requirement but MATCH_MISS_ALLOWED of them (at least one), and
+    every line or fee-line requirement. 'exclude' rejects a candidate that has the line: the
+    family is one of its main families, the line is its dominant line, or it is fee-based on
+    that fee line. A target whose business-line gates are on but which has no requirement has
+    nothing to be matched on, so no candidate passes. `line_states` ({family or line: state})
+    changes the state of single requirements of the targets (the user pane).
+
+    Indicator gates: 'require' applies only where the target is at or above the trigger; the
+    candidate must then hold INDICATOR_PASS_RATIO x the target's value (or, with
+    INDICATOR_PASS_AT_TRIGGER, that or the trigger, whichever is lower). 'exclude' rejects a
+    candidate at or above the trigger. Trait gates: 'require' passes a candidate with the trait,
+    'exclude' one without. same_as_target: same value as the target, or a different one. A
+    blank never passes a test, and a target with a blank indicator is left out of that gate.
+
+    Returns the pass matrix (rows x banks) and notes per target: which indicator gates applied
+    and which were left out because the target's value is missing."""
+    n, R = len(Q.certs), len(rows)
+    ok = np.ones((R, n), dtype=bool)
+    level_gate = dict(zip(catalog.loc[catalog["kind"] == "business_line", "variable"],
+                          catalog.loc[catalog["kind"] == "business_line", "gate_id"]))
+    tcerts = Q.certs[rows]
+    rq = Q.req[Q.req["cert"].isin(tcerts)].copy()
+    rq["row"] = pd.Series(np.arange(R), index=tcerts).reindex(rq["cert"]).to_numpy()
+    rq["state"] = rq["level"].map(lambda lv: states[level_gate[lv]])
+    if line_states:
+        bad = set(line_states.values()) - set(GATE_STATES)
+        if bad:
+            raise ValueError(f"unknown states {bad}")
+        rq["state"] = rq["key"].map(line_states).fillna(rq["state"])
+    fam_need = np.zeros(R, dtype=int)
+    fam_pass = np.zeros((R, n), dtype=np.int16)
+    for (lv, k, st), g in rq.groupby(["level", "key", "state"]):
+        rg = g["row"].to_numpy()
+        if st == "allow":
+            continue
+        if st == "require":
+            held = np.nan_to_num(Q.feat[k].to_numpy(dtype=float), nan=-np.inf) if k in Q.feat else np.full(n, -np.inf)
+            passed = held[None, :] >= g["required_share"].to_numpy()[:, None] - EPS
+            if lv == "family":
+                np.add.at(fam_pass, rg, passed.astype(np.int16))
+                np.add.at(fam_need, rg, 1)
+            else:
+                ok[rg] &= passed
+        else:
+            if lv == "family":
+                has = Q.is_main[k].to_numpy(dtype=bool) if k in Q.is_main else np.zeros(n, dtype=bool)
+            else:
+                has = (Q.dominant if lv == "line" else Q.fee_line) == k
+            ok[rg] &= ~has[None, :]
+    fr = fam_need > 0
+    need = np.maximum(1, fam_need[fr] - int(params["MATCH_MISS_ALLOWED"]))
+    ok[fr] &= fam_pass[fr] >= need[:, None]
+    if any(states[gid] == "require" for gid in level_gate.values()):
+        ok[~np.isin(tcerts, Q.req["cert"].to_numpy())] = False
+
+    notes = {"applied": [[] for _ in range(R)], "missing": [[] for _ in range(R)]}
+    for g in catalog[catalog["kind"] != "business_line"].itertuples():
+        st = states[g.gate_id]
+        if st == "allow":
+            continue
+        if g.kind == "indicator":
+            v, trig = Q.ind[g.variable], Q.trig[g.variable]
+            if st == "require":
+                vt = v[rows]
+                applies = ~np.isnan(vt) & (vt >= trig) if not np.isnan(trig) else np.zeros(R, dtype=bool)
+                vc = np.nan_to_num(v, nan=-np.inf)
+                need = params["INDICATOR_PASS_RATIO"] * vt[applies]
+                if params.get("INDICATOR_PASS_AT_TRIGGER"):
+                    need = np.minimum(need, trig)
+                ok[applies] &= vc[None, :] >= need[:, None] - EPS
+                for i in np.flatnonzero(applies):
+                    notes["applied"][i].append(g.gate_id)
+                for i in np.flatnonzero(np.isnan(vt)):
+                    notes["missing"][i].append(g.gate_id)
+            else:
+                has = ~(v < trig) if not np.isnan(trig) else np.isnan(v)
+                ok &= ~has[None, :]
+        elif g.kind == "trait":
+            t = Q.traits[g.variable]
+            ok &= ((t == 1.0) if st == "require" else (t == 0.0))[None, :]
+        else:
+            x = np.asarray(Q.traits[g.variable], dtype=object)
+            known = pd.notna(x) & (x != "")
+            same = (x[rows][:, None] == x[None, :]) & known[rows][:, None] & known[None, :]
+            ok &= same if st == "require" else (~same & known[rows][:, None] & known[None, :])
+    return ok, notes
+
+
+def _order(score: np.ndarray, closeness: np.ndarray, certs: np.ndarray, higher: bool) -> np.ndarray:
+    """Rule 6 ranking: by score (highest or lowest first), then size closeness, then certificate.
+    Scores are rounded to 12 places so that sums taken in a different order tie as they should."""
+    s = np.round(score, 12)
+    return np.lexsort((certs, np.round(closeness, 12), -s if higher else s))
+
+
+def match_chunk(Q: MatchQuarter, rows: np.ndarray, arms: dict, catalog: pd.DataFrame,
+                params: dict = PARAMS) -> tuple[pd.DataFrame, pd.DataFrame, dict, np.ndarray]:
+    """Run every arm for targets `rows` (positions in Q.certs).
+
+    An arm is a dict: method (a key of METHODS), band ('fixed': the first size band only;
+    'ladder': Rule 5, a specialist or fee-based bank widens its band while fewer than MIN_PEERS
+    qualify; with INDICATOR_LADDER, so does a bank an indicator gate applies to), gates (None for no gate, else state overrides on the catalog defaults), floor
+    (SIM_FLOOR on the combined score) and params (overrides of `params` for this arm).
+
+    A candidate qualifies when it is another bank, has the arm's measure, sits in the band and,
+    where the arm says so, passes the gates and the floor. The arm keeps the best MAX_PEERS and
+    never adds a bank that does not qualify. An arm without gate or floor therefore returns 20
+    peers whenever its band holds 20 banks. Returns the peer rows, the target rows, the pair
+    measures and the Rule 3 pass matrix (default gate states), for the caller's reports."""
+    P = pair_scores(Q, rows, params)
+    rule3, _ = gate_pass(Q, rows, gate_states(catalog), catalog, params)
+    tcerts = Q.certs[rows]
+    is_self = Q.certs[None, :] == tcerts[:, None]
+    close = np.abs(np.log(P["ratio"]))
+    peer_rows, target_rows = [], []
+    for arm_id, arm in arms.items():
+        p = {**params, **arm.get("params", {})}
+        metric, higher = METHODS[arm["method"]]
+        sc = P[metric]
+        elig = ~np.isnan(sc) & ~is_self
+        notes = None
+        if arm.get("gates") is not None:
+            g, notes = gate_pass(Q, rows, gate_states(catalog, arm["gates"]), catalog, p)
+            elig &= g
+        if arm.get("floor"):
+            elig &= np.nan_to_num(P["s"], nan=-np.inf) >= p["SIM_FLOOR"] - EPS
+        steps = p["BAND_STEPS"] if arm["band"] == "ladder" else p["BAND_STEPS"][:1]
+        bands = [np.ones_like(elig) if b is None else (P["ratio"] >= b[0] - EPS) & (P["ratio"] <= b[1] + EPS)
+                 for b in steps]
+        counts = np.stack([(elig & b).sum(1) for b in bands], axis=1)
+        no_pad = arm.get("gates") is not None or bool(arm.get("floor"))
+        for i in range(len(rows)):
+            row = {"arm": arm_id, "quarter": Q.quarter, "cert": int(tcerts[i]), "group": Q.group[rows[i]]}
+            if np.isnan(sc[i][~is_self[i]]).all():
+                row.update(status="no_revenue_mix" if metric == "s" and not Q.has_rev[rows[i]] else "no_profile",
+                           band_step=0, n_in_band=0, n_qualify=0, n_peers=0, low_similarity=False)
+                target_rows.append(row)
+                continue
+            climbs = Q.group[rows[i]] != "diversified" or bool(
+                p.get("INDICATOR_LADDER") and notes is not None and notes["applied"][i])
+            last = len(bands) - 1 if climbs else 0
+            step = next((k for k in range(last + 1) if counts[i, k] >= p["MIN_PEERS"]), last)
+            cand = np.flatnonzero(elig[i] & bands[step][i])
+            take = cand[_order(sc[i, cand], close[i, cand], Q.certs[cand], higher)[: p["MAX_PEERS"]]]
+            row.update(status="matched", band_step=step + 1,
+                       n_in_band=int((bands[step][i] & ~is_self[i]).sum()), n_qualify=len(cand),
+                       n_peers=len(take), low_similarity=bool(no_pad and len(cand) < p["MIN_PEERS"]))
+            if notes is not None:
+                row["gates_applied"] = "|".join(notes["applied"][i])
+                row["indicator_missing"] = "|".join(notes["missing"][i])
+            target_rows.append(row)
+            if len(take):
+                peer_rows.append((arm_id, i, take, step + 1))
+    if not peer_rows:
+        return pd.DataFrame(), pd.DataFrame(target_rows), P, rule3
+    r = np.concatenate([np.full(len(t), i) for _, i, t, _ in peer_rows])
+    cc = np.concatenate([t for _, _, t, _ in peer_rows])
+    arm_col = np.concatenate([np.full(len(t), a, dtype=object) for a, _, t, _ in peer_rows])
+    score = np.concatenate([P[METHODS[arms[a]["method"]][0]][i, t] for a, i, t, _ in peer_rows])
+    peers = pd.DataFrame({
+        "arm": arm_col, "quarter": Q.quarter, "cert": tcerts[r], "peer": Q.certs[cc],
+        "rank": np.concatenate([np.arange(1, len(t) + 1) for _, _, t, _ in peer_rows]),
+        "score": score, "s_combined": P["s"][r, cc], "o_asset": P["o_asset"][r, cc], "o_fund": P["o_fund"][r, cc],
+        "o_rev": P["o_rev"][r, cc], "size_ratio": P["ratio"][r, cc],
+        "band_step": np.concatenate([np.full(len(t), s) for _, _, t, s in peer_rows]),
+        "passes_rule3": rule3[r, cc], "_row": r, "_col": cc})
+    return _describe_pairs(Q, rows, P, peers), pd.DataFrame(target_rows), P, rule3
+
+
+def _describe_pairs(Q: MatchQuarter, rows: np.ndarray, P: dict, peers: pd.DataFrame, top: int = 3) -> pd.DataFrame:
+    """Add, per peer, the comparison level (what the granularity rule merged; '' = all lines
+    compared one by one) and the 'why this peer' text: the `top` asset lines (or families, when
+    compared at family level) that contribute most to the asset overlap."""
+    r, c = peers["_row"].to_numpy(), peers["_col"].to_numpy()
+    parts = []
+    for block in ["asset", "funding", "revenue"]:
+        lvl, lab = P["lvl"][block]
+        lab = np.array(lab + [""], dtype=object)
+        parts.append(lab[lvl[r, c]])
+    peers["compare_level"] = ["; ".join(x for x in t if x) for t in zip(*parts)]
+    B = Q.blocks["asset"]
+    X0 = np.nan_to_num(B["X"], nan=0.0)
+    names = [Q.labels.get(ln, ln) for ln in B["lines"]]
+    why = np.empty(len(peers), dtype=object)
+    tp, cp = B["pattern"][rows[r]], B["pattern"][c]
+    for (a, b), idx in pd.Series(np.arange(len(peers))).groupby([tp, cp]):
+        idx = idx.to_numpy()
+        cells, _ = comparison_cells(B, B["patterns"][a] | B["patterns"][b])
+        cname = np.array([names[cl[0]] if len(cl) == 1 else B["fam"][cl[0]] or "+".join(B["lines"][j] for j in cl)
+                          for cl in cells], dtype=object)
+        T = np.stack([X0[rows[r[idx]]][:, cl].sum(1) for cl in cells], axis=1)
+        C = np.stack([X0[c[idx]][:, cl].sum(1) for cl in cells], axis=1)
+        contrib = np.minimum(T, C)
+        best = np.argsort(-contrib, axis=1, kind="stable")[:, :top]
+        why[idx] = ["; ".join(f"{cname[k]} {contrib[j, k]:.0%}" for k in best[j] if contrib[j, k] > 0)
+                    for j in range(len(idx))]
+    peers["why"] = why
+    return peers.drop(columns=["_row", "_col"])
+
+
+def match_inputs(prof_q: pd.DataFrame, main_q: pd.DataFrame, fam_q: pd.DataFrame, bank_q: pd.DataFrame,
+                 m0_q: pd.DataFrame, traits_q: pd.DataFrame, quarter: str, catalog: pd.DataFrame,
+                 params: dict = PARAMS, mapping: pd.DataFrame | None = None) -> MatchQuarter:
+    """Assemble one quarter's matcher inputs from the Stage 1 profiles, the Stage 2 main lines and
+    families (computed with `params`), the bank table (assets, form), the M0 loan lines and the
+    trait table (cert, recent_merger, new_bank). Every bank with a profile in the quarter is a
+    target and a candidate."""
+    m = load_map() if mapping is None else mapping
+    certs = np.sort(prof_q["cert"].unique())
+    bq = bank_q.set_index("cert").reindex(certs)
+    if bq["assets"].isna().any() or (bq["assets"] <= 0).any():
+        raise ValueError(f"{quarter}: banks without positive assets in the bank table")
+    mq = main_q.set_index("cert").reindex(certs)
+    if mq["group"].isna().any():
+        raise ValueError(f"{quarter}: banks without a main-line row")
+    rolls = m[m["rollup_to"] != ""].groupby("line_id")["rollup_to"].agg(set)
+    if (rolls.map(len) > 1).any():
+        raise ValueError("a line rolls up to different lines on different forms; the matcher needs one")
+    rollup = rolls.map(lambda s: next(iter(s))).to_dict()
+    has_rev = mq["has_revenue_mix"].fillna(False).to_numpy(dtype=bool)
+    every = np.ones(len(certs), dtype=bool)
+    blocks = {"asset": _composition(prof_q, "asset", certs, rollup, every),
+              "funding": _composition(prof_q, "funding", certs, rollup, every),
+              "revenue": _composition(prof_q, "revenue", certs, rollup, has_rev)}
+    m0_lines = list(dict.fromkeys(load_map(M0_FILE)["line_id"]))
+    m0 = m0_q.pivot(index="cert", columns="line_id", values="value").reindex(index=certs, columns=m0_lines)
+    feat = gate_features(prof_q, fam_q, quarter).reindex(certs)
+    is_main = fam_q.pivot(index="cert", columns="family", values="is_main").reindex(certs).fillna(False).astype(bool)
+    ind_lines = catalog.loc[catalog["kind"] == "indicator", "variable"].tolist()
+    iv = prof_q[prof_q["line_id"].isin(ind_lines)].pivot(index="cert", columns="line_id", values="value").reindex(
+        index=certs, columns=ind_lines)
+    ind = {ln: iv[ln].to_numpy(dtype=float) for ln in ind_lines}
+    trig = {ln: indicator_trigger(ind[ln], params["INDICATOR_TRIGGER_Z"]) for ln in ind_lines}
+    tq = traits_q.set_index("cert").reindex(certs)
+    traits = {}
+    for g in catalog[catalog["kind"].isin(["trait", "same_as_target"])].itertuples():
+        if g.kind == "same_as_target":
+            traits[g.variable] = bq[g.variable].to_numpy(dtype=object)
+        else:
+            traits[g.variable] = tq[g.variable].astype(float).to_numpy() if g.variable in tq else np.full(len(certs), np.nan)
+    return MatchQuarter(
+        quarter=quarter, certs=certs, assets=bq["assets"].to_numpy(dtype=float), group=mq["group"].to_numpy(dtype=object),
+        has_rev=has_rev, blocks=blocks, m0=m0.to_numpy(dtype=float), m0_lines=m0_lines,
+        req=gate_requirements(main_q, fam_q, params), feat=feat, is_main=is_main,
+        dominant=mq["dominant_line"].fillna("").to_numpy(dtype=object),
+        fee_line=mq["fee_line"].fillna("").to_numpy(dtype=object), ind=ind, trig=trig, traits=traits,
+        labels=line_labels(m).to_dict())

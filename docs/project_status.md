@@ -1,26 +1,26 @@
 # Project status and plan
 
-Updated 16 December 2026 · as-of quarter 2026Q3 · variable set v2
+Updated 17 December 2026 · as-of quarter 2026Q3 · variable set v2
 
 This page records where the build stands: what is done, what JP has decided, what is still open,
 and the plan from here. The matching gates have their own page, `docs/gate_catalog.md`.
 
 ## 1. Where we are
 
-**Stages 0 to 2 are built on variable set v2. Stage 3 (matching) has not started.** It waits on
-two things: the Stage 2 gate decisions (section 4) and the design of the gate catalog (section 5 and
-`docs/gate_catalog.md`), because that design decides how the matcher is built.
+**Stages 0 to 3 are built on variable set v2. Stage 3 is stopped at its gate.** JP closed the
+Stage 2 gate on 17 December with the recommendations, and Stage 3 was built around the gate
+catalog. The gate report is `docs/stage3_matching.md`; its six decisions are in section 4.
 
 | Stage | What it produces | State | Gate |
 |---|---|---|---|
 | 0. Discovery and mapping | RIS inventory, mapping file, evidence for each mapping | Built | Approved 15 Dec, with amendments |
 | 1. Profile build | Asset, funding and revenue mix and indicators per bank and quarter; coverage report | Built | Approved 15 Dec, with four decisions |
-| 2. Main lines and gates | Rules 1 to 3: main families, specialist, dominant line and fee-based flags, gate requirements | Built | **Open**: three decisions, section 4 |
-| 3. Matching arms | Overlap score, size ladder, selection; arms M0 to M4 and M2w; score distributions | Not started | Score report and a proposed `SIM_FLOOR` |
+| 2. Main lines and gates | Rules 1 to 3: main families, specialist, dominant line and fee-based flags, gate requirements | Built | Approved 17 Dec, with the recommendations |
+| 3. Matching arms | Overlap score, size ladder, selection; gate catalog; arms M0 to M5 and M2w, plus five variants; score distributions | Built | **Open**: six decisions, section 4 |
 | 4. Evaluation | Eleven measures by arm and segment; sensitivity runs | Not started | Evaluation report |
 | 5. Review pack and findings | Charts and peer lists for about 45 banks, blind version, findings memo, Power BI note | Not started | JP and the team review the pack |
 
-59 tests pass. The work is on branch `claude/great-goldberg-jondpr`; no pull request has been opened.
+88 tests pass. The work is on branch `claude/great-goldberg-jondpr`; no pull request has been opened.
 
 ## 2. What has been built
 
@@ -60,48 +60,38 @@ two things: the Stage 2 gate decisions (section 4) and the design of the gate ca
 | 15 Dec | Other income (`r_other`) is not a fee line. Banks it would have caught are listed for review. |
 | 16 Dec | Fix the two code-review bugs (fee flag with negative net revenue; empty gate). Done. |
 | 16 Dec | Variable set v2. Done; see `config/varset_changelog.md`. |
-| 16 Dec | Add indicator gates as a separate arm, and consider an M&A gate. Design in `docs/gate_catalog.md`; not built. |
+| 16 Dec | Add indicator gates as a separate arm, and consider an M&A gate. Built at Stage 3. |
+| 17 Dec | Stage 2 gate closed with the recommendations: keep Securities and Liquidity specialists; leave the fee-line gate as decided. The specialist list itself (694 banks) has not been reviewed line by line. |
+| 17 Dec | Build Stage 3 with the recommendations: one pool across call forms; a gate catalog with three states (Require / Allow / Exclude); "at least N" as a variant; indicator gates on servicing, custody and card lines as arm M5; M&A gate at Allow with a four-quarter lookback and 10% materiality, Exclude tested as a variant; fee-based banks climb the ladder; `SPECIALIST_SHARE` sensitivity at Stage 4; new-bank flag and gate. Done. |
 
 ## 4. Decisions open
 
-| # | Question | Recommendation | Where the evidence is |
+Stage 3 gate (`docs/stage3_matching.md` §9):
+
+| # | Question | Recommendation | Alternative |
 |---|---|---|---|
-| 1 | Stage 2 gate: keep Securities and Liquidity specialists as specialists? | Keep, and report them as a separate group in the evaluation | `stage2_specialists.md` §6; `business_model_validity.md` §7–8 |
-| 2 | Stage 2 gate: banks that are both asset specialists and fee-based (70) | Leave the revenue gate as decided; watch Credit One | `stage2_specialists.md` §6 |
-| 3 | Stage 2 gate: review of the specialist list (694 banks) | JP to review | `outputs/2026Q3_v2/stage2/specialists_2026Q3.csv` |
-| 4 | Call form: split peers by 031, 041, 051? | No split; one pool. Form as a tie-breaker is the softer option. | `call_form_review.md` |
-| 5 | Build Stage 3 around a gate catalog with three states per gate and an "at least N" match? | Yes | `gate_catalog.md` §5–6 |
-| 6 | Names of the three states | Require / Allow / Exclude | `gate_catalog.md` §5 |
-| 7 | Which indicator gates, and at what thresholds | Servicing, custody and card lines first; thresholds need research | `gate_catalog.md` §3 |
-| 8 | M&A gate: default state, lookback and materiality | Default Allow; four quarters; 10% of pre-deal assets; test Exclude at Stage 4 | `gate_catalog.md` §4 |
-| 9 | Does a fee-based bank climb the size ladder? | Yes; it is a specialist under Rule 2 | `stage2_specialists.md` §7 |
-| 10 | Add `SPECIALIST_SHARE` (0.45, 0.55) to the Stage 4 sensitivity runs | Yes | `business_model_validity.md` §6 |
-| 11 | Flag banks under three years old | Yes, as a flag in the bank table and a gate in the catalog | `business_model_validity.md` §7 |
-| 12 | Who reviews the blind pack | Not needed until Stage 5 | |
+| 1 | `SIM_FLOOR` for Stage 4 | 0.72 (equal-error rule); sensitivity at 0.60 and 0.80 | Keep 0.60; sensitivity at 0.50 and 0.70 as specified |
+| 2 | M5 design: M5 as agreed leaves most card-line and servicing banks without peers | Carry M5 and M5Lt (ladder, pass at trigger) into Stage 4 | M5 only |
+| 3 | "At least N" (M4n1) | Carry into Stage 4 as a variant | Drop it |
+| 4 | Large diversified banks without peers | No rule change now; report at Stage 4 | A ladder for diversified banks above a size |
+| 5 | Recent-merger gate default | Allow; compare with Exclude (M4xm) at Stage 4 | Exclude |
+| 6 | Revenue overlap barely separates banks | Note it; weights unchanged | Stage 4 sensitivity with weights 0.6 / 0.4 / 0 |
+
+Not needed until later: who reviews the blind pack (Stage 5).
 
 ## 5. The plan from here
 
-**Before Stage 3**
+**Stage 3. Matching arms: built** (`03_match.py`, `docs/stage3_matching.md`)
 
-1. JP closes the Stage 2 gate (decisions 1 to 3) and decides 4 to 6.
-2. Research items that Stage 3 depends on (section 6, marked "before Stage 3").
-
-**Stage 3. Matching arms** (build instructions, plus what has been agreed or proposed since)
-
-- Overlap (Rule 4), with the granularity rule family by family, and the combined score with weights
-  0.50 assets, 0.30 funding, 0.20 revenue.
-- Size ladder (Rule 5) and selection (Rule 6): similarity floor, at most 20 peers, never pad, a
-  low-similarity flag under 10. The band step is recorded for every target.
-- Arms M0 to M4 and M2w for every bank and all seven profile quarters. M0 uses loans ÷ total
-  assets, as today's method does.
-- The 17 banks without a usable revenue mix (16 without income history, plus Union County Savings
-  Bank) stay in M0 to M2 and out of M3 and M4.
-- *Proposed:* gates read from a catalog file, with a state per gate. M4 is the default states, so
-  it stays exactly as the build instructions specify.
-- *Agreed in principle:* arm M5 = M4 plus the indicator gates, so the report shows what they add.
-- *Proposed:* when a 041 or 031 bank is compared with a 051 bank, `r_trade` is merged into
-  `r_other` for that pair.
-- Score distribution for random and matched pairs, and a proposed `SIM_FLOOR`.
+- Overlap with the granularity rule pair by pair, combined score 0.5 / 0.3 / 0.2, size ladder,
+  selection with floor, cap and no padding, low-similarity flag, band step recorded.
+- Gates read from `config/gate_catalog.csv`, three states each; M4 = the default states = Rule 3.
+- Arms M0 to M5 and M2w for every bank and all seven quarters, plus variants M4n1 (one miss), M4xm
+  (recent acquirers excluded), M4nf (no floor), M5L and M5Lt (indicator-gate ladder and pass at
+  trigger).
+- Recent-merger and new-bank traits from the RIS merger and structure files; indicator triggers
+  fixed in `config/thresholds.md` before scoring.
+- Score distributions and floor proposals; chart from `analysis/stage3_score_chart.py`.
 
 **Stage 4. Evaluation**
 
@@ -109,10 +99,10 @@ two things: the Stage 2 gate decisions (section 4) and the design of the gate ca
   match, padding, peer quality, held-out balance, specialty recovery, size cost, coverage, outcome
   spread, outcome correlation, stability, arm agreement. Thresholds go in `config/thresholds.md`
   before the first run.
-- Sensitivity, as specified: `GATE_RATIO` 0.33 and 0.67, `SIM_FLOOR` 0.50 and 0.70,
-  `MAIN_COVERAGE` 0.50 and 0.70.
-- *Proposed additions:* `SPECIALIST_SHARE` 0.45 and 0.55; the M&A gate at Allow against Exclude;
-  "match all" against "at least N" for the main-family gates.
+- Sensitivity, as specified: `GATE_RATIO` 0.33 and 0.67, `SIM_FLOOR` 0.50 and 0.70 (or 0.60 and
+  0.80 if the floor moves to 0.72, Stage 3 decision 1), `MAIN_COVERAGE` 0.50 and 0.70.
+- *Agreed additions:* `SPECIALIST_SHARE` 0.45 and 0.55; the M&A gate at Allow against Exclude
+  (M4xm); "match all" against "at least N" (M4n1). *Proposed:* M5 against M5Lt.
 - To report alongside: the size distribution of peers for each arm (composition depends on size);
   Securities and Liquidity specialists as a separate group; the 2024Q4 definition change beside the
   year-over-year stability figures.
@@ -136,14 +126,14 @@ step, and the opportunity tier.
 
 | # | Question | Why it matters | When |
 |---|---|---|---|
-| 1 | What do the merger file's type codes mean (`CODE2XX` 223 and 224, `MERGMETH` 1 to 3)? | Needed to separate an acquisition from a group merging its own charters | Before the M&A gate is built |
-| 2 | Can the acquirer and the acquired bank be tied to one holding company from the structure file? | Second way to identify affiliate consolidations | Before the M&A gate is built |
-| 3 | Trigger and pass thresholds for each indicator gate | None is set. They must come from the indicator's distribution, not from results | Before arm M5 |
+| 1 | What do the merger file's type codes mean (`CODE2XX` 223 and 224, `MERGMETH` 1 to 3)? | **Done at Stage 3.** Decoded from FDIC's documentation; not checked bank by bank | — |
+| 2 | Can the acquirer and the acquired bank be tied to one holding company from the structure file? | **Done at Stage 3.** Finds 20 affiliate events in the year to 2026Q3; with code 224 and pooling, 29 | — |
+| 3 | Trigger and pass thresholds for each indicator gate | **Set at Stage 3** (`config/thresholds.md`). Pass at half the target's ratio empties the card and servicing groups; Stage 3 decision 2 | Stage 4 |
 | 4 | One definition of securitized loans that every form supports | `i_securitized` is built from different fields on each form | Before it is used as a gate |
 | 5 | Does Schedule RI-E (FFIEC bulk data) give usable interchange and programme-fee items? | `r_other` hides card and fintech-partner models: 46 banks earn 40% or more from it. RI-E items are reported only above a threshold. | Can wait; affects about 50 banks |
-| 6 | What to do for large diversified banks with too few peers | 146 diversified banks have fewer than ten gate-passing banks in the fixed band, including 23 of the 26 above $100 billion. "At least N" cuts 146 to 19; a ladder for them would be a rule change. | Stage 3 report, then JP |
-| 7 | `SIM_FLOOR` | The least certain parameter; set from the score distributions | Stage 3 gate |
-| 8 | What "Exclude" means for a business line | Proposed: the line is one of the candidate's main families. Not tested. | Before the catalog is built |
+| 6 | What to do for large diversified banks with too few peers | In M4, 37 diversified banks get no peer and 167 are flagged low-similarity; M4n1 cuts these to 7 and 42. A ladder for them would be a rule change. | Stage 3 decision 4 |
+| 7 | `SIM_FLOOR` | Proposed 0.72 from the score distributions | Stage 3 decision 1 |
+| 8 | What "Exclude" means for a business line | Built as proposed (a main family, or the dominant or fee line). Fixture-tested; no arm uses it | When the pane is designed |
 | 9 | Branch and portfolio purchases | 105 banks grew over 25% in a year with no merger on record. Growth itself is partly an outcome, so it should not be a gate. | Low priority |
 | 10 | Target-side treatment of a bank that has just merged | Its four-quarter profile blends two balance sheets. Using the latest quarter is one option; it would be a profile rule change. | With the M&A gate |
 | 11 | Charter, regulator and ownership fields in the structure file | Listed in the build instructions as filters and labels; not yet inventoried | When the pane's trait gates are chosen |

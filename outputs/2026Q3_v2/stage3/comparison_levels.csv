@@ -1,0 +1,25 @@
+arm,level,peer_rows
+M0,all lines,9297
+M0,r_trade with r_other,75756
+M1,all lines,9066
+M1,r_trade with r_other,75987
+M2,all lines,9029
+M2,r_trade with r_other,76024
+M2w,all lines,9108
+M2w,r_trade with r_other,75945
+M3,all lines,8526
+M3,r_trade with r_other,76167
+M4,all lines,6910
+M4,r_trade with r_other,72755
+M4n1,all lines,7693
+M4n1,r_trade with r_other,74617
+M4nf,all lines,7002
+M4nf,r_trade with r_other,73694
+M4xm,all lines,6866
+M4xm,r_trade with r_other,72697
+M5,all lines,6670
+M5,r_trade with r_other,72188
+M5L,all lines,6729
+M5L,r_trade with r_other,72225
+M5Lt,all lines,6817
+M5Lt,r_trade with r_other,72388
